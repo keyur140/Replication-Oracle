@@ -12,6 +12,6 @@
 | Rolling waves | The first wave that froze a target owns it; the main test uses only targets counted from the later of their lock date and their outcome date |
 
 ---
-*This page is copied from [docs/INTRODUCTION.md](https://github.com/keyur140/Replication-Oracle-/blob/main/docs/INTRODUCTION.md) in the repository; the repository copy is the reference.*
+*This page is copied from [docs/INTRODUCTION.md](https://github.com/keyur140/Replication-Oracle/blob/main/docs/INTRODUCTION.md) in the repository; the repository copy is the reference.*
 
 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

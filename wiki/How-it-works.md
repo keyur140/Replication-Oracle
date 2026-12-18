@@ -1,10 +1,10 @@
 # How it works
 
-![How it works](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/how_it_works.png)
+![How it works](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/how_it_works.png)
 
-![What a silicon sample is](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/silicon_sample.png)
+![What a silicon sample is](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/silicon_sample.png)
 
-![Two locks](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/two_locks.png)
+![Two locks](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/two_locks.png)
 
 
 1. **Targets.** Preregistered direct replications whose results were not public at the time of the forecast (live arm), or first became public after every main model's training cutoff (post-cutoff arm). Verbatim materials come from the replication's Stage 1 files; results files are never opened.

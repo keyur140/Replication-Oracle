@@ -1,8 +1,8 @@
 # Models
 
-![Training cutoffs](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/models_and_cutoffs.png)
+![Training cutoffs](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/models_and_cutoffs.png)
 
-![Who may forecast what](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/date_rule_matrix.png)
+![Who may forecast what](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/date_rule_matrix.png)
 
 
 | Set | Model | How it runs | Pinned to |

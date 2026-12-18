@@ -18,6 +18,6 @@
 
 
 ---
-*This page is copied from [README.md](https://github.com/keyur140/Replication-Oracle-/blob/main/README.md) in the repository; the repository copy is the reference.*
+*This page is copied from [README.md](https://github.com/keyur140/Replication-Oracle/blob/main/README.md) in the repository; the repository copy is the reference.*
 
 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

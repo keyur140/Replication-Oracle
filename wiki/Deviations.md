@@ -9,6 +9,6 @@ status` shows any file that changed. KEYUR SHAILESHKUMAR PATEL · ORCID 0009-000
 | | | None yet | | |
 
 ---
-*This page is copied from [docs/DEVIATIONS.md](https://github.com/keyur140/Replication-Oracle-/blob/main/docs/DEVIATIONS.md) in the repository; the repository copy is the reference.*
+*This page is copied from [docs/DEVIATIONS.md](https://github.com/keyur140/Replication-Oracle/blob/main/docs/DEVIATIONS.md) in the repository; the repository copy is the reference.*
 
 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

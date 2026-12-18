@@ -10,13 +10,13 @@ This study answers that honestly: every forecast is locked with SHA-256 fingerpr
 | Main (confirmatory) models | Llama 3.1 8B, Llama 3.3 70B, OLMo 2 13B, Phi-3 medium (training cutoffs up to 2023-12-31) |
 | Newer models (robustness) | Qwen 2.5 72B, Mistral Nemo, Gemma 4 31B, Qwen 3.8 27B, gpt-oss-120b |
 | Main test | when 60 targets count, or on 2028-12-31, whichever comes first |
-| Status | plan locked 2026-12-18 (PLAN-20261218T153228Z, root hash `3f4821c5…`); OSF registration in progress; models not yet run on any target |
+| Status | plan locked 2026-12-18 (PLAN-20261218T153402Z, root hash `1ad976f6…`); OSF registration in progress; models not yet run on any target |
 
-![How the Replication Oracle works](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/how_it_works.png)
+![How the Replication Oracle works](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/how_it_works.png)
 
-![Two locks, both before any outcome](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/two_locks.png)
+![Two locks, both before any outcome](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/two_locks.png)
 
-![Key numbers](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/key_numbers.png)
+![Key numbers](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/key_numbers.png)
 
 New here? Read the [[Introduction]] (easy words first). Then [[Project brief]], [[Impact]], [[Model card]] and [[Data card]]. To run it: [[Quick start]].
 

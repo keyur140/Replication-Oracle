@@ -1,6 +1,6 @@
 # Documents
 
-Every document has a colourful PDF in [`docs/pdf/`](https://github.com/keyur140/Replication-Oracle-/tree/main/docs/pdf).
+Every document has a colourful PDF in [`docs/pdf/`](https://github.com/keyur140/Replication-Oracle/tree/main/docs/pdf).
 
 - Introduction in three layers: `docs/INTRODUCTION.md` · Project brief: `docs/PROJECT_BRIEF.md` · Impact: `docs/IMPACT.md`
 - Model card: `docs/MODEL_CARD.md` · Data card: `docs/DATA_CARD.md`

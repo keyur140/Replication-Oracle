@@ -25,7 +25,7 @@ Licence: code AGPL-3.0-only, or a paid commercial licence (see [`COMMERCIAL.md`]
 ![Python](https://img.shields.io/badge/python-3.11%2B-2a78d6)
 ![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-0ca30c)
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
-[![tests](https://github.com/keyur140/Replication-Oracle-/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/Replication-Oracle-/actions/workflows/tests.yml)
+[![tests](https://github.com/keyur140/Replication-Oracle/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/Replication-Oracle/actions/workflows/tests.yml)
 ![Status](https://img.shields.io/badge/results-none%20yet%3A%20forecasts%20not%20run-eb6834)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
 

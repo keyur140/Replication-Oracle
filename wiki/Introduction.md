@@ -30,17 +30,17 @@ Now imagine that, before the team finished, a computer had already "run" the stu
 
 ### How it works, in one picture
 
-![How the Replication Oracle works, from a published study to a public score. The models never see the answer: they forecast before the human result exists.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/how_it_works.png)
+![How the Replication Oracle works, from a published study to a public score. The models never see the answer: they forecast before the human result exists.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/how_it_works.png)
 
 ### What is a "silicon sample"?
 
-![The study's real question goes in; many simulated people answer it; the difference between the two groups becomes a forecast. This picture holds no results.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/silicon_sample.png)
+![The study's real question goes in; many simulated people answer it; the difference between the two groups becomes a forecast. This picture holds no results.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/silicon_sample.png)
 
 > **In easy words:** "silicon" means computer. A silicon sample is a crowd of pretend participants played by an AI model. Each pretend person gets an age, a gender and a country, sees one version of the story, and answers the same question the real people answered.
 
 ### Why you can trust the score
 
-![The plan is sealed first (step 1), the forecasts second (step 2), and only then are the real results entered and scored.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/two_locks.png)
+![The plan is sealed first (step 1), the forecasts second (step 2), and only then are the real results entered and scored.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/two_locks.png)
 
 > **In easy words:** it is like sealing your exam answers in an envelope **before** the questions are marked. Every file gets a digital fingerprint (SHA-256). Changing even one letter afterwards would change the fingerprint, and anyone could see it.
 
@@ -48,7 +48,7 @@ Now imagine that, before the team finished, a computer had already "run" the stu
 
 AI models learn from text on the internet up to a certain date (their *training cutoff*). This project only asks a model about a repeated study whose result became public **after** that model's cutoff, or about studies that are still running. It also rewrites every story with new names and places, so a model cannot recognise the original paper.
 
-![Timeline: the main models stopped learning by the end of 2023; every result they are asked about went public later.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/timeline.png)
+![Timeline: the main models stopped learning by the end of 2023; every result they are asked about went public later.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/timeline.png)
 
 ### What it is not
 
@@ -58,7 +58,7 @@ AI models learn from text on the internet up to a certain date (their *training 
 
 ## Layer 2. Using it (for non-specialists)
 
-![The project in eight numbers, read from the package files.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/key_numbers.png)
+![The project in eight numbers, read from the package files.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/key_numbers.png)
 
 ### What is being tested
 
@@ -72,7 +72,7 @@ AI models learn from text on the internet up to a certain date (their *training 
 
 ### Which studies (the "targets")
 
-![The 19 Wave 0 targets with the size of the ORIGINAL effect. Replication outcomes are not shown: none has been entered.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/targets_original_effects.png)
+![The 19 Wave 0 targets with the size of the ORIGINAL effect. Replication outcomes are not shown: none has been entered.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/targets_original_effects.png)
 
 - **Live targets (2):** repeat studies that are running now. Nobody knows the answer yet, including us.
 - **Post-cutoff targets (17):** repeat studies whose results came out **after** the models' training cutoff.
@@ -85,11 +85,11 @@ Only **open-weight** models are used (their files are public, so anyone can re-r
 - **Primary set (4):** Llama 3.1 8B, Llama 3.3 70B, OLMo 2 13B, Phi-3 medium 14B. All stopped learning by 31 December 2023. These decide the main test.
 - **Robustness set (5):** newer models (Qwen 2.5, Mistral Nemo, Gemma 4, Qwen 3.8, gpt-oss-120b). Reported separately, as a check.
 
-![Who may forecast what. A newer model is never asked about a result that was public before its training cutoff.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/date_rule_matrix.png)
+![Who may forecast what. A newer model is never asked about a result that was public before its training cutoff.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/date_rule_matrix.png)
 
 ### How big must the test be?
 
-![Planned power: the chance that the main test detects a real signal, by number of targets. Simulated before any data.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/power_by_targets.png)
+![Planned power: the chance that the main test detects a real signal, by number of targets. Simulated before any data.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/power_by_targets.png)
 
 > **In easy words:** with only 19 targets, even a good forecaster would often look no better than chance. That is why the study keeps adding targets in locked waves until there are 60, and reports honestly how strong the evidence is.
 
@@ -137,13 +137,13 @@ Only **open-weight** models are used (their files are public, so anyone can re-r
 
 ### Exploratory pilot (not a result)
 
-![EXPLORATORY pilot on the known-answer controls with one robustness model (Gemma 4), 60 per cell, run 2026-11-21 before the plan was final. Not registered; shown only so readers can see what the pipeline produces.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/pilot_controls_exploratory.png)
+![EXPLORATORY pilot on the known-answer controls with one robustness model (Gemma 4), 60 per cell, run 2026-11-21 before the plan was final. Not registered; shown only so readers can see what the pipeline produces.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/pilot_controls_exploratory.png)
 
 ### Where the numbers come from
 
 Every picture is drawn by `tools/make_visuals.py` from the package files (targets, settings, power table, pilot file), so it can be redrawn and checked. Full methods: `docs/PROTOCOL.md`; every decision: `docs/DECISIONS.md`; every deviation after registration: `docs/DEVIATIONS.md`.
 
 ---
-*This page is copied from [docs/INTRODUCTION.md](https://github.com/keyur140/Replication-Oracle-/blob/main/docs/INTRODUCTION.md) in the repository; the repository copy is the reference.*
+*This page is copied from [docs/INTRODUCTION.md](https://github.com/keyur140/Replication-Oracle/blob/main/docs/INTRODUCTION.md) in the repository; the repository copy is the reference.*
 
 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

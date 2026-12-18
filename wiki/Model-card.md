@@ -13,7 +13,7 @@
 > - Each model is pinned to an exact file fingerprint or published version, so anyone can run the very same model again.
 > - A model is never asked about a result that was public before it stopped learning (its training cutoff).
 
-![What a silicon sample is: the study's question goes in, many simulated people answer, and the difference becomes a forecast.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/silicon_sample.png)
+![What a silicon sample is: the study's question goes in, many simulated people answer, and the difference becomes a forecast.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/silicon_sample.png)
 
 ## The nine models
 
@@ -31,11 +31,11 @@
 
 Full hashes, the exact provider model names and the source of every cutoff are in `config/models.yaml` and `REPRODUCE.md`. Rule (D23): a model whose card states no training cutoff is given its weights release date, which is the latest date its training data could reach.
 
-![Training cutoff of each model and the dates the post-cutoff results first went public.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/models_and_cutoffs.png)
+![Training cutoff of each model and the dates the post-cutoff results first went public.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/models_and_cutoffs.png)
 
 ## Who may forecast what
 
-![Primary models may forecast all 19 Wave 0 targets. Newer models skip targets whose results were public before their cutoff (rule D27).](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/date_rule_matrix.png)
+![Primary models may forecast all 19 Wave 0 targets. Newer models skip targets whose results were public before their cutoff (rule D27).](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/date_rule_matrix.png)
 
 ## How the models are used
 
@@ -61,6 +61,6 @@ Full hashes, the exact provider model names and the source of every cutoff are i
 - Simulated participants are not people, and their answers must never be reported as human data.
 
 ---
-*This page is copied from [docs/MODEL_CARD.md](https://github.com/keyur140/Replication-Oracle-/blob/main/docs/MODEL_CARD.md) in the repository; the repository copy is the reference.*
+*This page is copied from [docs/MODEL_CARD.md](https://github.com/keyur140/Replication-Oracle/blob/main/docs/MODEL_CARD.md) in the repository; the repository copy is the reference.*
 
 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

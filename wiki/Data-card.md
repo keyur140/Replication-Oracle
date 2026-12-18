@@ -10,7 +10,7 @@
 > - So far, only the plan, the targets and their materials exist. **No model has been run on any target and no replication outcome has been entered.**
 > - Every file gets a SHA-256 fingerprint, so anyone can check that nothing changed after it was registered.
 
-![The 19 Wave 0 targets and the size of each ORIGINAL effect. No replication outcome is shown: none has been entered.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/targets_original_effects.png)
+![The 19 Wave 0 targets and the size of each ORIGINAL effect. No replication outcome is shown: none has been entered.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/targets_original_effects.png)
 
 ## What exists now (step 1, plan lock)
 - 19 target specs (`targets/specs/`): verbatim materials, original statistics with their source and conversion, replication plan and dates, ten coded study features, `evidence:` quotes and file hashes, and the PI's sign-off.
@@ -58,6 +58,6 @@ labelled uninformative, never replaced.
 See README "How to cite" and CITATION.cff.
 
 ---
-*This page is copied from [docs/DATA_CARD.md](https://github.com/keyur140/Replication-Oracle-/blob/main/docs/DATA_CARD.md) in the repository; the repository copy is the reference.*
+*This page is copied from [docs/DATA_CARD.md](https://github.com/keyur140/Replication-Oracle/blob/main/docs/DATA_CARD.md) in the repository; the repository copy is the reference.*
 
 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

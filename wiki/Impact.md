@@ -15,7 +15,7 @@ This document is not part of the preregistration. The preregistration describes 
 > - A cheap, honest early forecast could help choose which findings to check first.
 > - If AI "participants" cannot forecast this, that is just as important to know, because many people already use them as a shortcut.
 
-![The project in eight numbers.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/key_numbers.png)
+![The project in eight numbers.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/key_numbers.png)
 
 ## 1. Who could benefit
 
@@ -35,7 +35,7 @@ This document is not part of the preregistration. The preregistration describes 
 - **Memorisation checked, not assumed away.** A per-model date rule, disguised materials and a memorisation probe.
 - **Everything public.** Code, settings, targets, disguises, seeds, every raw reply and every fingerprint.
 
-![The plan and the forecasts are locked before any outcome exists.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/two_locks.png)
+![The plan and the forecasts are locked before any outcome exists.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/two_locks.png)
 
 ## 3. What each possible answer would mean
 
@@ -58,6 +58,6 @@ This document is not part of the preregistration. The preregistration describes 
 All code is AGPL-3.0 (or a commercial licence); documents, materials, forecasts and benchmarks are CC BY 4.0. The frozen targets become an open benchmark: any team can submit forecasts, committed by a SHA-256 hash before each outcome is public, and be scored on the same targets.
 
 ---
-*This page is copied from [docs/IMPACT.md](https://github.com/keyur140/Replication-Oracle-/blob/main/docs/IMPACT.md) in the repository; the repository copy is the reference.*
+*This page is copied from [docs/IMPACT.md](https://github.com/keyur140/Replication-Oracle/blob/main/docs/IMPACT.md) in the repository; the repository copy is the reference.*
 
 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

@@ -12,7 +12,7 @@
 > - This project lets open AI models play the people in a study and forecasts, **before** the repeat study reports, whether the finding will hold up.
 > - Every forecast is locked with a digital fingerprint and registered in public first, then scored against the real result, hits and misses alike.
 
-![How the Replication Oracle works, in eight steps.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/how_it_works.png)
+![How the Replication Oracle works, in eight steps.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/how_it_works.png)
 
 ## 1. Problem
 
@@ -33,11 +33,11 @@ Test whether silicon-sample forecasts from open-weight language models add infor
 | Locks | Step 1: the plan is locked and registered on OSF. Step 2: the forecasts are locked and registered before any outcome is entered |
 | Score | Against the p-value + N baseline, a coin-toss baseline and human forecasts where they exist |
 
-![Two locks, both before any outcome.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/two_locks.png)
+![Two locks, both before any outcome.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/two_locks.png)
 
 ## 4. Status on 2026-12-18
 
-![Key numbers, read from the package files.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/key_numbers.png)
+![Key numbers, read from the package files.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/key_numbers.png)
 
 - **Done:** 19 targets approved and coded (Wave 0); disguises approved; all 9 models pinned; plan lock code, OSF and GitHub tooling; 82 automatic tests pass; readiness check shows 0 blockers.
 - **Now:** step 1, the plan lock is registered on OSF.
@@ -46,7 +46,7 @@ Test whether silicon-sample forecasts from open-weight language models add infor
 
 ## 5. Timeline
 
-![Timeline from the models' training cutoffs to the main test.](https://raw.githubusercontent.com/keyur140/Replication-Oracle-/main/docs/img/timeline.png)
+![Timeline from the models' training cutoffs to the main test.](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/timeline.png)
 
 ## 6. Risks and how they are handled
 
@@ -64,6 +64,6 @@ Test whether silicon-sample forecasts from open-weight language models add infor
 OSF registration (plan, then forecasts), the GitHub repository with every file and its SHA-256, PDFs of every document, an open benchmark of the frozen targets (no outcomes) so other forecasters can compete on the same targets, and later a Stage 2 report with all results, positive or negative.
 
 ---
-*This page is copied from [docs/PROJECT_BRIEF.md](https://github.com/keyur140/Replication-Oracle-/blob/main/docs/PROJECT_BRIEF.md) in the repository; the repository copy is the reference.*
+*This page is copied from [docs/PROJECT_BRIEF.md](https://github.com/keyur140/Replication-Oracle/blob/main/docs/PROJECT_BRIEF.md) in the repository; the repository copy is the reference.*
 
 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

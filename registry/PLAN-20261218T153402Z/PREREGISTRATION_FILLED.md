@@ -18,7 +18,7 @@ KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent); ORCID: https://orcid
 Conducted independently; not an official Brunel University London project.
 
 **Description**
-We test whether open-weight language models, role-playing participants matched to a replication's planned sample, can forecast which findings will replicate. Every forecast is registered before the replication outcome is known. Live arm: replications not yet reported. Post-cutoff arm: replications first made public after the training cutoff of every model in the primary (confirmatory) set. This registration locks the plan, code, configuration, target materials and documents by SHA-256 (plan root hash `3f4821c5bc9f25dd2cf29d02241bc089618b26f86ae75732788c809a779bb0fb`) before any model has been run on any target. The forecasts and every raw model reply are fingerprinted and registered in a second, linked registration before any outcome is entered. Forecasts are compared with a p-value + sample-size baseline, a base rate, and public human forecasts where they exist. Code, data and documents: github.com/keyur140/Replication-Oracle-
+We test whether open-weight language models, role-playing participants matched to a replication's planned sample, can forecast which findings will replicate. Every forecast is registered before the replication outcome is known. Live arm: replications not yet reported. Post-cutoff arm: replications first made public after the training cutoff of every model in the primary (confirmatory) set. This registration locks the plan, code, configuration, target materials and documents by SHA-256 (plan root hash `1ad976f6e57514103912ef781518deb89a091743ac4cdc8c8e688bb646d78b3f`) before any model has been run on any target. The forecasts and every raw model reply are fingerprinted and registered in a second, linked registration before any outcome is entered. Forecasts are compared with a p-value + sample-size baseline, a base rate, and public human forecasts where they exist. Code, data and documents: github.com/keyur140/Replication-Oracle
 
 **Hypotheses**
 H1 (primary): Silicon forecasts add information about replication success beyond the original p-value and N. Test: logistic regression of success on logit(p-value + N forecast) and logit(silicon forecast); one-sided likelihood-ratio test that the silicon coefficient is > 0, α = .05. If the maximum-likelihood fit shows complete or quasi-complete separation (detected automatically), the Firth-penalised likelihood-ratio test (Heinze & Schemper, 2002) is used instead and both fits are reported (Q21, adopted under the PI's sign-off D22).
@@ -95,10 +95,10 @@ Spec curve by model × prompt; leave-one-family-out; complete rerun with a secon
 
 ## Other
 
-Plan root hash (SHA-256): `3f4821c5bc9f25dd2cf29d02241bc089618b26f86ae75732788c809a779bb0fb`
-Plan bundle hash (SHA-256): `5bd1d3670692bf4301659ec262a95a96ec75b2dabe61a6ea46f2d684a3201ab2`
-Plan lock ID: `PLAN-20261218T153228Z`, created `2026-12-18T15:32:29Z`; 158 files hashed; software version 1.7.0
-Verification: `python oracle.py status --plan registry/PLAN-20261218T153228Z` prints MATCHES_PLAN_LOCK, or `sha256sum -c MANIFEST.sha256` from the repository root
+Plan root hash (SHA-256): `1ad976f6e57514103912ef781518deb89a091743ac4cdc8c8e688bb646d78b3f`
+Plan bundle hash (SHA-256): `96a1d985c9cb1d61c5874dd26ffe227fba1b8972c981cbeedfc322ae5139d60c`
+Plan lock ID: `PLAN-20261218T153402Z`, created `2026-12-18T15:34:02Z`; 158 files hashed; software version 1.7.0
+Verification: `python oracle.py status --plan registry/PLAN-20261218T153402Z` prints MATCHES_PLAN_LOCK, or `sha256sum -c MANIFEST.sha256` from the repository root
 Step 2: the forecast freeze (`registry/freeze-<utc>/`) records this plan root hash in its `freeze.json` and is registered on OSF as a linked registration before any outcome is entered.
 Protocol: `docs/PROTOCOL.md` (inside the bundle). Decisions log: `docs/DECISIONS.md`.
 Exploratory validation of the pipeline on synthetic data (completed before registration, no language model used): `docs/EXPLORATORY_VALIDATION.md`.

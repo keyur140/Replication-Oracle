@@ -1,0 +1,56 @@
+# PROPOSED known-answer control (not loaded until the PI moves it to targets/controls/).
+# Known human effect: Klein et al. (2014) Many Labs 1, Table 2, p. 148, weighted aggregate d.
+# Read from the published PDF by Claude on 2026-11-14; PI to confirm against the table.
+# MATERIALS ARE A DRAFT from the published description. Replace every condition text and the
+# DV wording with the VERBATIM Many Labs 1 materials (OSF: https://osf.io/wx7ck/) before freezing.
+id: CTRL_NEG_flag_priming
+arm: control
+role: negative_control
+known_human_effect_d: 0.03
+known_effect_source: 'Many Labs 1 (Klein et al., 2014), flag priming (US samples): Table 2 p. 148, weighted d = 0.03, 99% CI [-0.04, 0.10] (minus sign lost in the PDF text layer; inferred), N = 4,896'
+materials_status: DRAFT - replace with verbatim Many Labs 1 materials
+control_note: 'Image prime described in words. PI decision: is this adaptation acceptable for a control?'
+original:
+  citation: Carter, T. J., Ferguson, M. J., & Hassin, R. R. (2011). A single exposure to the American flag shifts support toward Republicanism up to 8 months later. Psychological Science, 22, 1011-1018.
+  finding_summary: A brief exposure to the US flag was said to increase conservatism; it did not replicate in Many Labs 1.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 1
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 1 participants (US and international, students and online)
+  age:
+    mean: 25
+    sd: 9
+    min: 18
+    max: 70
+  female_share: 0.6
+  student_share: 0.7
+  countries:
+    United States: 0.7
+    United Kingdom: 0.1
+    Canada: 0.1
+    Netherlands: 0.1
+design:
+  type: between
+  conditions:
+  - id: flag
+    text: '[Text adaptation of an image prime] At the top of this page there is a small picture of the American flag.'
+  - id: no_flag
+    text: '[Text adaptation of an image prime] At the top of this page there is a small grey rectangle.'
+  dv:
+    type: likert
+    question: In general, how conservative or liberal are your political views?
+    scale_min: 1
+    scale_max: 7
+    labels:
+    - very liberal
+    - very conservative
+  hypothesis:
+    contrast:
+    - flag
+    - no_flag
+    direction: 'original claim: more conservative after the flag (expected near zero)'

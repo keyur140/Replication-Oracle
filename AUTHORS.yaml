@@ -1,0 +1,27 @@
+# The Replication Oracle — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) Independent researcher
+# Note: Conducted independently; not an official Brunel University London project.
+# License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
+# Single source of authorship for every generated file (code headers, manifests, reports, pages).
+project: "The Replication Oracle"
+title: "The Replication Oracle: prospective silicon-sample forecasts of replication outcomes in psychology"
+authors:
+  - name: "KEYUR SHAILESHKUMAR PATEL"
+    given_names: "KEYUR SHAILESHKUMAR"
+    family_names: "PATEL"
+    orcid: "https://orcid.org/0009-0008-5261-043X"
+    affiliations:
+      - "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK"
+      - "Independent researcher"
+lab: "KP26 Research Lab (independent; the author's personal research name, not a registered company)"
+contact: "kp26.research.lab@gmail.com"
+note: "Conducted independently; not an official Brunel University London project."
+ai_use: >-
+  The research idea, questions, hypotheses and design choices are the author's. The code and draft
+  documents were written with help from an AI assistant (Claude, by Anthropic) under the author's
+  direction, and were reviewed by the author, who takes full responsibility for the work. Where the
+  author adopted the assistant's recommended default, docs/DECISIONS.md says so (D22).
+licence: "Code: AGPL-3.0-only or a commercial licence (COMMERCIAL.md). Documents, materials, forecasts and benchmarks: CC BY 4.0."

@@ -1,0 +1,18 @@
+**The Replication Oracle**
+
+- [[Home|Home]]
+- [[Introduction|Introduction]]
+- [[Project brief|Project-brief]]
+- [[Impact|Impact]]
+- [[How it works|How-it-works]]
+- [[Targets|Targets]]
+- [[Models|Models]]
+- [[Model card|Model-card]]
+- [[Data card|Data-card]]
+- [[Waves and scoring|Waves-and-scoring]]
+- [[Guardrails|Guardrails]]
+- [[Quick start|Quick-start]]
+- [[Project layout|Project-layout]]
+- [[Documents|Documents]]
+- [[Deviations|Deviations]]
+- [[How to cite|How-to-cite]]

@@ -1,0 +1,50 @@
+# Disguised materials for PC_CORE_McKenzie2006_S3_hr_ought (PROTOCOL section 9, D13; drafted for Q20).
+# Surface details change (names, places, products, wording); the manipulation, the numbers,
+# and the number and order of answer options and scale labels stay the same. A disguised
+# option replaces the original option at the same position.
+# status: DRAFT = written by Claude, not yet approved. The real freeze refuses DRAFT.
+# To approve: set status: APPROVED, approved_by and approved_on (or use screening/disguise_review.html).
+# `avoid` lists surface terms of the original that must not appear in any disguised prompt
+# (checked by `python oracle.py validate`).
+target_id: PC_CORE_McKenzie2006_S3_hr_ought
+status: APPROVED
+drafted_by: Claude (AI assistant) for the PI, 2026-12-15
+approved_by: "KEYUR SHAILESHKUMAR PATEL"
+approved_on: '2026-12-15'
+avoid:
+- XYZ
+- human resources
+- HR
+- retirement
+- enroll
+- enrolled
+- enrollment
+- enrolling
+notes: Retirement plan at XYZ Company's HR department -> workplace savings program at a delivery company's personnel office. Same five questions, reworded; answer options keep their order.
+conditions:
+  enrolled_default:
+    text: |
+      The personnel office at a mid-sized delivery company is trying to decide how to handle signing up new staff for a workplace savings program. If a staff member is signed up for the savings program, a small share of every paycheck is paid straight into a savings account.
+      The personnel office is deciding whether:
+      (a) new staff should be signed up for the savings program automatically unless they ask not to be, or
+      (b) new staff should not be signed up for the savings program unless they ask to be.
+      Put differently, the personnel office is choosing whether the default for a new staff member will be "signed up" for the savings program or "not signed up".
+      Either way, new staff are told about their options (that is, they can keep the default or change it).
+      The personnel office has decided to make being signed up for the savings program the default for new staff.
+      That is, new staff will be signed up for the savings program. Only those who want to leave it have to fill in a form stating their choice.
+  not_enrolled_default:
+    text: |
+      The personnel office at a mid-sized delivery company is trying to decide how to handle signing up new staff for a workplace savings program. If a staff member is signed up for the savings program, a small share of every paycheck is paid straight into a savings account.
+      The personnel office is deciding whether:
+      (a) new staff should be signed up for the savings program automatically unless they ask not to be, or
+      (b) new staff should not be signed up for the savings program unless they ask to be.
+      Put differently, the personnel office is choosing whether the default for a new staff member will be "signed up" for the savings program or "not signed up".
+      Either way, new staff are told about their options (that is, they can keep the default or change it).
+      The personnel office has decided to make not being signed up for the savings program the default for new staff.
+      That is, new staff will not be signed up for the savings program. Only those who want to join it have to fill in a form stating their choice.
+dv:
+  question: In your view, what does the choice of this default, instead of the other one, say about the personnel staff's views on what new staff should do?
+  options:
+  - The personnel staff probably believe staff should sign up for a savings program.
+  - The personnel staff probably do not believe staff should sign up for a savings program.
+  - The default the personnel staff chose says nothing to me about whether they believe staff should sign up for a savings program.

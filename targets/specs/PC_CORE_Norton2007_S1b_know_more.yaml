@@ -1,0 +1,129 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-15 from the replication's public Stage 1 files on OSF. The replication's
+# real-data files and results manuscripts were NOT opened; no outcome is recorded here.
+# (The Stage 1 manuscript shows placeholder results from a simulated dataset; those are not outcomes.)
+# Every value below names its source. The former `pi_review` items and how each was resolved are under `pi_signoff`.
+
+id: PC_CORE_Norton2007_S1b_know_more
+arm: post_cutoff
+role: target
+
+original:
+  citation: "Norton, M. I., Frost, J. H., & Ariely, D. (2007). Less is more: The lure of ambiguity, or why familiarity breeds contempt. Journal of Personality and Social Psychology, 92(1), 97-105."
+  doi: "10.1037/0022-3514.92.1.97"   # as printed on the title page of the Stage 1 preprint
+  finding_summary: "Study 1b: most people believe they like someone they have just met more when they know more about that person (88%, 43 of 49)."
+  effect_d: 1.086
+  effect_conversion_note: "43 of 49 chose 'know more' (Stage 1 supplementary, 'Target article results', Study 1B). Tested against 50%: log odds = ln(43/6) = 1.9694; d = log odds x sqrt(3)/pi = 1.086 (Chinn 2000; the conversion the pipeline uses for choice outcomes). The original reports chi2(1, N = 49) = 27.94, p < .001 and no effect size; the Stage 1 Table 1 gives r = .34 [0.21, 0.45] without showing how it was computed (phi from the chi-square would be 0.755), so it is not used here."
+  n_total: 49
+  p_value: 1.25e-07   # recomputed from chi2(1) = 27.94 (goodness of fit against 50%); the original reports p < .001
+  test: "chi-square goodness of fit against an even split, chi2(1, N = 49) = 27.94"
+  source: "Horsham et al. (2024) Stage 1 preprint v4 (Horsham-etal-PCIRR-Norton-etal-2007-rep-ext-preprint-v4.pdf) and supplementary (PCIRR-S1-RNR2-Norton-etal-2007-rep-ext-supplementary.docx), OSF project https://osf.io/j6tqr, folder 'PCIRR Stage 1/PCIRR submission following R&R 3'"
+
+replication:
+  project: "CORE team (Horsham, Haydock-Symonds, Imada, Tai, Lau, Shum, Zeng, Chow & Feldman): PCI RR Registered Report"
+  url: "https://osf.io/j6tqr"
+  stage1_url: "https://doi.org/10.24072/pci.rr.100496"   # PCI RR recommendation dated 2024-05-30 (OpenAlex), linked to Stage 1 preprint v4 (osf.io/eygzp)
+  status: reported
+  ipa_date: "2024-05-30"   # date of the PCI RR recommendation record in OpenAlex; PI to confirm
+  first_public_date: "2024-11-19"   # see notes
+  planned_n_per_condition: 800    # "rounding up to 800 participants" (Stage 1 preprint v4, 'Power and sensitivity analyses'); one condition
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    In the OSF project (https://osf.io/j6tqr) the first files that suggest results are in the
+    'PCIRR Stage 2' folder ('Norton-etal-2007-replication-real-data.sav', 'Horsham-etal-PCIRR-Norton-etal-2007-rep-ext-preprint-v5.pdf'),
+    all dated 2024-11-19 (file names and dates only; not opened). The Stage 2 PCI RR recommendation
+    is https://doi.org/10.24072/pci.rr.100947 (2025-02-21, OpenAlex). 2024-11-19 is seven weeks after the
+    latest training cutoff in the primary model set (2024-09-30): eligible, with a thin margin.
+    Studies 1a, 1b, 2 and 4 were run in one session in random order. Study 1a (five randomly assigned
+    item versions, pooled in the original test) is not drafted: the pipeline takes one text per condition.
+    Studies 2 and 4 are excluded (randomly drawn trait lists; quasi-experimental grouping).
+
+population:
+  description: "U.S. American college students recruited on Prolific (Stage 1 preprint v4, 'Participants and design')"
+  countries: {"United States": 1.0}
+  student_share: 1.0
+  # age and gender are not stated in the Stage 1 (it reports simulated data only). PI to set.
+
+design:
+  type: one_sample
+  conditions:
+    - id: only
+      text: |
+        When you meet an individual for the first time, you tend to like that person more when...
+  dv:
+    type: choice
+    question: "Your answer:"
+    options: ["I know more about that person", "I know less about that person"]
+    target_option: "I know more about that person"
+  hypothesis:
+    reference: 0.5
+    side: above
+    direction: "More than half answer that they like a new person more when they know more about that person."
+  materials_source: "Qualtrics export PCIRR_Norton-etal-2007-replication-extension.pdf (OSF project https://osf.io/j6tqr, folder 'PCIRR Stage 1/Materials', dated 2024-06-03), block 'Study 1b'"
+  materials_adaptations: "Question stem and both answers verbatim. 'Your answer:' is added by the pipeline because the stem itself is the item."
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-15"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15: no FAIL (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "Confirm first_public_date. 2024-11-19 is the OSF date of the Stage 2 files and the margin over the 2024-09-30 primary cutoff is only seven weeks; check that no preprint, thesis or talk showed results earlier."
+      resolution: "The code route (oracle.py second-screen, 2026-12-15) re-read every file date from the OSF API; first_public_date is the earliest results-like file, and it is after the primary set's latest cutoff (2023-12-31 since D23)."
+    - item: "The original wording ('Would you like the person more when you know more about that person or know less about him or her?') differs from the replication's ('When you meet an individual for the first time, you tend to like that person more when...'). The replication's wording is used, as the forecast is of the replication."
+      resolution: "Default adopted: the replication's wording is used, as drafted."
+    - item: "Uses the one-sample test on a choice outcome added in v1.5.0 (binomial test against 50%). Confirm this is how replication success will be coded from the Stage 2 report."
+      resolution: "Q25 adopted under D22: binomial test against 50%; success is coded the same way from the Stage 2 report."
+    - item: "Set population age and gender."
+      resolution: "Population age and gender: the pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; country as stated), because the replication's real demographics are in its results files, which are never opened. Original DOI added from OpenAlex (2026-12-15)."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: choice_vignette
+  domain: social_cognition
+  original_year: 2007
+  log10_original_n: 1.6902   # log10 of original.n_total = 49
+  original_sample_weird: 1   # Stage 1 deviations table: Study 1b 'recruited MIT undergraduates'
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 0
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 1
+  finding_famous: 1
+features_note: "No information is varied (one-sample belief question); 'know more' is the conventional answer."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: j6tqr
+  materials_file: "PCIRR_Norton-etal-2007-replication-extension.pdf"
+  materials_folder: "PCIRR Stage 1/"
+  first_results_file: "Norton-etal-2007-replication-real-data.sav"
+  verbatim_allow: ["Your answer:"]   # pipeline-added answer prompt, see materials_adaptations
+  stats_file: "PCIRR-S1-RNR2-Norton-etal-2007-rep-ext-supplementary.docx"
+  stats_folder: "PCIRR Stage 1/PCIRR submission following R&R 3/"
+  stats:
+    - id: cells
+      kind: one_proportion
+      k: 43
+      n: 49
+      reference: 0.5
+      quote: 'Descriptives: "The more they learned about that person" = 88% (43/49).'
+    - id: reported
+      kind: chi2
+      value: 27.94
+      df: 1
+      n: 49
+      quote: "χ²(1, N = 49) = 27.94, p < .001."
+  effect_d_from: cells
+  p_value_from: cells

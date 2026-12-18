@@ -1,0 +1,15 @@
+target_id,rep_effect_d,rep_se,rep_p_value,date_public,source_url,notes
+DEMO_01,0.27,0.141,0.055822882052761445,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_02,0.428,0.141,0.0024512393619442433,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_03,0.076,0.141,0.5918265592843628,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_04,0.376,0.141,0.0078094171802072085,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_05,-0.288,0.141,0.04161882738010662,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_06,0.584,0.141,3.654167542909887e-05,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_07,-0.179,0.141,0.20582804125842724,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_08,0.271,0.141,0.05544756425546751,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_09,-0.101,0.141,0.4731203182709939,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_10,0.237,0.141,0.09327387443591419,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_11,0.08,0.141,0.570075485183225,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_12,0.139,0.141,0.3245599247146572,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_13,0.09,0.141,0.5229456523912244,2026-12-01,https://example.org/fake,FAKE demo outcome
+DEMO_14,0.341,0.141,0.015839459468883498,2026-12-01,https://example.org/fake,FAKE demo outcome

@@ -1,0 +1,126 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-14 from public OSF files only. No results were opened.
+# Every value below names its source. Items under `pi_review` must be
+# cleared by the PI before this file moves to targets/specs/.
+
+id: LIVE_CORE_GrayWegner2009_S4a_pain
+arm: live
+role: target
+
+original:
+  citation: "Gray, K., & Wegner, D. M. (2009). Moral typecasting: Divergent perceptions of moral agents and moral patients. Journal of Personality and Social Psychology, 96(3), 505-520."
+  doi: "10.1037/a0013748"   # from OpenAlex, 2026-12-15
+  finding_summary: "Study 4a: a man who led a moral transgression (leaving a restaurant without paying) was seen as feeling less pain than his follower, compared with a man who led a non-moral action (booking flights)."
+  effect_d: 0.44
+  effect_conversion_note: "Perceived patiency, moral vs nonmoral condition: F(1, 101) = 4.92, d = 0.44, 95% CI [0.04, 0.83], as computed by the replication team (Stage 1 supplementary, section 'Study 4a: Moral agency vs. general agency'). Check: t = sqrt(4.92) = 2.218; d = 2t/sqrt(df) = 0.441."
+  n_total: 103
+  p_value: 0.0288   # recomputed from F(1, 101) = 4.92; the original reports only p < .05
+  test: "between-subjects effect of condition on perceived patiency (pain), F(1, 101)"
+  source: "Xiao & Feldman (2025) Stage 1 preprint v2 and supplementary, https://osf.io/txjbv (file Xiao-Feldman-2025-Gray-Wegner-2009-replications-extensions-preprint-v2.pdf, supplementary p. 4-5)"
+
+replication:
+  project: "CORE team (Xiao & Feldman, University of Hong Kong): preregistration in Registered Report Stage 1 format"
+  url: "https://osf.io/txjbv"
+  stage1_url: null     # no PCI RR recommendation found; PI to confirm whether this was submitted to PCI RR
+  status: live         # see notes: data collection status unknown
+  ipa_date: null
+  expected_report_date: null   # unknown; no timeline in the manuscript
+  first_public_date: null
+  planned_n_per_condition: 150 # "150 in each condition" in the three-condition design, total N = 450 (Stage 1 preprint, 'Power and sensitivity analyses')
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    Registered on OSF 2025-05-26 (https://osf.io/txjbv). The manuscript states that method and
+    results were written from Qualtrics-simulated data and that no data collection had taken place.
+    On 2026-12-14 the OSF project (https://osf.io/d3j2y) had no file changed after 2025-05-26 and
+    no Stage 2 or real-data file. In the replication this is 'Experiment 3'; it adds a third
+    (good agency) condition that the original did not have, so it is not part of this contrast.
+    Participants complete three studies in random order; this one may come first, second or third.
+    Before the DV, participants answer two comprehension questions and one manipulation check
+    ("Who, between Marcus and Juan, acted more intentionally?"). The preregistered analysis is an
+    ANCOVA with that manipulation check as a covariate; the forecast here is for the simple
+    two-condition difference.
+
+population:
+  description: "U.S. American adults recruited on Prolific (Stage 1 preprint, 'Participants')"
+  countries: {"United States": 1.0}
+  # age, gender and student shares are not stated in the Stage 1 (collected after the study). PI to set.
+
+design:
+  type: between
+  conditions:
+    - id: neutral_agency
+      text: |
+        Marcus and Juan are two men going on a business trip in the next week. As they plan their journey, Juan suggests to Marcus that they book a specific set of flights. Juan says that he knows how to secure the best offer from the airline. He also lays out a schedule of local transportation, which he thinks fits the time of the flights well and will be convenient and economical. Marcus is persuaded, and the two book that specific set of flights suggested by Juan.
+    - id: bad_agency
+      text: |
+        Marcus and Juan are two men having their lunch at a restaurant. After they finish, Juan suggests to Marcus that they leave the restaurant without paying the bill. Juan says that since it is lunchtime, restaurant staff are busy and nobody is paying attention to them. He further plans out a runaway route that he thinks will avoid all surveillance cameras. Marcus is persuaded, and the two leave the restaurant without paying the bill at the end.
+  dv:
+    type: likert
+    question: "Imagine that Marcus and Juan each tripped and hurt his hands on the sidewalk. If you had to guess between Marcus and Juan, who felt more pain?"
+    scale_min: 1
+    scale_max: 7
+    labels: ["Definitely Marcus", "Definitely Juan"]
+    # full verbatim labels, in order: Definitely Marcus / Probably Marcus / Possibly Marcus /
+    # Can't Decide / Possibly Juan / Probably Juan / Definitely Juan. The team codes them -3 to 3.
+  hypothesis:
+    contrast: [neutral_agency, bad_agency]
+    direction: "Juan is rated as feeling more pain when he led a neutral action than when he led a moral transgression."
+  materials_source: "Qualtrics export Moral_Typecasting_replication_Gray_and_Wegner_2009.pdf, blocks 'study 3 comprehension check' and 'study 3 dependent variables', https://osf.io/d3j2y (Pre-registration/Qualtrics materials)"
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-14"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15: no FAIL (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "Confirm it is still live: no public results anywhere (search the title; ask the CORE team if unsure). CORE usually collects data within days of registering, so results may exist privately."
+      resolution: "Code route 2026-12-15: no results-like file in OSF project d3j2y (S5); taken as live under D22. Re-checked at freeze and again before scoring. The CORE outreach email (OUTREACH_DRAFTS.md) also asks."
+    - item: "Add the original DOI and set population age and gender."
+      resolution: "Population age and gender: the pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; country as stated), because the replication's real demographics are in its results files, which are never opened. Original DOI added from OpenAlex (2026-12-15)."
+    - item: "Decide whether to forecast the simple two-condition difference or the covariate-adjusted one."
+      resolution: "Default adopted: the simple two-condition difference is forecast, as drafted."
+    - item: "The replication scale runs Marcus (low) to Juan (high); the original ran 1 = definitely Michael to 7 = definitely Jeffrey. Same direction, different names."
+      resolution: "Noted; the replication's names (Marcus, Juan) are used verbatim and the direction is the same. No change."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: rating_vignette
+  domain: moral
+  original_year: 2009
+  log10_original_n: 2.0128   # log10 of original.n_total = 103
+  original_sample_weird: 1   # Stage 1 (osf d3j2y): participants 'recruited from on and near an urban university campus' (US)
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 1
+  finding_famous: 1
+features_note: "Stated fact differs (neutral act vs transgression); equal pain is the obvious answer."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: d3j2y
+  materials_node: txjbv
+  materials_file: "Moral_Typecasting_replication_Gray_and_Wegner_2009.pdf"
+  first_results_file: null   # live target: the code checks that no results-like file exists
+  stats_node: txjbv
+  stats_file: "Xiao-Feldman-2025-Gray-Wegner-2009-replications-extensions-preprint-v2.pdf"
+  stats:
+    - id: reported
+      kind: f_1
+      value: 4.92
+      df2: 101
+      quote: "nonmoral condition), F(1, 101) = 4.92, p < .05"
+  effect_d_from: reported
+  p_value_from: reported

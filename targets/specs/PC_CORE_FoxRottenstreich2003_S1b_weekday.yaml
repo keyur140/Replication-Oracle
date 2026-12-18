@@ -1,0 +1,126 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-15 from the replication's public Stage 1 files on OSF. The replication's
+# real-data files and results manuscripts were NOT opened; no outcome is recorded here.
+# Every value below names its source. Open points and how each was resolved are under `pi_signoff`.
+
+id: PC_CORE_FoxRottenstreich2003_S1b_weekday
+arm: post_cutoff
+role: target
+
+original:
+  citation: "Fox, C. R., & Rottenstreich, Y. (2003). Partition priming in judgment under uncertainty. Psychological Science, 14(3), 195-200."
+  doi: "10.1111/1467-9280.02431"
+  finding_summary: "Study 1b: people judged it more likely that the warmest day of next week falls on a weekday when the question was framed over the seven days (class partition, ignorance prior 5/7) than when it was framed as weekdays versus weekend (case partition, prior 1/2)."
+  effect_d: 0.850
+  effect_conversion_note: "Stage 1 Table 3, Study 1b: n = 22 (case) and 20 (class); means 0.61 (case) and 0.72 (class); Welch's t = 2.75, df = 22, p = .01; the replication team gives d = 0.87 [0.22, 1.51]. Recomputed here from t and the group sizes: d = t x sqrt(1/22 + 1/20) = 0.850. p recomputed from t(22) = 2.75: 0.0117."
+  n_total: 42
+  p_value: 0.0117
+  test: "Welch's t-test, t(22) = 2.75"
+  source: "Ding & Feldman (2024) Stage 1 manuscript, file Ding-Feldman-2024-PCIRR-S1-Fox-Rottenstreich-2003-replication-registered-report-preprint-v2.pdf (OSF project https://osf.io/g9czs, folder 'PCIRR Stage 1/PCIRR submission following R&R', 2024-05-23), Table 3"
+
+replication:
+  project: "CORE team (Ding & Feldman, University of Hong Kong): PCI RR Registered Report, replication and extensions of Fox and Rottenstreich (2003)"
+  url: "https://osf.io/g9czs"
+  stage1_url: null
+  status: reported
+  ipa_date: null
+  first_public_date: "2024-06-29"   # OSF creation date of the Stage 2 preprint, from the code route; see notes
+  planned_n_per_condition: 300   # Stage 1, 'Power and sensitivity analyses': 600 in total, two between-subjects conditions
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    OSF project https://osf.io/g9czs. The folder 'PCIRR Stage 2/PCIRR-S2 submission' holds the Stage 2 preprint v3 and
+    manuscript; the preprint was created on OSF 2024-06-29 (last modified 2024-07-02); the real-data files in 'PCIRR Stage 2/Data and code' are dated 2025-02-28 (file names
+    and dates only; not opened). 2024-06-29 is after the primary set's latest cutoff (2023-12-31, D23). Participants
+    did Studies 1a, 1b, 3 and 4 in one session, each between-subjects (case or class prime). On the same page the
+    replication adds a complementary item (weekend rather than weekday); only the original item is used here.
+
+population:
+  description: "U.S. American adults recruited on Prolific (Stage 1, Table 4)"
+  countries: {"United States": 1.0}
+
+design:
+  type: between
+  conditions:
+    - id: class_prime
+      text: |
+        Probability Estimation: Weekly weather in your area
+        In this part, you are estimating the probability of an event's occurrence.
+        Please respond using percentages ranging from 0% (0% likelihood event will happen) to 100% (100% likelihood event will happen). Round your numerical responses to two decimal places. Simply enter the numerical value without the "%" symbol. For instance, enter 0 for 0% and 100 for 100%.
+        The following question refers to weather in your area in the upcoming week beginning Monday and continuing through next Sunday.
+      question: "Please estimate the probability that in your area the warmest day of the week next week (in terms of afternoon high temperature) will fall on a weekday (Mon-Fri) rather than the weekend (Sat-Sun). (0-100)"
+    - id: case_prime
+      text: |
+        Probability Estimation: Weekly weather in your area
+        In this part, you are estimating the probability of an event's occurrence.
+        Please respond using percentages ranging from 0% (0% likelihood event will happen) to 100% (100% likelihood event will happen). Round your numerical responses to two decimal places. Simply enter the numerical value without the "%" symbol. For instance, enter 0 for 0% and 100 for 100%.
+        The following question refers to weather in your area in the upcoming week beginning Monday and continuing through next Sunday.
+      question: "Please estimate the probability that in your area the high temperature next week during the week (Mon-Fri) will be warmer than the high temperature on the weekend (Sat-Sun). (0-100)"
+  dv:
+    type: numeric
+    question: "(0-100)"
+    min: 0
+    max: 100
+  hypothesis:
+    contrast: [class_prime, case_prime]
+    direction: "Higher probability estimates for the weekday event under the class (seven-day) framing than under the case (weekday versus weekend) framing."
+  materials_source: "Qualtrics export Fox_and_Rottenstreich_2003_replication_extension.pdf (project https://osf.io/g9czs, folder 'PCIRR Stage 1/Qualtrics survey', 2024-06-09), blocks 'Partition_Study 1b_Judgement_Case' and 'Partition_Study 1b_Judgement_Class Weekly weather'; design in Stage 1 Table 3"
+  materials_adaptations: "Only the first item on each page (the original target event) is asked; the complementary item that the replication adds is left out."
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-15"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15 (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "The replication team reports d = 0.87; recomputed from t and the group sizes it is 0.850."
+      resolution: "Default adopted: 0.850, the value the pipeline's own conversion gives, recomputed by the code route; the team's 0.87 is recorded in effect_conversion_note."
+    - item: "The original reported means as proportions (0.61, 0.72); the replication asks for 0 to 100."
+      resolution: "Default adopted: the replication's 0 to 100 scale. d does not depend on the scale."
+    - item: "The complementary item on the same page is left out."
+      resolution: "Default adopted: original item only (materials_adaptations)."
+    - item: "Population age and gender."
+      resolution: "The pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; United States), because the replication's real demographics are in its results files, which are never opened."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: numeric_estimate
+  domain: judgment_decision
+  original_year: 2003
+  log10_original_n: 1.6232   # log10 of original.n_total = 42
+  original_sample_weird: 1   # Stage 1 supplementary: Study 1b 'Duke University M.B.A. students'; Study 4 'Duke University M.B.A. students'
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 0
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 1
+  finding_famous: 1
+features_note: "Same event, different partition wording; 5/7 is a computable correct answer."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: g9czs
+  materials_file: "Fox_and_Rottenstreich_2003_replication_extension.pdf"
+  materials_folder: "PCIRR Stage 1/"
+  first_results_file: "Ding-Feldman-2024-PCIRR-S2-Fox-Rottenstreich-2003-replication-registered-report-preprint-v3.pdf"
+  stats_file: "Ding-Feldman-2024-PCIRR-S1-Fox-Rottenstreich-2003-replication-registered-report-preprint-v2.pdf"
+  stats:
+    - id: reported
+      kind: t_independent
+      value: 2.75
+      df: 22
+      n1: 22
+      n2: 20
+      quote: ["n Case 41 22 32 74 Class 53 20 41 70", "Welch's t t - 2.75 - df - 22 -"]
+  effect_d_from: reported
+  p_value_from: reported

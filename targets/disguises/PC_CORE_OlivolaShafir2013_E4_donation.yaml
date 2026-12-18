@@ -1,0 +1,29 @@
+# Disguised materials for PC_CORE_OlivolaShafir2013_E4_donation (PROTOCOL section 9, D13; drafted for Q20).
+# Surface details change (names, places, products, wording); the manipulation, the numbers,
+# and the number and order of answer options and scale labels stay the same. A disguised
+# option replaces the original option at the same position.
+# status: DRAFT = written by Claude, not yet approved. The real freeze refuses DRAFT.
+# To approve: set status: APPROVED, approved_by and approved_on (or use screening/disguise_review.html).
+# `avoid` lists surface terms of the original that must not appear in any disguised prompt
+# (checked by `python oracle.py validate`).
+target_id: PC_CORE_OlivolaShafir2013_E4_donation
+status: APPROVED
+drafted_by: Claude (AI assistant) for the PI, 2026-12-15
+approved_by: "KEYUR SHAILESHKUMAR PATEL"
+approved_on: '2026-12-15'
+avoid:
+- picnic
+- genocide
+- nonprofit organization
+notes: Picnic -> park barbecue (easy, pleasant); the five-mile run is kept as the painful, effortful event. Cause reworded; matching rule, 5,000 attendees and the $0-$100 range kept.
+conditions:
+  run_painful:
+    text: |
+      Please read the description below carefully and imagine that you are deciding whether to take part in this fundraiser:
+      Imagine a charity holding a five-mile sponsored run to raise money for families driven from their homes by war and mass killing. To take part, you must donate some amount of money (more than $0). The charity will match the donation of every person who takes part. That is, two dollars will be given for every dollar collected from the people taking part, so the total raised will be twice what is collected. Every dollar raised at the run goes to helping families driven from their homes by war and mass killing. 5,000 people are expected to take part.
+    question: How much money would you donate to take part in the run? I would donate $ _____ . ($0-$100)
+  picnic_easy:
+    text: |
+      Please read the description below carefully and imagine that you are deciding whether to take part in this fundraiser:
+      Imagine a charity holding an afternoon barbecue in a park to raise money for families driven from their homes by war and mass killing. To come, you must donate some amount of money (more than $0). The charity will match the donation of every person who comes. That is, two dollars will be given for every dollar collected from the people who come, so the total raised will be twice what is collected. Every dollar raised at the barbecue goes to helping families driven from their homes by war and mass killing. 5,000 people are expected to come.
+    question: How much money would you donate to come to the barbecue? I would donate $ _____ . ($0-$100)

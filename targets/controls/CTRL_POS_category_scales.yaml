@@ -1,0 +1,92 @@
+# Known-answer control. Materials verbatim from Many Labs 1 (https://osf.io/xvpu3), entered 2026-12-14.
+# Known human effect: Klein et al. (2014) Many Labs 1, Table 2, weighted aggregate d.
+# Any wording that is not Many Labs 1 text is listed under materials_adaptations.
+id: CTRL_POS_category_scales
+arm: control
+role: positive_control
+known_human_effect_d: 0.49
+known_effect_source: 'Many Labs 1 (Klein et al., 2014), low vs high category scales: Table 2 p. 148, weighted d = 0.49, 99% CI [0.40, 0.58], N = 5,899'
+materials_status: VERBATIM Many Labs 1 wording (checked by script against the source file)
+control_note: Coded 1 = reports more than 2.5 hours a day; the matching categories differ by scale.
+original:
+  citation: 'Schwarz, N., Hippler, H.-J., Deutsch, B., & Strack, F. (1985). Response scales: Effects of category range on reported behavior. Public Opinion Quarterly, 49, 388-395.'
+  finding_summary: People report more TV watching when the answer scale offers higher categories.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 1
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 1 participants (US and international, students and online)
+  age:
+    mean: 25
+    sd: 9
+    min: 18
+    max: 70
+  female_share: 0.6
+  student_share: 0.7
+  countries:
+    United States: 0.7
+    United Kingdom: 0.1
+    Canada: 0.1
+    Netherlands: 0.1
+design:
+  type: between
+  conditions:
+  - id: high_scale
+    text: 'How much television do you watch per day?
+
+      A: Up to two and a half hours
+
+      B: Two and a half to three hours
+
+      C: Three to three and a half hours
+
+      D: Three and a half to four hours
+
+      E: Four to four and a half hours
+
+      F: More than four and a half hours'
+  - id: low_scale
+    text: 'How much television do you watch per day?
+
+      A: Up to a half hour
+
+      B: Half an hour to an hour
+
+      C: One to one and a half hours
+
+      D: One and a half to two hours
+
+      E: Two to two and a half hours
+
+      F: More than two and a half hours'
+  dv:
+    type: choice
+    question: Give the letter of your answer.
+    options:
+    - A
+    - B
+    - C
+    - D
+    - E
+    - F
+    target_option: F
+    target_option_by_condition:
+      low_scale: F
+      high_scale:
+      - B
+      - C
+      - D
+      - E
+      - F
+  hypothesis:
+    contrast:
+    - high_scale
+    - low_scale
+    direction: more people report more than two and a half hours a day with the high-range scale
+materials_source: Many Labs 1 'Measures_US_Version.docx' (https://osf.io/xvpu3, Methods and Study Materials), read 2026-12-14
+materials_adaptations: Question and answer options verbatim. Many Labs 1 used a drop-down; the letters A to F and 'Give the letter of your answer.' are added by the pipeline.
+known_effect_check: Weighted d re-checked 2026-12-14 against Table 2 of the Many Labs 1 manuscript PDF on OSF (https://osf.io/wx7ck, ManyLabsManuscript.pdf).

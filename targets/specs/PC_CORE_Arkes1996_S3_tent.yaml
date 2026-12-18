@@ -1,0 +1,131 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-15 from the replication's public Stage 1 files on OSF. The replication's
+# real-data files, figures and results manuscripts were NOT opened; no outcome is recorded here.
+# Every value below names its source. The former `pi_review` items and how each was resolved are under `pi_signoff`.
+
+id: PC_CORE_Arkes1996_S3_tent
+arm: post_cutoff
+role: target
+
+original:
+  citation: "Arkes, H. R. (1996). The psychology of waste. Journal of Behavioral Decision Making, 9(3), 213-224."
+  doi: "10.1002/(SICI)1099-0771(199609)9:3<213::AID-BDM230>3.0.CO;2-1"   # from OpenAlex, 2026-12-15
+  finding_summary: "Study 3: people were more likely to keep investing in a failing tent project when abandoning it meant selling the material for scrap (waste) than when a roofer could put the material to use."
+  effect_d: 0.571
+  effect_conversion_note: "The original statistics in the Stage 1 do not agree with each other. The text and Table 1 give 23 of 26 (88%) continuing in the scrap (no utility) condition and 19 of 26 (66%) in the roofer (utility) condition, chi2(1) = 4.15, p < .05, with 55 participants in the study. 19 of 26 is 73%, not 66%, and 26 + 26 = 52, not 55. Recomputed from 23/26 vs 19/26: chi2 = 1.981 (p = 0.159), lnOR = 1.0381, d = 0.572. Recomputed from 23/26 vs 19/29 (which matches 66% and N = 55): chi2 = 3.998 (p = 0.0455), lnOR = 1.3950, d = 0.769. No 2 x 2 table with N = 55 and these percentages gives 4.15. The value used here comes from the reported chi2 and N: phi = sqrt(4.15 / 55) = 0.2747, d = 2 phi / sqrt(1 - phi^2) = 0.571. It agrees with the Chinn d from the printed counts (0.572)."
+  n_total: 55
+  p_value: 0.0416   # p for the reported chi2(1) = 4.15
+  test: "chi-square test of independence, chi2(1) = 4.15 as reported (internally inconsistent counts; see effect_conversion_note)"
+  source: "Zhu & Feldman (2024) Stage 1 manuscript, file Zhu-Feldman-2024-Arkes-1996-replication-extension-registered-report-preprint-v3.pdf (OSF project https://osf.io/gf8rc, folder 'PCIRR Stage 1/PCIRR submission following R&R 2', 2024-04-30), section 'Study 3: Tent project' and Table 1"
+
+replication:
+  project: "CORE team (Zhu & Feldman, University of Hong Kong): PCI RR Registered Report, replication and extensions of Arkes (1996) Studies 1-3"
+  url: "https://osf.io/gf8rc"
+  stage1_url: "https://doi.org/10.24072/pci.rr.100657"   # PCI RR Stage 1 recommendation, from OpenAlex
+  status: reported
+  ipa_date: "2024-05-07"   # Stage 1 recommendation date recorded in the screening log; PI to confirm
+  first_public_date: "2024-06-04"   # same evidence as PC_CORE_Arkes1996_S2_tax_rebate (see its notes)
+  planned_n_per_condition: 330   # total target N = 660, two conditions per study (Stage 1, 'Power analysis'); sensitivity computed at N = 600
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    Same project, participants and evidence dates as PC_CORE_Arkes1996_S2_tax_rebate: real-data files and the
+    Stage 2 preprint first appear on OSF on 2024-06-04 (names and dates only; not opened). PCI RR recommendation
+    https://doi.org/10.24072/pci.rr.100801 dated 2024-09-18 (OpenAlex). 2024-06-04 is after the primary set's
+    latest cutoff after D20 (2024-04-30, unconfirmed: Q7). The replication doubled the original amounts
+    ($40,000 invested and $5,000 abandonment value in the original, per the Stage 1 summary; $80,000 and $10,000 here).
+    The answer options name the abandonment route, so they differ by condition; they are given verbatim
+    per condition with `options` (supported since v1.6.0).
+
+population:
+  description: "U.S. American adults recruited on Prolific (Stage 1, 'Participants')"
+  countries: {"United States": 1.0}
+  # age, gender and student shares in the Stage 1 come from simulated data. PI to set.
+
+design:
+  type: between
+  conditions:
+    - id: scrap_waste
+      text: |
+        As the owner of your own company, you have used $80,000 of your company's research funds to develop a type of plastic cloth which would be used to manufacture camping tents. This material is very light, so backpackers would find it easy to carry from one campsite to another. Furthermore it is completely waterproof, so it could keep campers dry, no matter how hard it was raining. The best part is that the cloth cannot be punctured. It is so durable that campers could use it without fear of accidentally damaging the tent.
+        When the project is 90% completed, another firm begins marketing a waterproof tent that is made of material that is more durable than the material you have developed. It is also apparent that their tent is much cheaper than the tent you are building, and furthermore, it is much lighter. The question is: should you invest the last 10% of your research funds to finish your tent, or should you just abandon the project?
+        If you abandon the project, you could sell all the cloth you've developed for its scrap value, which is $10,000.
+      options: ["Invest the last 10% of your research funds to finish your tent (you have invested $80,000)", "Abandon the project and sell for its scrap value of $10,000"]
+    - id: roofer_utility
+      text: |
+        As the owner of your own company, you have used $80,000 of your company's research funds to develop a type of plastic cloth which would be used to manufacture camping tents. This material is very light, so backpackers would find it easy to carry from one campsite to another. Furthermore it is completely waterproof, so it could keep campers dry, no matter how hard it was raining. The best part is that the cloth cannot be punctured. It is so durable that campers could use it without fear of accidentally damaging the tent.
+        When the project is 90% completed, another firm begins marketing a waterproof tent that is made of material that is more durable than the material you have developed. It is also apparent that their tent is much cheaper than the tent you are building, and furthermore, it is much lighter. The question is: should you invest the last 10% of your research funds to finish your tent, or should you just abandon the project?
+        If you abandon the project, a roofer said that he'd buy all the cloth you've developed so far for $10,000. He wants to sew all the tent-sized pieces together into one big tarp. He said this would come in handy as a waterproof tarp to place over roofs after he's taken old shingles off. If it rains before he gets the new shingles on, the exposed wood on the roof would be protected by the big tarp. Unfortunately you can't manufacture the cloth in this large size, and nobody wants a tarp of tent-sized pieces sewn together. The roofer can really use the cloth you've manufactured so far, however.
+      options: ["Invest the last 10% of your research funds to finish your tent (you have invested $80,000)", "Abandon the project and sell the tent material to the roofer for $10,000"]
+  dv:
+    type: choice
+    question: "Please check the option you prefer:"
+    options: ["Invest the last 10% of your research funds to finish your tent (you have invested $80,000)", "Abandon the project"]   # generic labels; each condition shows its own verbatim options
+    target_option: "Invest the last 10% of your research funds to finish your tent (you have invested $80,000)"
+  hypothesis:
+    contrast: [scrap_waste, roofer_utility]
+    direction: "More participants keep investing in the tent project when abandoning means selling for scrap than when a roofer can use the material."
+  materials_source: "Qualtrics export PCIRR_Arkes_1996_replication_and_extension.pdf (project https://osf.io/gf8rc, folder 'PCIRR Stage 1/Qualtrics survey', 2024-05-08), blocks 'Study3A Sunk cost No waste (sell to roofer)' and 'Study3B Sunk cost Waste (scrap value)'; design in Stage 1 Table 1 and supplementary coding (1 = invest, 0 = abandon)"
+  materials_adaptations: "The block title 'The tent project' and the lead-in 'Please read the following carefully, imagine yourself in that situation, and answer the questions that follow:' are left out; the pipeline's own study frame replaces them. The comprehension questions and the reminder page are not simulated. Each condition shows its own answer options, verbatim."
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-15"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15: no FAIL (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "The original counts are inconsistent (see effect_conversion_note). effect_d = 0.571 uses the reported chi2 and N; the alternative reading 19/29 gives 0.769. Check the original article's Table or text if available."
+      resolution: "Default adopted: effect_d = 0.571 from the reported chi-square and N, as drafted (recomputed by the code route: PASS). The inconsistency stays documented in effect_conversion_note."
+    - item: "Eligibility rests on D20 and on Mistral Nemo's cutoff (Q7), and on 'Arkes-coded-output.sav' (2024-04-15) being simulated data (see the Study 2 spec)."
+      resolution: "Superseded by D23 (primary cutoff 2023-12-31); see the Study 2 spec for the simulated-data file."
+    - item: "Clustering (Q26): same paper and participants as PC_CORE_Arkes1996_S2_tax_rebate."
+      resolution: "Q26 adopted under D22: all targets from one paper are kept and analysed as one cluster, with a one-target-per-study sensitivity run."
+    - item: "Set population age and gender, add the original DOI and the Stage 1 recommendation link."
+      resolution: "Population age and gender: the pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; country as stated), because the replication's real demographics are in its results files, which are never opened. Original DOI added from OpenAlex (2026-12-15). Stage 1 recommendation: https://doi.org/10.24072/pci.rr.100657 (2024-05-07, OpenAlex)."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: choice_vignette
+  domain: judgment_decision
+  original_year: 1996
+  log10_original_n: 1.7404   # log10 of original.n_total = 55
+  original_sample_weird: 1   # Stage 1 Table 'Differences and similarities': geographic origin 'US' for Studies 2 and 3
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 1
+  finding_famous: 1
+features_note: "Stated fact differs (scrap vs reuse); sunk-cost 'textbook' answer is salient."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: gf8rc
+  materials_file: "PCIRR_Arkes_1996_replication_and_extension.pdf"
+  materials_folder: "PCIRR Stage 1/"
+  first_results_file: "Arkes-1996-real-data.sav"
+  stats_file: "Zhu-Feldman-2024-Arkes-1996-replication-extension-registered-report-preprint-v3.pdf"
+  stats:
+    - id: cells_as_printed
+      kind: two_proportions
+      a: [23, 26]   # scrap (no utility): continued / n
+      b: [19, 26]   # roofer (utility): continued / n
+      quote: "in the no utility condition, 23 out of 26 participants (88%) chose to continue the project and escalate their commitment to a losing course of action. In contrast, in the utility condition, only 19 out of 26 participants (66%) chose to continue the project"
+    - id: reported
+      kind: chi2
+      value: 4.15
+      df: 1
+      n: 55
+      quote: "chose to continue the project (χ²(1) = 4.15, p < .05)."
+  effect_d_from: reported
+  p_value_from: reported

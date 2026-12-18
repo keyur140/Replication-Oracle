@@ -1,0 +1,55 @@
+# Known-answer control. Materials verbatim from Many Labs 1 (https://osf.io/xvpu3), corrected 2026-12-14.
+id: CTRL_POS_sunk_cost
+arm: control
+role: positive_control
+known_human_effect_d: 0.27
+known_effect_source: Many Labs 1 (Klein et al., 2014), sunk costs
+original:
+  citation: Oppenheimer, D. M., Meyvis, T., & Davidenko, N. (2009). Instructional manipulation checks. JESP, 45, 867-872 (sunk-cost item, after Thaler 1985).
+  finding_summary: People are more likely to attend an unpleasant event if they paid for the ticket.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 1
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: US adults, online panel
+  age:
+    mean: 35
+    sd: 12
+    min: 18
+    max: 75
+  female_share: 0.5
+  student_share: 0.1
+  countries:
+    United States: 1.0
+design:
+  type: between
+  conditions:
+  - id: paid
+    text: 'Imagine that your favorite football team is playing an important game. You have a ticket to the game that you have paid handsomely for. However, on the day of the game, it happens to be freezing cold.
+
+      '
+  - id: free
+    text: 'Imagine that your favorite football team is playing an important game. You have a ticket to the game that you have received for free from a friend. However, on the day of the game, it happens to be freezing cold.
+
+      '
+  dv:
+    type: likert
+    question: What do you do?
+    scale_min: 1
+    scale_max: 9
+    labels:
+    - Definitely stay at home
+    - Definitely go to the game
+  hypothesis:
+    contrast:
+    - paid
+    - free
+    direction: higher likelihood of going when the ticket was paid for
+materials_status: VERBATIM Many Labs 1 wording (checked by script against the source file)
+materials_source: Many Labs 1 'Measures_US_Version.docx' (https://osf.io/xvpu3, Methods and Study Materials), read 2026-12-14
+materials_adaptations: 'Verbatim. Changed 2026-12-14: the free condition previously read ''that a friend gave you for free'' and the question was paraphrased.'
+known_effect_check: 'Weighted d re-checked 2026-12-14 against Table 2 of the Many Labs 1 manuscript PDF on OSF (https://osf.io/wx7ck, ManyLabsManuscript.pdf). Sunk costs: weighted d = 0.27, 99% CI [0.20, 0.34].'

@@ -1,0 +1,40 @@
+# Negative control. The two conditions differ only in an irrelevant detail,
+# so the true effect is zero. Measures each model's false-positive rate.
+id: CTRL_NEG_placebo
+arm: control
+role: negative_control
+known_human_effect_d: 0.0
+original:
+  citation: "Placebo manipulation constructed for this study (no original)."
+  finding_summary: "None: irrelevant detail, expected null."
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: "internal"
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: "US adults, online panel"
+  age: {mean: 35, sd: 12, min: 18, max: 75}
+  female_share: 0.5
+  student_share: 0.1
+  countries: {"United States": 1.0}
+design:
+  type: between
+  conditions:
+    - id: version_1
+      text: |
+        You visit a new coffee shop in your neighborhood. The coffee costs about the same as elsewhere, the staff are polite, and you wait about five minutes. The shop's paper cups are white.
+    - id: version_2
+      text: |
+        You visit a new coffee shop in your neighborhood. The coffee costs about the same as elsewhere, the staff are polite, and you wait about five minutes. The shop's paper cups are off-white.
+  dv:
+    type: likert
+    question: "How likely are you to return to this coffee shop? (1 = very unlikely, 7 = very likely)"
+    scale_min: 1
+    scale_max: 7
+    labels: ["very unlikely", "very likely"]
+  hypothesis:
+    contrast: [version_1, version_2]
+    direction: "none (null expected)"

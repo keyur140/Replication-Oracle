@@ -1,0 +1,88 @@
+# =====================================================================
+# TARGET SPEC TEMPLATE. Copy to targets/specs/<ID>.yaml and fill in.
+# One file = one finding (one hypothesis test) to forecast.
+# A multi-study replication (e.g. a CORE paper testing 5 effects) gets
+# one file per effect, with ids like CORE_Thaler1999_P3.
+#
+# Golden rule: transcribe materials VERBATIM from the replication's
+# Stage 1 protocol / OSF materials. Do not paraphrase. Do not look at
+# any results (live arm) before the freeze.
+# =====================================================================
+
+id: LIVE_Author2026_S1           # unique, no spaces
+arm: live                        # live | post_cutoff
+role: target
+
+original:
+  citation: "Author, A. (2010). Title. Journal, vol, pages."
+  doi: "10.xxxx/xxxxx"
+  finding_summary: "One sentence, as the original paper states it."
+  effect_d: 0.45                 # converted to Cohen's d, positive = claimed direction
+  effect_conversion_note: "from t(98)=2.3, d = 2t/sqrt(df)"
+  n_total: 100                   # total N in the original test
+  p_value: 0.023                 # two-sided, as reported (recompute if only t/F given)
+  test: "independent t-test"
+
+replication:
+  project: "CORE / PCI RR Stage 1"          # who is running it
+  url: "https://osf.io/xxxxx"                # protocol / registration link
+  stage1_url: "https://rr.peercommunityin.org/..."
+  status: stage1_ipa             # live arm: stage1_ipa | data_collection | analysis
+  ipa_date: "2026-06-01"         # in-principle acceptance date, if any
+  expected_report_date: "2027-03" # best guess; say how you estimated it in notes
+  first_public_date: null        # post_cutoff arm: date results first appeared (preprint or paper)
+  planned_n_per_condition: 250   # from the replication's power analysis
+  human_forecast_prob: null      # public market/survey forecast of success, if one exists
+  human_forecast_source: null    # URL
+  notes: ""
+
+population:                      # who the HUMAN replication recruits
+  description: "US adults on Prolific"
+  age: {mean: 38, sd: 13, min: 18, max: 80}
+  female_share: 0.5
+  nonbinary_share: 0.01
+  student_share: 0.08
+  countries: {"United States": 0.6, "United Kingdom": 0.4}
+  # education: {"high school diploma": 0.3, "a bachelor's degree": 0.5, "a master's degree": 0.2}
+
+design:
+  type: between                  # between | within
+  # one_sample (added 2026-12-14): exactly ONE condition; the mean answer is tested against a
+  #   fixed value. Use it when the original test was a one-sample t-test against a scale midpoint.
+  #   Then replace `contrast` below with:   reference: 4      # the fixed value, on the DV's own scale
+  #                                         side: above       # above | below: where the original claimed the mean lies
+  #   The DV must be likert or numeric. effect_d is (mean - reference)/SD in the claimed direction.
+  #   Since 2026-12-15 the DV may also be a choice: then `reference` is a proportion between 0 and 1
+  #   (e.g. 0.5) for the share choosing target_option; effect_d = (logit(share) - logit(reference)) x sqrt(3)/pi.
+  conditions:                    # >= 2; each participant sees one (between) or all (within)
+    - id: treatment
+      text: |
+        Verbatim scenario text for condition 1.
+      # text_disguised: |   (secondary disguised run, decided 2026-11-03)
+      #   Same manipulation, new surface: change names, places, products,
+      #   amounts (keep ratios), and wording. Keep the same answer options.
+      #   Write it BEFORE any silicon data exists, without looking at results.
+      # question: optional per-condition question overriding dv.question
+    - id: control
+      text: |
+        Verbatim scenario text for condition 2.
+  dv:
+    type: choice                 # choice | likert | numeric
+    question: "Verbatim question."
+    options: ["A", "B"]          # choice only
+    target_option: "A"           # choice only: the response coded 1
+    # target_option_by_condition: {cond_id: "B"}   # optional: coded option differs by condition
+    #   (e.g. allow/forbid wording); a list means any of those options counts
+    # likert:  scale_min: 1, scale_max: 7, labels: ["low label", "high label"]
+    # numeric: min: 0, max: 100   (plausible range; out-of-range answers are invalid)
+  hypothesis:
+    contrast: [treatment, control]   # effect = first minus second; predicted positive
+    direction: "plain-language statement of the predicted direction"
+
+screening:                       # filled during target selection (see docs/TARGET_SOURCING.md)
+  text_simulable: true           # can the full procedure be given as text?
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "KP"
+  screened_on: "2026-10-25"
+  # leak_allow: []               # words the leak scan may let through, each with a reason in notes

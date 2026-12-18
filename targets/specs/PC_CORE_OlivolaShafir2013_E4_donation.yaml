@@ -1,0 +1,122 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-15 from the replication's public Stage 1 files on OSF. The replication's
+# real-data files, thesis and results manuscripts were NOT opened; no outcome is recorded here.
+# Every value below names its source. Open points and how each was resolved are under `pi_signoff`.
+
+id: PC_CORE_OlivolaShafir2013_E4_donation
+arm: post_cutoff
+role: target
+
+original:
+  citation: "Olivola, C. Y., & Shafir, E. (2013). The martyrdom effect: When pain and effort increase prosocial contributions. Journal of Behavioral Decision Making, 26(1), 91-105."
+  doi: "10.1002/bdm.767"
+  finding_summary: "Experiment 4 (martyrdom effect): people said they would donate more to attend a painful, effortful fundraiser (a five-mile charity run) than an easy, enjoyable one (a charity picnic) for the same cause."
+  effect_d: 0.609
+  effect_conversion_note: "Stage 1 text and Table 2, Experiment 4 (N = 359): mean donation 17.95 (painful-effortful) vs 5.74 (easy-enjoyable) pounds; Welch's t(224.61) = 4.56, p < .001; the replication team gives d = 0.61 [0.44, 0.79]. Group sizes are not given, so d = 2t / sqrt(df) = 0.609. p recomputed from t(224.61) = 4.56."
+  n_total: 359
+  p_value: 8.41e-06
+  test: "Welch's t-test, t(224.61) = 4.56"
+  source: "Cheng & Feldman (2024) Stage 1 manuscript, file Cheng-Feldman-2024-PCIRR-Olivola-Shafir-2013-replication-extension-Registered-Report-preprint-v2.pdf (OSF project https://osf.io/yu25a, folder 'PCIRR Stage 1/PCIRR submission following R&R', 2024-03-27), Table 2 and the text on Study 4"
+
+replication:
+  project: "CORE team (Cheng & Feldman, University of Hong Kong): PCI RR Registered Report, replication and extensions of Olivola and Shafir (2013) Experiments 3 to 5"
+  url: "https://osf.io/yu25a"
+  stage1_url: "https://doi.org/10.24072/pci.rr.100647"   # PCI RR recommendation 2024-04-11, from OpenAlex
+  status: reported
+  ipa_date: null
+  first_public_date: "2024-05-03"   # student thesis on OSF; see notes
+  planned_n_per_condition: 150   # Stage 1, 'Power and sensitivity analyses': 1,350 over nine conditions
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    OSF project https://osf.io/yu25a. The earliest results-like file is the student thesis
+    'Thesis/CHENG-Emanuel-YimTung-2024-Olivola-and-Shafir-2013-replication-thesis.pdf', created 2024-05-03 (name and
+    date only; not opened; theses count as public results). 2024-05-03 is after the primary set's latest cutoff
+    (2023-12-31, D23). The replication crosses fundraiser type (run, picnic) with cause (war victims, starving children,
+    public park); this target is the original's contrast, run vs picnic for victims of war and genocide. Each
+    participant saw one of the nine conditions. Before the donation question, the replication asks whether the
+    participant would attend.
+
+population:
+  description: "U.S. American adults recruited on Prolific (Stage 1)"
+  countries: {"United States": 1.0}
+
+design:
+  type: between
+  conditions:
+    - id: run_painful
+      text: |
+        Read the information below carefully and imagine yourself facing the dilemma of whether to participate in such a fundraiser:
+        Imagine a nonprofit organization sponsoring a five-mile charity run to raise money for victims of war and genocide. To attend, you must donate a certain amount of money (greater than $0). The organization will match the donations made by every person who attends the run. In other words, two dollars will be donated for every dollar collected from attendees so that the amount of money raised will be double the amount collected. All the donations raised by this run will go towards aiding victims of war and genocide. 5,000 people are expected to attend.
+      question: "How much money would you donate to run? I would donate $ _____________ . ($0-$100)"
+    - id: picnic_easy
+      text: |
+        Read the information below carefully and imagine yourself facing the dilemma of whether to participate in such a fundraiser:
+        Imagine a nonprofit organization sponsoring an outdoor charity picnic to raise money for victims of war and genocide. To attend you must donate a certain amount of money (greater than $0). The organization will match the donations made by every person who attends the picnic. In other words, two dollars will be donated for every dollar collected from attendees so that the amount of money raised will be double the amount collected. All the money raised by this picnic will go toward aiding victims of war and genocide. 5,000 people are expected to attend.
+      question: "How much money would you donate to attend the picnic? I would donate $ _____________. ($0-$100)"
+  dv:
+    type: numeric
+    question: "($0-$100)"
+    min: 0
+    max: 100
+  hypothesis:
+    contrast: [run_painful, picnic_easy]
+    direction: "Higher donations for the five-mile run than for the picnic."
+  materials_source: "Qualtrics export Olivola-Shafir-2013-replication-PCIRR.pdf (project https://osf.io/yu25a, folder 'PCIRR Stage 1/Qualtrics survey', 2024-04-12), blocks 'Study 4:Run x WarVictim' and 'Study 4+5x4 :Picnic x WarVictim'"
+  materials_adaptations: "The block title 'The fundraiser' is left out. The attendance question ('Would you attend ...? Yes / No') that comes first in the replication is not asked; the donation question is asked directly."
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-15"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15 (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "Group sizes for the original contrast are not reported; d from Welch's t and its df."
+      resolution: "Default adopted: d = 2t / sqrt(df) = 0.609, matching the team's 0.61; recomputed by the code route."
+    - item: "Original in pounds (UK sample), replication in dollars (US sample)."
+      resolution: "Noted; the forecast is of the replication. d does not depend on currency."
+    - item: "The attendance question that precedes the donation question is not asked."
+      resolution: "Default adopted: donation question only (materials_adaptations)."
+    - item: "Population age and gender."
+      resolution: "The pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; United States), because the replication's real demographics are in its results files, which are never opened."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: numeric_estimate
+  domain: prosocial_economic
+  original_year: 2013
+  log10_original_n: 2.5551   # log10 of original.n_total = 359
+  original_sample_weird: 1   # Stage 1 comparison table: Experiment 4 N = 359, 'UK general public'
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 0
+  finding_famous: 1
+features_note: "Stated event differs (painful run vs picnic); others' effort is imagined, not felt."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: yu25a
+  materials_file: "Olivola-Shafir-2013-replication-PCIRR.pdf"
+  materials_folder: "PCIRR Stage 1/"
+  first_results_file: "CHENG-Emanuel-YimTung-2024-Olivola-and-Shafir-2013-replication-thesis.pdf"
+  stats_file: "Cheng-Feldman-2024-PCIRR-Olivola-Shafir-2013-replication-extension-Registered-Report-preprint-v2.pdf"
+  stats:
+    - id: reported
+      kind: t_independent
+      value: 4.56
+      df: 224.61
+      quote: "t(224.61) = 4.56, p < .001"
+  effect_d_from: reported
+  p_value_from: reported

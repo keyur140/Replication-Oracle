@@ -1,0 +1,33 @@
+# Disguised materials for LIVE_CORE_GrayWegner2009_S4a_pain (PROTOCOL section 9, D13; drafted for Q20).
+# Surface details change (names, places, products, wording); the manipulation, the numbers,
+# and the number and order of answer options and scale labels stay the same. A disguised
+# option replaces the original option at the same position.
+# status: DRAFT = written by Claude, not yet approved. The real freeze refuses DRAFT.
+# To approve: set status: APPROVED, approved_by and approved_on (or use screening/disguise_review.html).
+# `avoid` lists surface terms of the original that must not appear in any disguised prompt
+# (checked by `python oracle.py validate`).
+target_id: LIVE_CORE_GrayWegner2009_S4a_pain
+status: APPROVED
+drafted_by: Claude (AI assistant) for the PI, 2026-12-15
+approved_by: "KEYUR SHAILESHKUMAR PATEL"
+approved_on: '2026-12-15'
+avoid:
+- Marcus
+- Juan
+- airline
+- flights
+- restaurant
+- sidewalk
+notes: Names changed with the same pattern (follower named first = scale point 1; the instigator has a Hispanic first name, as in the original). Flights -> hotel and trains; restaurant -> diner; sidewalk fall -> icy step.
+conditions:
+  neutral_agency:
+    text: |
+      Daniel and Carlos are two men who are going on a work trip next week. While they plan the trip, Carlos suggests to Daniel that they reserve rooms at one particular hotel. Carlos says he knows how to get the lowest rate from the hotel. He also works out a timetable of trains to and from their meetings, which he thinks matches the hotel well and will be quick and cheap. Daniel is convinced, and the two reserve rooms at the hotel Carlos suggested.
+  bad_agency:
+    text: |
+      Daniel and Carlos are two men having lunch at a busy diner. When they finish eating, Carlos suggests to Daniel that they walk out without paying the check. Carlos says that because it is the lunch rush, the staff are too busy to notice them. He also works out a way out that he thinks will keep them away from every security camera. Daniel is convinced, and at the end the two walk out without paying the check.
+dv:
+  question: Imagine that Daniel and Carlos each slipped on an icy step and hurt their knees. If you had to guess between Daniel and Carlos, who felt more pain?
+  labels:
+  - Definitely Daniel
+  - Definitely Carlos

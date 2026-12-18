@@ -1,0 +1,48 @@
+id: DEMO_NEGCTRL
+arm: control
+role: negative_control
+original:
+  citation: Demo Author (2091). Demo finding 91. NOT A REAL STUDY.
+  finding_summary: fake
+  effect_d: 0.25
+  n_total: 160
+  p_value: 0.11384629800665805
+replication:
+  project: DEMO
+  status: live
+  first_public_date: '2026-01-15'
+  planned_n_per_condition: 100
+  human_forecast_prob: 0.44
+  human_forecast_source: fake
+population:
+  description: DEMO population
+  age:
+    mean: 30
+    sd: 10
+    min: 18
+    max: 70
+  female_share: 0.5
+  student_share: 0.3
+  countries:
+    United States: 0.6
+    United Kingdom: 0.4
+design:
+  type: between
+  conditions:
+  - id: treatment
+    text: Demo scenario 91, treatment version.
+  - id: control
+    text: Demo scenario 91, control version.
+  dv:
+    type: likert
+    question: How much do you agree? (1-7)
+    scale_min: 1
+    scale_max: 7
+    labels:
+    - strongly disagree
+    - strongly agree
+  hypothesis:
+    contrast:
+    - treatment
+    - control
+    direction: treatment > control

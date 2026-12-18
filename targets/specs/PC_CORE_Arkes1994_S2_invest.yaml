@@ -1,0 +1,132 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-14 from the replication's public Stage 1 files on OSF. The replication's
+# real-data files and results manuscripts were NOT opened; no outcome is recorded here.
+# Every value below names its source. The former `pi_review` items and how each was resolved are under `pi_signoff`.
+
+id: PC_CORE_Arkes1994_S2_invest
+arm: post_cutoff
+role: target
+
+original:
+  citation: "Arkes, H. R., Joyner, C. A., Pezzo, M. V., Nash, J. G., Siegel-Jacobs, K., & Stone, E. (1994). The psychology of windfall gains. Organizational Behavior and Human Decision Processes, 59(3), 331-347."
+  doi: "10.1006/obhd.1994.1063"   # from OpenAlex, 2026-12-15
+  finding_summary: "Experiment 2: participants who imagined receiving an unexpected tax rebate were more likely to make a risky investment than participants who imagined using their own savings."
+  effect_d: 0.552
+  effect_conversion_note: "Original cell counts (Stage 1 supplementary, Experiment 2): invest 34 of 45 (tax rebate) vs 25 of 47 (savings). Log odds ratio = ln((34 x 22) / (11 x 25)) = 1.0006; d = lnOR x sqrt(3)/pi = 0.552 (Chinn 2000). The Stage 1 gives chi2(1, N = 92) = 5.00, p = 0.025, Cramer's V = 0.23 in Table 1 and Table S1, but 'Chi-square = 4.07, p = 0.04' in the supplementary's results list. Recomputed here from the counts: 4.998 without continuity correction (p = 0.0254), 4.073 with it (p = 0.0436)."
+  n_total: 92
+  p_value: 0.0254   # uncorrected chi-square recomputed from the cell counts; see effect_conversion_note for the discrepancy
+  test: "chi-square test of independence, chi2(1, N = 92) = 5.00"
+  source: "Teng et al. (2025) Stage 1 manuscript and supplementary as in-principle accepted, file Teng_etal_IPA.pdf in registration https://osf.io/x78wh (Table 1; supplementary 'Target article results' and Table S1)"
+
+replication:
+  project: "CORE team (Teng, Zhang, Qi, Wu, Mu, Chow & Feldman, University of Hong Kong): PCI RR Registered Report"
+  url: "https://osf.io/x78wh"
+  stage1_url: null     # rr.peercommunityin.org is blocked from the cloud session; PI to add the Stage 1 recommendation link
+  status: reported
+  ipa_date: "2025-07-04"   # IPA date recorded on the OSF registration form
+  first_public_date: "2025-05-26"   # corrected 2026-12-15 by the second screen (code route); see notes
+  planned_n_per_condition: 350   # total N = 700, two conditions (Stage 1, 'Power and sensitivity analyses')
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    Registered on OSF 2025-07-04 (https://osf.io/x78wh) after PCI RR Stage 1 in-principle acceptance.
+    In the OSF project (https://osf.io/b25tr) the Stage 2 folder holds 'Teng-etal-2025-PCIRR-Arkes-etal-1994-RRR-preprint-v4.pdf'
+    and '2025-05-27-Arkes-etal-1994-RRR-real-data.sav', both dated 2025-09-29 (file names and dates only;
+    not opened). A file named 'Arkes-1994-real-data-completed.sav' dated 2025-05-26 also sits in the Stage 1
+    'Simulated data and code' folder, which is before the registration date; the PI should ask the team what
+    it is. PCI RR Stage 2 recommendation: https://doi.org/10.24072/pci.rr.101145 (2026-06-23, from OpenAlex).
+    Second screen 2026-12-15: the OSF API gives 'Arkes-1994-real-data-completed-with-order.sav' (Stage 1
+    'Simulated data and code' folder) a creation date of 2025-05-26, so first_public_date now uses that
+    earlier, more cautious date. All of these dates are after the latest training cutoff in the primary model set (2024-09-30).
+    Participants got the windfall or the non-windfall version of all three scenarios, in random order.
+    Before the dependent questions they answer two comprehension questions and see the scenario again as a
+    reminder. Amounts are the original ones multiplied by 6, and the product was changed from a portable
+    television to a mobile phone (Study 1).
+
+population:
+  description: "U.S. American adults recruited on Prolific (Stage 1, 'Participants')"
+  countries: {"United States": 1.0}
+  # age, gender and student shares are not stated in the Stage 1 (it reports simulated data only). PI to set.
+
+design:
+  type: between
+  conditions:
+    - id: tax_rebate
+      text: |
+        Suppose that your annual salary is $120,000 per year. Some friends have asked you to invest $6,000 in the construction of a new gym. You've checked into the financial records of such gyms in other locations across the city, and it looks like about half of such gyms prove to be good investments. People who invest $6,000 in such gyms earn about 20% interest on their money every year if the gym is a success. If the gym is not a success, you can figure on rescuing only $1,500 of your original investment.
+        While you do not have any savings, the government has just announced that they will be giving an immediate rebate of $6,000 to every taxpayer in order to stimulate the economy. You could use your upcoming rebate check for this gym investment.
+    - id: savings
+      text: |
+        Suppose that your annual salary is $120,000 per year. Some friends have asked you to invest $6,000 in the construction of a new gym. You've checked into the financial records of such gyms in other locations across the city, and it looks like about half of such gyms prove to be good investments. People who invest $6,000 in such gyms earn about 20% interest on their money every year if the gym is a success. If the gym is not a success, you can figure on rescuing only $1,500 of your original investment.
+        You have about $6,000 in savings, which you could use for this gym investment.
+  dv:
+    type: choice
+    question: "Should you make the investment?"
+    options: ["No", "Yes"]
+    target_option: "Yes"
+  hypothesis:
+    contrast: [tax_rebate, savings]
+    direction: "More participants choose to invest when the money is a tax rebate than when it is their own savings."
+  materials_source: "Qualtrics export PCIRR_Arkes_etal_1994_Studies_1-3_Replication_Lily.pdf (project https://osf.io/b25tr, folder 'PCIRR Stage 1/Qualtrics'), blocks 'Study 2A Tax Rebate Condition' and 'Study 2B Savings Condition'; design in Stage 1 Tables 3 and 4"
+  materials_adaptations: "The scenario's lead-in line 'Imagine yourself in the following scenario:' is left to the pipeline's own framing and is not part of the condition text."
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-14"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15: no FAIL (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "Confirm first_public_date. 2025-09-29 is the OSF date of the first Stage 2 files; check for an earlier preprint elsewhere. Any date after 2024-09-30 keeps the target eligible for the primary set."
+      resolution: "The code route (oracle.py second-screen, 2026-12-15) re-read every file date from the OSF API; first_public_date is the earliest results-like file, and it is after the primary set's latest cutoff (2023-12-31 since D23). The code route moved the date earlier to 2025-05-26."
+    - item: "Two chi-square values appear in the Stage 1 for the original (5.00 and 4.07). They are the uncorrected and continuity-corrected tests on the same counts. Confirm which the original article reports and set p_value to match."
+      resolution: "Default adopted: p_value from the uncorrected chi-square recomputed from the cell counts (the code route recomputed it: PASS)."
+    - item: "Set population age and gender, add the original DOI and the Stage 2 report link."
+      resolution: "Population age and gender: the pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; country as stated), because the replication's real demographics are in its results files, which are never opened. Original DOI added from OpenAlex (2026-12-15). Stage 2 report link: PCI RR recommendation https://doi.org/10.24072/pci.rr.101145 (2026-06-23, OpenAlex)."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: choice_vignette
+  domain: judgment_decision
+  original_year: 1994
+  log10_original_n: 1.9638   # log10 of original.n_total = 92
+  original_sample_weird: 1   # Stage 1 comparison table: 'US, undergraduate students'
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 0
+  finding_famous: 1
+features_note: "Stated source differs (tax rebate vs savings); no obvious correct choice."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: b25tr
+  materials_file: "PCIRR_Arkes_etal_1994_Studies_1-3_Replication_Lily.pdf"
+  materials_folder: "PCIRR Stage 1/"
+  first_results_file: "Arkes-1994-real-data-completed-with-order.sav"
+  stats_node: x78wh
+  stats_file: "Teng_etal_IPA.pdf"
+  stats:
+    - id: cells
+      kind: two_proportions
+      a: [34, 45]   # tax rebate: invest / n
+      b: [25, 47]   # savings: invest / n
+      quote: 'Condition 1: sample size = 45; answer "yes" = 34; answer "no" = 11 b. Condition 2: sample size = 47; answer "yes" = 25; answer "no" = 22'
+    - id: reported_table
+      kind: chi2
+      value: 5.00
+      df: 1
+      n: 92
+      quote: "χ2(1, N = 92) = 5.00"
+  effect_d_from: cells
+  p_value_from: cells

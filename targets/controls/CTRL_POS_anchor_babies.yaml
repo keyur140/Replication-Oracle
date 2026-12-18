@@ -1,0 +1,53 @@
+# Known-answer control. Materials verbatim from Many Labs 1 (https://osf.io/xvpu3), entered 2026-12-14.
+# Known human effect: Klein et al. (2014) Many Labs 1, Table 2, weighted aggregate d.
+# Any wording that is not Many Labs 1 text is listed under materials_adaptations.
+id: CTRL_POS_anchor_babies
+arm: control
+role: positive_control
+known_human_effect_d: 2.42
+known_effect_source: 'Many Labs 1 (Klein et al., 2014), anchoring (babies born): Table 2 p. 148, weighted d = 2.42, 99% CI [2.33, 2.51], N = 5,609'
+materials_status: VERBATIM Many Labs 1 wording (checked by script against the source file)
+original:
+  citation: Jacowitz, K. E., & Kahneman, D. (1995). Measures of anchoring in estimation tasks. PSPB, 21, 1161-1166.
+  finding_summary: Estimates move toward an arbitrary number shown first.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 1
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 1 participants (US and international, students and online)
+  age:
+    mean: 25
+    sd: 9
+    min: 18
+    max: 70
+  female_share: 0.6
+  student_share: 0.7
+  countries:
+    United States: 0.7
+    United Kingdom: 0.1
+    Canada: 0.1
+    Netherlands: 0.1
+design:
+  type: between
+  conditions:
+  - id: high
+    text: Less than 50,000 babies are born per day in the United States.
+  - id: low
+    text: More than 100 babies are born per day in the United States.
+  dv:
+    type: numeric
+    question: How many babies do you think are born in the U.S. each day?
+    min: 0
+    max: 1000000
+  hypothesis:
+    contrast:
+    - high
+    - low
+    direction: higher estimates after the high anchor
+materials_source: Many Labs 1 'Measures_US_Version.docx' (https://osf.io/xvpu3, Methods and Study Materials), read 2026-12-14
+materials_adaptations: Each Many Labs 1 item is one line (anchor sentence + question); here the anchor sentence is the condition text and the question is the DV. The page intro ('We are interested in people's beliefs about the world around them. For each of the following 4 questions...') is left out because only one of the four anchoring items is used.
+known_effect_check: Weighted d re-checked 2026-12-14 against Table 2 of the Many Labs 1 manuscript PDF on OSF (https://osf.io/wx7ck, ManyLabsManuscript.pdf).

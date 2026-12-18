@@ -1,0 +1,97 @@
+# PROPOSED LIVE TARGET (draft for PI review; not yet in targets/specs/).
+# Sourced 2026-12-14 from public OSF files only. No results were opened.
+
+id: LIVE_CORE_NewmanBloom2012_S2_purpose
+arm: live
+role: target
+
+original:
+  citation: "Newman, G. E., & Bloom, P. (2012). Art and authenticity: the importance of originals in judgments of value. Journal of Experimental Psychology: General, 141(3), 558."
+  doi: "10.1037/a0026035"
+  finding_summary: "Study 2: a duplicate of a chair was judged less valuable when the original was intended as art (M = 2.93, SD = 1.65) than when it was intended as an artifact (M = 3.86, SD = 1.75)."
+  effect_d: 0.573
+  effect_conversion_note: "Main effect of purpose, F(1, 111) = 9.12 (as quoted in the Stage 1 manuscript). t = sqrt(F) = 3.020; d = 2t/sqrt(df) = 0.573. From the quoted means and SDs: (3.86 - 2.93)/1.70 = 0.547."
+  n_total: 115
+  p_value: 0.0031   # recomputed from F(1, 111) = 9.12; the original reports p < .01
+  test: "2 x 2 between-subjects ANOVA, main effect of purpose"
+  source: "Stage 1 manuscript Newman-Bloom-2012-RRR-main-manuscript-v3-G.docx, section on Study 2 and the hypotheses table, https://osf.io/wuvt5"
+
+replication:
+  project: "CORE team (Yih, Li, Tin, Cheng, Tang, Chow & Feldman, University of Hong Kong): preregistration in Registered Report Stage 1 format"
+  url: "https://osf.io/wuvt5"
+  stage1_url: null
+  status: live
+  ipa_date: null
+  expected_report_date: null
+  first_public_date: null
+  planned_n_per_condition: 251   # UNCERTAIN, see pi_review: 1005 after exclusions over 4 cells
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    Registered on OSF 2025-05-29 (https://osf.io/wuvt5). The manuscript says results were written
+    from a simulated dataset. On 2026-12-14 the OSF project (https://osf.io/ynr69) was last
+    changed 2025-07-11 and showed no Stage 2 or real-data file. The original effect is a main
+    effect of purpose across both 'use' cells. This draft contrasts the two cells where use
+    matches purpose; the other two cells (art intended, used as furniture; furniture intended,
+    treated as art) are in the same Qualtrics file. Participants answer two comprehension checks
+    and then see the scenario again before the DV. A second DV follows ("In your opinion, is the
+    replacement chair worth less than the original, more than the original, or exactly the same?").
+
+population:
+  description: "U.S. American adults recruited on Prolific; native English speakers born, raised and located in the US (Stage 1 manuscript and Qualtrics screening questions)"
+  countries: {"United States": 1.0}
+
+design:
+  type: between
+  conditions:
+    - id: artifact_purpose
+      text: |
+        A skilled craftsman named Smith decided to make a chair. The chair was an original design and one of a kind, and he intended it to be a piece of furniture—something that people would actually sit in, not just display in their homes. Smith sold the chair to a family for $1,000. Like Smith wanted, the family treated it as a chair and sat in it all the time.
+        One day, the family’s young son was playing on the chair and broke it. The chair couldn’t be repaired and the family liked it very much, so they hired a new craftsman that was not Smith to build an identical copy as a replacement. The craftsman made a new chair using the exact same kind of materials that Smith had. When it was finished its appearance was identical to the original.
+    - id: art_purpose
+      text: |
+        A skilled craftsman named Smith decided to make a chair. The chair was an original design and one of a kind, and he intended it to be a piece of art—something that people would display in their homes, but never actually sit in. Smith sold the chair to a family for $1,000. Like Smith wanted, the family treated the chair as art and never sat in it.
+        One day, the family’s young son was playing on the chair and broke it. The chair couldn’t be repaired and the family liked it very much, so they hired a new craftsman that was not Smith to build an identical copy as a replacement. The craftsman made a new chair using the exact same kind of materials that Smith had. When it was finished its appearance was identical to the original.
+  dv:
+    type: likert
+    question: "How much is the duplicate chair worth?"
+    scale_min: 1
+    scale_max: 9
+    labels: ["A lot less than $1,000", "A lot more than $1,000"]
+    # midpoint 5 is labelled "Exactly $1,000"
+  hypothesis:
+    contrast: [artifact_purpose, art_purpose]
+    direction: "The duplicate chair is judged worth more when the original was made as furniture than when it was made as art."
+  materials_source: "Qualtrics export Newman_Bloom_2012_RRR.pdf, blocks exp2-art-int and exp2-artifact-int, https://osf.io/ynr69 (Pre-registration/Materials and Qualtrics)"
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (draft), awaiting PI"
+  screened_on: "2026-12-14"
+
+pi_review:
+  - "LIVE STATUS IN DOUBT: the abstract of the Stage 1 file says 'N = 1106' and 'we failed to find empirical support', while the body says the results are simulated. Confirm with the CORE team that these sentences are placeholder text and that no real results are public."
+  - "Planned sample size is inconsistent inside the manuscript: 'increased the target sample size to 600', a sensitivity analysis for 'a sample of 1005 (after exclusions)', and a table giving n = 1005 per study. 251 per cell assumes 1005 over 4 cells."
+  - "Decide how to turn the 2 x 2 main effect into a two-condition contrast: matched cells (this draft), or pool both 'use' cells."
+  - "Set population age and gender."
+  - "On hold, not approved: the Stage 1 abstract contains sentences that read like real results ('N = 1106', 'we failed to find empirical support'). Under the study's rule that live targets must have no public results, the safe default is to keep it out until the CORE team confirms (OUTREACH_DRAFTS.md)."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: ynr69
+  materials_node: wuvt5
+  materials_file: "Newman_Bloom_2012_RRR.pdf"
+  first_results_file: null   # live target: the code checks that no results-like file exists
+  stats_node: wuvt5
+  stats_file: "Newman-Bloom-2012-RRR-main-manuscript-v3-G.docx"
+  stats:
+    - id: reported
+      kind: f_1
+      value: 9.12
+      df2: 111
+      quote: "than when the original was intended to be an artifact (M = 3.86, SD = 1.75; F(1, 111) = 9.12, p < .01)."
+  effect_d_from: reported
+  p_value_from: reported

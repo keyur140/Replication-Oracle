@@ -1,0 +1,134 @@
+{
+ "run_at": "2026-12-15T02:06:43Z",
+ "primary_cutoff": "2023-12-31",
+ "targets": 20,
+ "targets_clean": 20,
+ "checks": {
+  "PASS": 145,
+  "FAIL": 0,
+  "WARN": 18,
+  "SKIP": 3
+ },
+ "by_target": {
+  "LIVE_CORE_NewmanBloom2012_S2_purpose": {
+   "PASS": 5,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 1
+  },
+  "LIVE_CORE_GrayWegner2009_S3a_responsibility": {
+   "PASS": 5,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 1
+  },
+  "LIVE_CORE_GrayWegner2009_S4a_pain": {
+   "PASS": 5,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 1
+  },
+  "PC_CORE_Arkes1994_S1_spend_preference": {
+   "PASS": 7,
+   "FAIL": 0,
+   "WARN": 0,
+   "SKIP": 0
+  },
+  "PC_CORE_Arkes1994_S2_invest": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 0,
+   "SKIP": 0
+  },
+  "PC_CORE_Arkes1996_S2_tax_rebate": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_Arkes1996_S3_tent": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_FoxRottenstreich2003_S1b_weekday": {
+   "PASS": 7,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_FoxRottenstreich2003_S4_ibm_bet": {
+   "PASS": 7,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_McKenzie2006_S2_ought": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_McKenzie2006_S2_willing": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_McKenzie2006_S3_hr_enrolled": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_McKenzie2006_S3_hr_ought": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_McKenzie2006_S3_hr_want": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_McKenzie2006_S3_more_enrolled": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_McKenzie2006_S3_self_enrolled": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_Norton2007_S1b_know_more": {
+   "PASS": 8,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_OlivolaShafir2013_E4_donation": {
+   "PASS": 7,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_Read1999_S5_joint_bets": {
+   "PASS": 7,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  },
+  "PC_CORE_Tsang2006_S3_gratitude": {
+   "PASS": 7,
+   "FAIL": 0,
+   "WARN": 1,
+   "SKIP": 0
+  }
+ }
+}

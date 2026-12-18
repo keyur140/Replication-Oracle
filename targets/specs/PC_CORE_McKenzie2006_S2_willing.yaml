@@ -1,0 +1,138 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-14 from the replication's public Stage 1 files on OSF. The replication's
+# real-data files and results manuscripts were NOT opened; no outcome is recorded here.
+# Every value below names its source. The former `pi_review` items and how each was resolved are under `pi_signoff`.
+
+id: PC_CORE_McKenzie2006_S2_willing
+arm: post_cutoff
+role: target
+
+original:
+  citation: "McKenzie, C. R. M., Liersch, M. J., & Finkelstein, S. R. (2006). Recommendations implicit in policy defaults. Psychological Science, 17(5), 414-420."
+  doi: "10.1111/j.1467-9280.2006.01721.x"   # as printed on the title page of the Stage 1 preprint
+  finding_summary: "Experiment 2: participants told that policy makers had made 'organ donor' the default were more likely to infer that the policy makers were themselves willing to be organ donors than participants told the default was 'not an organ donor' (65% vs 2%)."
+  effect_d: 2.502
+  effect_conversion_note: "Original cell counts as reconstructed by the replication team (Stage 1 supplementary, Experiment 2, block 'Policymakers willing to be donors'): target answer 33 of 51 vs 1 of 52. Collapsed to target answer vs any other answer, log odds ratio = ln((33 x 51) / (18 x 1)) = 4.5380; d = lnOR x sqrt(3)/pi = 2.502 (Chinn 2000, the conversion the pipeline uses for choice outcomes). The original test was a 2 x 3 chi-square over all three answers: chi2(2, N = 103) = 51.4 (Cramer's V in the Stage 1 Table 2)."
+  n_total: 103
+  p_value: 6.9e-12   # recomputed from chi2(2) = 51.4; the Stage 1 reports p < .001
+  test: "chi-square test of independence, 2 conditions x 3 answers, chi2(2, N = 103) = 51.4"
+  source: "Teng et al. (2025) Stage 1 preprint v2 and its supplementary (section \"Target article results\"), files Teng-etal-2025-McKenzie-etal-2006-RRR-preprint-v2.pdf in registration https://osf.io/p9qb4"
+
+replication:
+  project: "CORE team (Teng, Lau, Ng, Chan, Yeung, Yeung & Feldman, University of Hong Kong): preregistration in Registered Report Stage 1 format"
+  url: "https://osf.io/p9qb4"
+  stage1_url: null     # Stage 1 was submitted to PCI RR in 2024 (folder 'PCIRR S1 submission'); results were later submitted to PCI Psychology (folder 'PCIPsychology'). No PCI recommendation link found from the cloud session.
+  status: reported
+  ipa_date: null
+  first_public_date: "2025-12-17"   # see notes
+  planned_n_per_condition: 300   # total N = 600 (Stage 1 preprint v2, 'Power and sensitivity analyses'); Study 2 has 2 conditions, evenly assigned
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    Registered on OSF 2025-05-26 (https://osf.io/p9qb4); the Stage 1 states that no data had been
+    collected. In the OSF project (https://osf.io/e5k4j) the first files that suggest results are
+    '2025-05-27-McKenzie-etal-2006-real-data.sav' and 'Teng-etal-2025-PCIP-McKenzie-etal-2006-replication-preprint-v1.pdf',
+    both dated 2025-12-17 (file names and dates only; not opened). The data file name suggests
+    collection began 2025-05-27, so no result can pre-date that day. Both dates are after the
+    latest training cutoff in the primary model set (2024-09-30).
+    Study 2 block of the questionnaire. Its two dependent questions were shown in random order; this spec asks one of them. The Qualtrics export shows each condition's scenario twice with the two halves of the 'In general, should people...' sentence in either order (order counterbalanced); the first order is used here.
+    All three studies were run in one session in random order.
+
+population:
+  description: "U.S. American adults recruited on Prolific; nationality, country of birth and place of most time spent before 18 all United States (Stage 1 preprint v2, 'Participants')"
+  countries: {"United States": 1.0}
+  # age, gender and student shares are not stated in the Stage 1 (it reports simulated data only). PI to set.
+
+design:
+  type: between
+  conditions:
+    - id: donor_default
+      text: |
+        Imagine a small group of policy makers who make decisions about organ donations.
+        One decision this group has to make is regarding how to handle situations in which people have not specified what to do with their organs after their death.
+        In general, should people be considered organ donors unless they request not to be? Or should people not be considered organ donors unless they request to be? In other words, should the default be "organ donor" or "not an organ donor"?
+        This group of policy makers has decided to make "organ donor" the default. In other words, people are assumed to be willing to be organ donors unless they request otherwise.
+    - id: not_donor_default
+      text: |
+        Imagine a small group of policy makers who make decisions about organ donations.
+        One decision this group has to make is regarding how to handle situations in which people have not specified what to do with their organs after their death.
+        In general, should people be considered organ donors unless they request not to be? Or should people not be considered organ donors unless they request to be? In other words, should the default be "organ donor" or "not an organ donor"?
+        This group of policy makers has decided to make "not an organ donor" the default. In other words, people are assumed to be unwilling to be organ donors unless they request otherwise.
+  dv:
+    type: choice
+    question: "What, if anything, do you think this policy decision says about the policy makers' personal decisions about being organ donors themselves?"
+    options:
+      - "The policy makers are probably willing to be organ donors."
+      - "The policy makers are probably unwilling to be organ donors."
+      - "Their policy decision tells me nothing about their personal decisions."
+    target_option: "The policy makers are probably willing to be organ donors."
+    # the replication shows the three answers in random order
+  hypothesis:
+    contrast: [donor_default, not_donor_default]
+    direction: "More participants infer that the policy makers are willing to be donors when the default is 'organ donor' than when it is 'not an organ donor'."
+  materials_source: "Qualtrics export McKenzie_et_al_2006_Questionnaire_pre-registration.pdf (registration https://osf.io/p9qb4, folder 'PCIRR Stage 1/Materials'), blocks 'Study 2'; hypothesis H3 in Table 1 of the Stage 1 preprint v2"
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-14"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15: no FAIL (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "Confirm first_public_date. 2025-12-17 is the OSF date of the first results files; check for an earlier preprint elsewhere. Any date from 2025-05-27 on keeps the target eligible for the primary set."
+      resolution: "The code route (oracle.py second-screen, 2026-12-15) re-read every file date from the OSF API; first_public_date is the earliest results-like file, and it is after the primary set's latest cutoff (2023-12-31 since D23)."
+    - item: "The original test is a 2 x 3 chi-square; the pipeline scores the share choosing the target answer in each condition (2 x 2). Confirm that this is the contrast to forecast, and how replication success will be coded from the Stage 2 report."
+      resolution: "Default adopted: the 2 x 2 share of the target answer is forecast; success is coded from the same 2 x 2 table in the Stage 2 report."
+    - item: "This paper yields 7 specs (2 from Study 2, 5 from Study 3) that share scenarios and participants. Decide whether to keep all 7 or one per study, and make sure the analysis treats them as one cluster."
+      resolution: "Q26 adopted under D22: all targets from one paper are kept and analysed as one cluster, with a one-target-per-study sensitivity run."
+    - item: "Original cell counts were reconstructed by the replication team from reported percentages. Check against the original article."
+      resolution: "Default adopted: the replication team's reconstructed counts are used, as cited (the code route found them in the Stage 1 supplementary: PASS)."
+    - item: "Set population age and gender, and add the Stage 2 report link."
+      resolution: "Population age and gender: the pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; country as stated), because the replication's real demographics are in its results files, which are never opened. Original DOI added from OpenAlex (2026-12-15). Stage 2 report link: not yet indexed in OpenAlex (checked 2026-12-15)."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: choice_vignette
+  domain: judgment_decision
+  original_year: 2006
+  log10_original_n: 2.0128   # log10 of original.n_total = 103
+  original_sample_weird: 1   # Stage 1 supplementary: location 'University of California, San Diego (UCSD)'
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 0
+  finding_famous: 1
+features_note: "Stated default differs; inferring others' views has no correct answer."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: e5k4j
+  materials_node: p9qb4
+  materials_file: "McKenzie_et_al_2006_Questionnaire_pre-registration.pdf"
+  first_results_file: "2025-05-27-McKenzie-etal-2006-real-data.sav"
+  stats_node: p9qb4
+  stats_file: "PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx"
+  stats:
+    - id: cells
+      kind: two_proportions
+      a: [33, 51]
+      b: [1, 52]
+      quote: 'Condition 1: sample size = 51; answer "yes" = 33; answer "no" = 1; answer "unsure" = 17 Condition 2: sample size = 52; answer "yes" = 1; answer "no" = 20; answer "unsure" = 31'
+    - id: reported
+      kind: chi2
+      value: 51.4
+      df: 2
+      n: 103
+      quote: "The statistical test result: Chi-square = 51.4"
+  effect_d_from: cells
+  p_value_from: reported

@@ -1,0 +1,11 @@
+# Exact versions used to build and test this package (2026-11-03, Python 3.13).
+# Install with: pip install -r requirements.lock
+# Optional extras for independent recomputation (verify-run): statsmodels, scikit-learn
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+PyYAML==6.0.3
+requests==2.34.2
+matplotlib==3.11.2
+pytest==9.1.1
+tabulate==0.10.0

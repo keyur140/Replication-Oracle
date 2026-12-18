@@ -1,0 +1,64 @@
+id: DEMO_04
+arm: post_cutoff
+role: target
+original:
+  citation: Demo Author (2004). Demo finding 4. NOT A REAL STUDY.
+  finding_summary: fake
+  effect_d: 0.45
+  n_total: 80
+  p_value: 0.0441713449084426
+replication:
+  project: DEMO
+  status: reported
+  first_public_date: '2026-01-15'
+  planned_n_per_condition: 100
+  human_forecast_prob: 0.68
+  human_forecast_source: fake
+population:
+  description: DEMO population
+  age:
+    mean: 30
+    sd: 10
+    min: 18
+    max: 70
+  female_share: 0.5
+  student_share: 0.3
+  countries:
+    United States: 0.6
+    United Kingdom: 0.4
+design:
+  type: between
+  conditions:
+  - id: treatment
+    text: Demo scenario 4, treatment version. [[MOCK_BIAS]]
+    text_disguised: Demo situation 4 with new names, treatment version. [[MOCK_BIAS]]
+  - id: control
+    text: Demo scenario 4, control version.
+    text_disguised: Demo situation 4 with new names, control version.
+  dv:
+    type: choice
+    question: Which option do you choose?
+    options:
+    - A
+    - B
+    target_option: A
+  hypothesis:
+    contrast:
+    - treatment
+    - control
+    direction: treatment > control
+features:
+  paradigm: choice_vignette
+  domain: judgment_decision
+  original_year: 1983
+  log10_original_n: 1.903
+  original_sample_weird: 1
+  replication_multisite_nonweird: 0
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 1
+  normative_answer_salient: 1
+  finding_famous: 1
+features_coder2:
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 1
+  normative_answer_salient: 1

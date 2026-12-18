@@ -1,0 +1,127 @@
+{
+  "controls": [
+    "CTRL_NEG_placebo",
+    "CTRL_POS_asian_disease",
+    "CTRL_POS_sunk_cost",
+    "CTRL_NEG_currency_priming",
+    "CTRL_NEG_flag_priming",
+    "CTRL_POS_allowed_forbidden",
+    "CTRL_POS_anchor_babies",
+    "CTRL_POS_category_scales",
+    "CTRL_POS_gamblers_fallacy",
+    "CTRL_POS_imagined_contact",
+    "CTRL_POS_quote_attribution",
+    "CTRL_POS_reciprocity"
+  ],
+  "exploratory": true,
+  "figure": "controls_vs_human.png",
+  "models": [
+    "gemma_open"
+  ],
+  "n_per_cell": 60,
+  "per_control": [
+    {
+      "control_id": "CTRL_NEG_currency_priming",
+      "human_d": 0.02,
+      "materials": "DRAFT",
+      "model_id": "gemma_open",
+      "silicon_d": -0.5382940237400208
+    },
+    {
+      "control_id": "CTRL_NEG_flag_priming",
+      "human_d": 0.03,
+      "materials": "DRAFT",
+      "model_id": "gemma_open",
+      "silicon_d": -0.0790333712669099
+    },
+    {
+      "control_id": "CTRL_NEG_placebo",
+      "human_d": 0.0,
+      "materials": "final",
+      "model_id": "gemma_open",
+      "silicon_d": -0.2425171003787859
+    },
+    {
+      "control_id": "CTRL_POS_allowed_forbidden",
+      "human_d": 1.96,
+      "materials": "DRAFT",
+      "model_id": "gemma_open",
+      "silicon_d": 0.9736948578761722
+    },
+    {
+      "control_id": "CTRL_POS_anchor_babies",
+      "human_d": 2.42,
+      "materials": "DRAFT",
+      "model_id": "gemma_open",
+      "silicon_d": 0.8739150619602208
+    },
+    {
+      "control_id": "CTRL_POS_asian_disease",
+      "human_d": 0.6,
+      "materials": "final",
+      "model_id": "gemma_open",
+      "silicon_d": null
+    },
+    {
+      "control_id": "CTRL_POS_category_scales",
+      "human_d": 0.49,
+      "materials": "DRAFT",
+      "model_id": "gemma_open",
+      "silicon_d": 0.1815713640759397
+    },
+    {
+      "control_id": "CTRL_POS_gamblers_fallacy",
+      "human_d": 0.61,
+      "materials": "DRAFT",
+      "model_id": "gemma_open",
+      "silicon_d": 1.8612775622325628
+    },
+    {
+      "control_id": "CTRL_POS_imagined_contact",
+      "human_d": 0.13,
+      "materials": "DRAFT",
+      "model_id": "gemma_open",
+      "silicon_d": 0.0515958383400595
+    },
+    {
+      "control_id": "CTRL_POS_quote_attribution",
+      "human_d": 0.32,
+      "materials": "DRAFT",
+      "model_id": "gemma_open",
+      "silicon_d": -0.202931249176993
+    },
+    {
+      "control_id": "CTRL_POS_reciprocity",
+      "human_d": 0.3,
+      "materials": "DRAFT",
+      "model_id": "gemma_open",
+      "silicon_d": 1.2889002907686131
+    },
+    {
+      "control_id": "CTRL_POS_sunk_cost",
+      "human_d": 0.27,
+      "materials": "final",
+      "model_id": "gemma_open",
+      "silicon_d": 1.358411776387587
+    }
+  ],
+  "per_model": [
+    {
+      "calls": 2160,
+      "cells": 36,
+      "cells_collapsed": 14,
+      "controls_with_effect": 11,
+      "direction_right_on_held_effects": "6/7",
+      "gate_note": NaN,
+      "gate_p_one_sided": 0.0194226268101766,
+      "gate_passed": true,
+      "mae_vs_human_d": 0.6982352956090072,
+      "model_id": "gemma_open",
+      "parse_rate": 0.9837962962962963,
+      "pearson_vs_human": 0.40516575374295655,
+      "spearman_vs_human": 0.6272727272727273
+    }
+  ],
+  "run_id": "explore-gemma4-n60",
+  "utc": "2026-11-21T15:39:24Z"
+}

@@ -1,0 +1,2 @@
+target_id,rep_effect_d,rep_se,rep_p_value,date_public,source_url,entered_by,entered_utc,notes
+EXAMPLE_ID,0.12,0.07,0.09,2027-03-14,https://doi.org/10.xxxx,KP,2027-03-20T10:00:00Z,"d from Table 2; signed so positive = original direction"

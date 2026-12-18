@@ -1,0 +1,64 @@
+id: DEMO_12
+arm: post_cutoff
+role: target
+original:
+  citation: Demo Author (2012). Demo finding 12. NOT A REAL STUDY.
+  finding_summary: fake
+  effect_d: 0.35
+  n_total: 160
+  p_value: 0.026856695507524397
+replication:
+  project: DEMO
+  status: reported
+  first_public_date: '2026-01-15'
+  planned_n_per_condition: 100
+  human_forecast_prob: 0.51
+  human_forecast_source: fake
+population:
+  description: DEMO population
+  age:
+    mean: 30
+    sd: 10
+    min: 18
+    max: 70
+  female_share: 0.5
+  student_share: 0.3
+  countries:
+    United States: 0.6
+    United Kingdom: 0.4
+design:
+  type: between
+  conditions:
+  - id: treatment
+    text: Demo scenario 12, treatment version. [[MOCK_BIAS]]
+    text_disguised: Demo situation 12 with new names, treatment version. [[MOCK_BIAS]]
+  - id: control
+    text: Demo scenario 12, control version.
+    text_disguised: Demo situation 12 with new names, control version.
+  dv:
+    type: choice
+    question: Which option do you choose?
+    options:
+    - A
+    - B
+    target_option: A
+  hypothesis:
+    contrast:
+    - treatment
+    - control
+    direction: treatment > control
+features:
+  paradigm: choice_vignette
+  domain: social_cognition
+  original_year: 1994
+  log10_original_n: 2.204
+  original_sample_weird: 1
+  replication_multisite_nonweird: 0
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 1
+  finding_famous: 1
+features_coder2:
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 1

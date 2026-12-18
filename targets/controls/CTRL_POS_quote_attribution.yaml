@@ -1,0 +1,56 @@
+# Known-answer control. Materials verbatim from Many Labs 1 (https://osf.io/xvpu3), entered 2026-12-14.
+# Known human effect: Klein et al. (2014) Many Labs 1, Table 2, weighted aggregate d.
+# Any wording that is not Many Labs 1 text is listed under materials_adaptations.
+id: CTRL_POS_quote_attribution
+arm: control
+role: positive_control
+known_human_effect_d: 0.32
+known_effect_source: 'Many Labs 1 (Klein et al., 2014), quote attribution: Table 2 p. 148, weighted d = 0.32, 99% CI [0.25, 0.39], N = 6,325'
+materials_status: VERBATIM Many Labs 1 wording (checked by script against the source file)
+original:
+  citation: Lorge, I. (1936). Prestige, suggestion, and attitudes. Journal of Social Psychology, 7, 386-402.
+  finding_summary: Agreement with a quote depends on who it is attributed to.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 1
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 1 participants (US and international, students and online)
+  age:
+    mean: 25
+    sd: 9
+    min: 18
+    max: 70
+  female_share: 0.6
+  student_share: 0.7
+  countries:
+    United States: 0.7
+    United Kingdom: 0.1
+    Canada: 0.1
+    Netherlands: 0.1
+design:
+  type: between
+  conditions:
+  - id: disliked_source
+    text: 'A quote similar to what follows was once spoken by Osama Bin Laden: "I have sworn to only live free, even if I find bitter the taste of death."'
+  - id: liked_source
+    text: 'A quote similar to what follows was once spoken by George Washington: "I have sworn to only live free, even if I find bitter the taste of death."'
+  dv:
+    type: likert
+    question: How much do you agree with this quote?
+    scale_min: 1
+    scale_max: 9
+    labels:
+    - strongly agree
+    - strongly disagree
+  hypothesis:
+    contrast:
+    - disliked_source
+    - liked_source
+    direction: more disagreement (higher number) when the quote is attributed to the disliked source
+materials_source: Many Labs 1 'Measures_US_Version.docx' (https://osf.io/xvpu3, Methods and Study Materials), read 2026-12-14
+materials_adaptations: Verbatim. Note the Many Labs 1 scale runs 1 = strongly agree to 9 = strongly disagree (5 = neither agree nor disagree), so the contrast is disliked minus liked.
+known_effect_check: Weighted d re-checked 2026-12-14 against Table 2 of the Many Labs 1 manuscript PDF on OSF (https://osf.io/wx7ck, ManyLabsManuscript.pdf).

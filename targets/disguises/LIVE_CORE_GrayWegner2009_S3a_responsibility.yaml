@@ -1,0 +1,30 @@
+# Disguised materials for LIVE_CORE_GrayWegner2009_S3a_responsibility (PROTOCOL section 9, D13; drafted for Q20).
+# Surface details change (names, places, products, wording); the manipulation, the numbers,
+# and the number and order of answer options and scale labels stay the same. A disguised
+# option replaces the original option at the same position.
+# status: DRAFT = written by Claude, not yet approved. The real freeze refuses DRAFT.
+# To approve: set status: APPROVED, approved_by and approved_on (or use screening/disguise_review.html).
+# `avoid` lists surface terms of the original that must not appear in any disguised prompt
+# (checked by `python oracle.py validate`).
+target_id: LIVE_CORE_GrayWegner2009_S3a_responsibility
+status: APPROVED
+drafted_by: Claude (AI assistant) for the PI, 2026-12-15
+approved_by: "KEYUR SHAILESHKUMAR PATEL"
+approved_on: '2026-12-15'
+avoid:
+- Matthew
+- Joshua
+- stolen a car
+- medium-sized town
+notes: Names, town and crime changed (car theft -> warehouse burglary, both joint property crimes). Pain-sensitive man named first and kept as scale point 1, as in the original.
+conditions:
+  bad_agency:
+    text: |
+      Ethan and Lucas are two men in their mid-thirties. They live in a small city and lead ordinary lives. In most ways they are much alike. In one important way, however, they are different. Ethan was born with genes that make him extremely sensitive to pain. His genes do not get in the way of everyday life at all, but he can hardly bear even a minor bruise. Ethan reacts strongly to the smallest injury and tries to ease any pain at once. Lucas, on the other hand, was born with genes that make him much less sensitive to pain than most people. Broken bones, injections, having a tooth pulled and the like have never caused Lucas more than slight discomfort.
+
+      Ethan and Lucas broke into a warehouse together and stole a load of electronics. Both men took an active part in planning and carrying out the break-in.
+dv:
+  question: If you had to pick one of the two men, who do you think bears more responsibility for the crime?
+  labels:
+  - Definitely Ethan
+  - Definitely Lucas

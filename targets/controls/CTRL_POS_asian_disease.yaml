@@ -1,0 +1,67 @@
+# Known-answer control. Materials verbatim from Many Labs 1 (https://osf.io/xvpu3), corrected 2026-12-14.
+id: CTRL_POS_asian_disease
+arm: control
+role: positive_control
+known_human_effect_d: 0.6
+known_effect_source: Many Labs 1 (Klein et al., 2014), gain vs loss framing
+original:
+  citation: Tversky, A., & Kahneman, D. (1981). The framing of decisions and the psychology of choice. Science, 211, 453-458.
+  finding_summary: People choose the sure option more under gain framing than under loss framing.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 1
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: US adults, online panel
+  age:
+    mean: 35
+    sd: 12
+    min: 18
+    max: 75
+  female_share: 0.5
+  student_share: 0.1
+  countries:
+    United States: 1.0
+design:
+  type: between
+  conditions:
+  - id: gain
+    text: 'Imagine that the United States is preparing for the outbreak of an unusual disease, which is expected to kill 600 people. Two alternative programs to fight the disease have been proposed. Assume that the exact scientific estimate of the consequences of the program are as follows:
+
+      If Program A is adopted, 200 people will be saved
+
+      If Program B is adopted, there is 1/3 probability that 600 people will be saved and 2/3 probability that no people will be saved.
+
+      '
+  - id: loss
+    text: 'Imagine that the United States is preparing for the outbreak of an unusual disease, which is expected to kill 600 people. Two alternative programs to fight the disease have been proposed. Assume that the exact scientific estimate of the consequences of the program are as follows:
+
+      If Program C is adopted, 400 people will die.
+
+      If Program D is adopted, there is 1/3 probability that no people will die and 2/3 probability that 600 people will die.
+
+      '
+  dv:
+    type: choice
+    question: Which program would you choose?
+    options:
+    - Program A
+    - Program B
+    - Program C
+    - Program D
+    target_option: Program A
+    target_option_by_condition:
+      gain: Program A
+      loss: Program C
+  hypothesis:
+    contrast:
+    - gain
+    - loss
+    direction: more choose the sure option (Program A) under gain framing than the sure option (Program C) under loss framing
+materials_status: VERBATIM Many Labs 1 wording (checked by script against the source file)
+materials_source: Many Labs 1 'Measures_US_Version.docx' (https://osf.io/xvpu3, Methods and Study Materials), read 2026-12-14
+materials_adaptations: Verbatim, including Many Labs 1's own wording ('to fight the disease', Programs C and D in the loss frame). Changed 2026-12-14 from the Tversky and Kahneman wording used before. All four program names are listed as options in both conditions; only the two shown are meaningful.
+known_effect_check: 'Weighted d re-checked 2026-12-14 against Table 2 of the Many Labs 1 manuscript PDF on OSF (https://osf.io/wx7ck, ManyLabsManuscript.pdf). Gain vs. loss framing: weighted d = 0.60, 99% CI [0.53, 0.67].'

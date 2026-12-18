@@ -1,0 +1,63 @@
+id: DEMO_13
+arm: post_cutoff
+role: target
+original:
+  citation: Demo Author (2013). Demo finding 13. NOT A REAL STUDY.
+  finding_summary: fake
+  effect_d: 0.73
+  n_total: 240
+  p_value: 1.5624993592092025e-08
+replication:
+  project: DEMO
+  status: reported
+  first_public_date: '2026-01-15'
+  planned_n_per_condition: 100
+  human_forecast_prob: 0.42
+  human_forecast_source: fake
+population:
+  description: DEMO population
+  age:
+    mean: 30
+    sd: 10
+    min: 18
+    max: 70
+  female_share: 0.5
+  student_share: 0.3
+  countries:
+    United States: 0.6
+    United Kingdom: 0.4
+design:
+  type: between
+  conditions:
+  - id: treatment
+    text: Demo scenario 13, treatment version.
+  - id: control
+    text: Demo scenario 13, control version.
+  dv:
+    type: likert
+    question: How much do you agree? (1-7)
+    scale_min: 1
+    scale_max: 7
+    labels:
+    - strongly disagree
+    - strongly agree
+  hypothesis:
+    contrast:
+    - treatment
+    - control
+    direction: treatment > control
+features:
+  paradigm: rating_vignette
+  domain: judgment_decision
+  original_year: 2011
+  log10_original_n: 2.38
+  original_sample_weird: 0
+  replication_multisite_nonweird: 1
+  manipulation_explicit_information: 0
+  effect_requires_emotion_or_embodiment: 1
+  normative_answer_salient: 0
+  finding_famous: 1
+features_coder2:
+  manipulation_explicit_information: 0
+  effect_requires_emotion_or_embodiment: 1
+  normative_answer_salient: 0

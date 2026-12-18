@@ -1,0 +1,163 @@
+# The Replication Oracle — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) Independent researcher
+# Note: Conducted independently; not an official Brunel University London project.
+# License: code AGPL-3.0-only or commercial licence (COMMERCIAL.md); study materials CC BY 4.0.
+# =====================================================================
+# Replication Oracle: study configuration
+# Every value here is part of the pre-registration. It is hashed by
+# `oracle freeze`. Change nothing after freezing, or the hash breaks.
+# Lines marked  # YOUR CALL  are scientific choices for the PI (you).
+# =====================================================================
+
+study:
+  id: replication-oracle-v1
+  title: "The Replication Oracle: prospective silicon-sample forecasts of replication outcomes"
+  author: "KEYUR SHAILESHKUMAR PATEL"
+  orcid: "https://orcid.org/0009-0008-5261-043X"
+  version: "1.0.0"
+
+# ---------------------------------------------------------------------
+# Design arms (decided 2026-10-25: two arms)
+#   live         : replications whose results are not public at freeze time
+#   post_cutoff  : replications published AFTER every model's training cutoff
+# ---------------------------------------------------------------------
+arms: [live, post_cutoff]
+
+# ---------------------------------------------------------------------
+# Master seed. All randomness (personas, condition assignment, item
+# order, per-call LLM seeds, bootstraps) derives from this one number.
+# ---------------------------------------------------------------------
+master_seed: 20261025
+
+# ---------------------------------------------------------------------
+# Silicon sample size
+#   n_per_condition: "match_replication" mirrors the replication's planned
+#   N per condition, so significance in silicon means the same thing as
+#   in the human replication. Capped to keep compute bounded.
+# ---------------------------------------------------------------------
+sample:
+  n_per_condition: match_replication   # DECIDED 2026-12-15 (Q1, adopted under D22 PI blanket sign-off; alternative was a fixed number, e.g. 200)
+  min_per_condition: 50
+  max_per_condition: 400
+
+# ---------------------------------------------------------------------
+# Generation settings (applied to every model)
+# ---------------------------------------------------------------------
+generation:
+  temperature: 1.0        # DECIDED 2026-10-25 (PI): 1.0 primary
+  robustness_temperature: 0.7   # DECIDED 2026-10-25 (PI): full rerun at 0.7, tag "t07"
+  top_p: 1.0
+  max_tokens: 1024        # raised from 300 on 2026-12-14 (Gemma 4 thinking block was cut off at 300); Q23 adopted under D22 (2026-12-15).
+  max_parse_retries: 2    # re-ask with a new seed if the answer can't be parsed
+  request_timeout_s: 120
+  max_concurrency: 2       # parallel calls per model (free tiers: keep low)
+
+# ---------------------------------------------------------------------
+# Prompt styles. Every target is run in every style with every model.
+# The primary prediction is the equal-weight ensemble over all cells,
+# so no single lucky prompt can drive the result.
+# ---------------------------------------------------------------------
+prompt_styles: [first_person_persona, interview_profile, minimal_no_persona]
+
+# ---------------------------------------------------------------------
+# Replication success rule
+# ---------------------------------------------------------------------
+replication_criterion:
+  primary: direction_and_p05     # DECIDED 2026-10-25 (PI): same direction and p < .05
+  secondary: [small_telescopes_d33, original_in_rep_pi95]
+  alpha: 0.05
+
+# ---------------------------------------------------------------------
+# How silicon results become a probability of replication ("assurance")
+#   1. Pool the silicon effect d across all surviving model x prompt
+#      cells (random effects). tau2 = how much cells disagree.
+#   2. Treat the true human effect as uncertain around that pooled value:
+#      variance = se_pooled^2 + max(tau2, tau_floor^2).
+#   3. P(replicate) = probability the human replication, at its planned
+#      N, finds a significant effect in the original direction.
+#   More disagreement between models/prompts -> less confident forecast.
+# ---------------------------------------------------------------------
+prediction:
+  method: assurance_random_effects
+  shrinkage: 1.0          # DECIDED 2026-10-25 (PI): raw silicon effects are primary
+  calibrated_shrinkage_source: positive_controls   # secondary: factor fixed from controls BEFORE freeze
+  tau_floor: 0.20         # DECIDED 2026-11-14 (PI, D17): minimum assumed silicon-to-human uncertainty (in d units); raised from 0.10 after the tau-floor sensitivity analysis (EXPLORATORY_VALIDATION 2.6)
+  effect_metric: d
+  binary_threshold: 0.5   # "predicts replicate" when P >= 0.5
+
+# ---------------------------------------------------------------------
+# Baselines (all frozen together with the silicon forecasts)
+#   B1 p_and_N: the original study's p-value and N alone -> implied
+#      effect -> assurance for the replication's planned N.
+#   B2 hist_logistic: logistic model on log10(p) and log10(N) fitted on
+#      a historical replication dataset (e.g. FReD export) if provided.
+#   B3 base_rate: constant forecast.
+#   B4 human_forecast: public prediction-market / survey forecasts where
+#      they exist (entered per target in replication.human_forecast_prob).
+# ---------------------------------------------------------------------
+baselines:
+  base_rate: 0.50           # DECIDED 2026-12-15 (Q3, adopted under D22): ~0.5 from Many Labs / SCORE pooled rates
+  historical_csv: null      # e.g. data/historical_replications.csv (p_value,n_total,replicated)
+
+# ---------------------------------------------------------------------
+# Pre-specified model exclusion rules (applied mechanically, not by eye)
+# ---------------------------------------------------------------------
+quality_rules:
+  max_parse_failure_rate: 0.20     # model x prompt cell dropped if > 20% unparseable
+  require_positive_controls: true  # model dropped if it fails ALL positive controls
+  min_cells_for_prediction: 3      # a target needs >= 3 surviving cells to get a prediction
+  # Answer collapse (lesson from the music study's audio judge, which gave
+  # 1,152 identical scores). A cell is dropped when, in EVERY condition, more
+  # than this share of silicon participants gave the very same answer.
+  # DECIDED 2026-12-15 (Q17, adopted under D22): 0.95; null = report only, never drop.
+  max_modal_share_all_conditions: 0.95
+  # Known-answer gate (decided 2026-11-03, PI: "8 controls + gate"; raised to
+  # 12 controls the same day after the exploratory validation showed 8 controls
+  # pass a weak-but-informative model only 66% of the time vs 85% with 12).
+  # Lesson from the music study: CLAP passed every software check but its
+  # scores meant nothing. Before any forecast counts, each model's pooled
+  # control effects must rank in the same order as the known human effects
+  # (Spearman rho > 0, one-sided p < alpha). A model that fails is reported
+  # as uninformative and dropped from the forecasts; it is NOT swapped for
+  # another model. Needs known_human_effect_d on every control.
+  known_answer_gate:
+    enabled: true
+    min_controls: 10    # 12 controls planned; at least 10 must be usable
+    alpha: 0.05
+
+# ---------------------------------------------------------------------
+# Rolling locked waves (D25: PI decision card, 2026-12-15, Q28)
+#   Wave 0 = the targets approved at the first freeze. Targets that pass
+#   the same search and screening later are added in new waves; each wave
+#   is run with this same code, config and pinned models, then frozen and
+#   registered on OSF before any of its outcomes is entered.
+#   The confirmatory tests run ONCE, on the main-test set:
+#     count date = later of the wave's lock date and the outcome's public date
+#     stop date  = first date on which main_test_targets targets count,
+#                  or main_test_end_date, whichever is earlier
+#   Targets that count after the stop date are scored in labelled updates
+#   and never enter the main test (PROTOCOL 5.5; src/oracle/waves.py).
+# ---------------------------------------------------------------------
+waves:
+  main_test_targets: 60              # DECIDED 2026-12-15 (Q28, PI decision card D25): the planned 60
+  main_test_end_date: "2028-12-31"   # DECIDED 2026-12-15 (D25): the final scoring date already adopted for Q6, reused as the fixed end date
+
+# ---------------------------------------------------------------------
+# Memorisation probe: each model is asked what it knows about the
+# original study and any replication. Logged as a covariate.
+# ---------------------------------------------------------------------
+contamination_probe: true
+
+# ---------------------------------------------------------------------
+# Scoring
+# ---------------------------------------------------------------------
+scoring:
+  bootstrap_reps: 10000
+  primary_test: incremental_validity   # DECIDED 2026-10-25 (PI): H1 = silicon adds info beyond p & N (logistic LR test)
+  h1_separation_fallback: firth        # DECIDED 2026-12-15 (Q21, adopted under D22): if the H1 logistic fit separates, use the Firth-penalised LR test (Heinze & Schemper 2002); "none" keeps plain ML
+  key_secondary: brier_vs_pN
+  secondary_metrics: [log_loss, auc, calibration_slope, effect_spearman, effect_mae]
+  smallest_effect_of_interest_brier: 0.02   # DECIDED 2026-12-15 (Q4, adopted under D22): Brier gain over baseline we treat as meaningful

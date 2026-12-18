@@ -1,0 +1,39 @@
+# The Replication Oracle (KP26 Research Lab). Author: KEYUR SHAILESHKUMAR PATEL, ORCID 0009-0008-5261-043X.
+# SPDX-License-Identifier: AGPL-3.0-only
+# Runs the tests and the study's own checks on every push and pull request (powers the "tests" badge).
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Every tracked file matches SHA256SUMS.txt
+        run: sha256sum -c --quiet SHA256SUMS.txt
+      - name: The registered plan is unchanged (MATCHES_PLAN_LOCK)
+        run: |
+          if ls -d registry/PLAN-* >/dev/null 2>&1; then python oracle.py status; else echo "no plan lock yet"; fi
+      - name: Offline end-to-end rehearsal with the mock model
+        run: python oracle.py demo --limit 30

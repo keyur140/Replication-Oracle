@@ -1,0 +1,274 @@
+# The Replication Oracle — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) Independent researcher
+# Note: Conducted independently; not an official Brunel University London project.
+# License: code AGPL-3.0-only or commercial licence (COMMERCIAL.md); study materials CC BY 4.0.
+# =====================================================================
+# Open-weight models via FREE hosted APIs (decided 2026-10-25).
+#
+# Every provider below speaks the OpenAI chat-completions format, so the
+# same code calls all of them. You only add API keys as environment
+# variables (see README "Add your API keys"). Keys never go in files.
+#
+# Model IDs on free tiers change often. Before freezing:
+#   python oracle.py list-remote-models     # shows what each provider offers today
+#   python oracle.py check-models           # one test call per enabled model
+# then edit `model_name` below to match exactly.
+#
+# `revision`: hosted APIs have no commit hash, so we pin
+#   "<provider>:<exact model id>@<date you checked>". Every single reply
+#   also stores the model id + fingerprint the provider reports, so any
+#   silent change shows up in the logs.
+#
+# `training_cutoff`: decides which post-cutoff targets are eligible. A
+#   replication counts as post-cutoff only if it first became public
+#   AFTER the LATEST cutoff among enabled models. Older-cutoff models
+#   therefore give more eligible targets. VERIFY each date on the
+#   model card (YOUR CALL to confirm).
+#
+# `requests_per_minute`: keep under the provider's free limit.
+# Optional per-model switches:
+#   system_role: false   merge the system prompt into the user turn
+#   send_seed: false     drop the `seed` field if a host rejects it
+# =====================================================================
+
+providers:
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+  cerebras:
+    base_url: https://api.cerebras.ai/v1
+    api_key_env: CEREBRAS_API_KEY
+  mistral:
+    base_url: https://api.mistral.ai/v1
+    api_key_env: MISTRAL_API_KEY
+  google:                       # Gemma models via Google AI Studio
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GOOGLE_API_KEY
+  huggingface:
+    base_url: https://router.huggingface.co/v1
+    api_key_env: HF_TOKEN
+  deepinfra:                    # PAID (cheap) open-weight hosting for the 70B-class models (decided 2026-10-25)
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+  together:                     # alternative paid host
+    base_url: https://api.together.xyz/v1
+    api_key_env: TOGETHER_API_KEY
+  ollama:                       # optional local fallback, no key needed
+    base_url: http://localhost:11434/v1
+    api_key_env: null
+
+defaults:
+  backend: openai_compatible
+  requests_per_minute: 25
+  requests_per_day: 10000     # used only by `oracle.py budget` to estimate run time
+
+# TWO REGISTERED MODEL SETS (decided 2026-12-14, PI: "Both sets").
+#   set: primary     older open-weight models with earlier training cutoffs. This is the
+#                    confirmatory analysis. Earlier cutoffs keep more post-cutoff targets eligible.
+#   set: robustness  newer open-weight models on free tiers today. A registered robustness run,
+#                    reported next to the primary one, to show the result does not depend on model age.
+# Each set is run, frozen and scored on its own:  --model-set primary (default) | robustness,
+# with its own --run id. The post-cutoff date rule is applied PER MODEL (D27, 2026-12-15): a model is
+# never asked about, or scored on, a target whose results were public on or before its own
+# training_cutoff. Every primary model may forecast every approved target (all cutoffs <= 2023-12-31);
+# in the robustness set each model covers a different share (see `validate --model-set robustness`).
+# Keep >= 4 families in the primary set. A model with no `set` line is in the primary set.
+models:
+  - id: llama31_8b
+    family: meta-llama
+    provider: groq
+    model_name: llama-3.1-8b-instant   # NOT OFFERED by Groq any more (checked 2026-12-14 with list-remote-models)
+    requests_per_minute: 28
+    requests_per_day: 14000       # approx. Groq free tier: check console.groq.com/settings/limits
+    hf_repo: meta-llama/Llama-3.1-8B-Instruct
+    revision: UNPINNED
+    training_cutoff: "2023-12-31"
+    enabled: false                # disabled 2026-12-14: Groq dropped this model. PI to choose a replacement (Q22).
+
+  # Local, digest-pinned copy of the same model (decided 2026-11-03, PI).
+  # Runs on your computer through Ollama; no key, no cost, exactly reproducible.
+  # Setup: install Ollama (ollama.com), then `ollama pull llama3.1:8b-instruct-q8_0`
+  # (about 8.5 GB download; needs about 10 GB free RAM). Then run
+  # `python oracle.py check-models` and paste the printed digest into `revision`
+  # as "sha256:<digest>". simulate and freeze refuse to run if the installed
+  # model's digest differs from the pinned one.
+  # Note: q8_0 is 8-bit quantised, so it is close to but not identical with the
+  # hosted bf16 model above. Comparing the two is itself a drift check.
+  - id: llama31_8b_local
+    family: meta-llama
+    provider: ollama
+    model_name: llama3.1:8b-instruct-q8_0
+    requests_per_minute: 30
+    requests_per_day: 40000       # depends on your computer; check with a pilot
+    hf_repo: meta-llama/Llama-3.1-8B-Instruct
+    revision: "sha256:b158ded76fa05be6bce8a682099ce5df8c5571340a04cf63a2923464679db576"   # SHA-256 of the manifest served by registry.ollama.ai on 2026-12-18 (no download needed).
+    # Weights file inside it: sha256:cc04e85e1f866a5ba87dd66b5260f0cb32354e2c66505e86a7ac3c0092272b7d (8,540,775,552 bytes). `check-models` must print the same digest
+    # after `ollama pull`; simulate refuses to run if it differs.
+    training_cutoff: "2023-12-31"
+    local_digest_required: true
+    enabled: true
+
+  # Hybrid budget (decided 2026-10-25): small models on free tiers, the two
+  # 70B-class models on a cheap paid open-weight host. Record the host's
+  # numeric precision (bf16 / fp8) in `revision`; do not switch hosts mid-run.
+  - id: llama33_70b
+    family: meta-llama-large
+    provider: openrouter            # moved from DeepInfra 2026-12-18 (PI card: keep it, about $20 on OpenRouter; no DeepInfra key)
+    model_name: meta-llama/llama-3.3-70b-instruct
+    requests_per_minute: 120
+    requests_per_day: 150000
+    usd_per_mtok_in: 0.59         # OpenRouter list price read 2026-12-18; confirmed on the controls pilot before the full run
+    usd_per_mtok_out: 0.79
+    hf_repo: meta-llama/Llama-3.3-70B-Instruct
+    revision: "hf:6f6073b423013f6a7d4d9f39144961bfbfbc386b"   # Hugging Face weights commit, read 2026-12-18 (last change 2024-12-21). A hosted
+    # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
+    training_cutoff: "2023-12-31"
+    enabled: true
+
+  - id: qwen_open
+    family: qwen
+    provider: openrouter            # moved from DeepInfra 2026-12-18 (no DeepInfra key)
+    model_name: qwen/qwen-2.5-72b-instruct
+    requests_per_minute: 120
+    requests_per_day: 150000
+    usd_per_mtok_in: 0.36         # OpenRouter list price read 2026-12-18
+    usd_per_mtok_out: 0.40
+    hf_repo: Qwen/Qwen2.5-72B-Instruct
+    set: robustness               # moved from primary 2026-12-15 (D20, PI): its late cutoff made most post-cutoff targets ineligible
+    revision: "hf:495f39366efef23836d0cfae4fbe635880d2be31"   # Hugging Face weights commit, read 2026-12-18 (last change 2025-01-12). A hosted
+    # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
+    # Q7 (checked 2026-12-15): the model card (huggingface.co/Qwen/Qwen2.5-72B-Instruct) states no cutoff, so the
+    # weights release date is used (D23 rule): 2024-09-19 (llm-stats.com, openrouter.ai; the Hugging Face repository
+    # was created 2024-09-16). Third-party listings of a June 2024 cutoff do not come from Qwen and are not used.
+    training_cutoff: "2024-09-19"
+    enabled: true
+
+  # D23 (2026-12-15): Mistral Nemo moved to the robustness set. Its model card states no training
+  # cutoff, so the release date of its weights (2024-07-18) is used as the cutoff: a model cannot
+  # have seen text published after its weights were released.
+  - id: mistral_open
+    set: robustness
+    family: mistral
+    provider: openrouter            # moved from Mistral's API 2026-12-18 (no Mistral key)
+    model_name: mistralai/mistral-nemo             # Apache-2.0 open weights
+    requests_per_minute: 120
+    requests_per_day: 150000
+    usd_per_mtok_in: 0.029        # OpenRouter list price read 2026-12-18
+    usd_per_mtok_out: 0.03
+    hf_repo: mistralai/Mistral-Nemo-Instruct-2407
+    revision: "hf:04d8a90549d23fc6bd7f642064003592df51e9b3"   # Hugging Face weights commit, read 2026-12-18 (last change 2025-07-28). A hosted
+    # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
+    training_cutoff: "2024-07-18"   # NOT stated on the model card (checked 2026-12-15); weights release date used as an upper bound (D23)
+    enabled: true
+
+  # D23 (2026-12-15): OLMo 2 13B (Allen Institute for AI) replaces Mistral Nemo in the primary set.
+  # Model card (huggingface.co/allenai/OLMo-2-1124-13B, read 2026-12-15): "Date cutoff: Dec. 2023",
+  # Apache-2.0, released November 2024, training data public (allenai/olmo-mix-1124,
+  # allenai/dolmino-mix-1124), so contamination can be checked against the actual training text.
+  # Runs locally through Ollama: `ollama pull olmo2:13b-1124-instruct-q8_0`, then check-models and pin.
+  - id: olmo2_13b_local
+    family: ai2
+    provider: ollama
+    model_name: olmo2:13b-1124-instruct-q8_0
+    requests_per_minute: 30
+    requests_per_day: 40000       # depends on your computer; check with a pilot
+    hf_repo: allenai/OLMo-2-1124-13B-Instruct
+    revision: "sha256:54d0ec72e884e2768d30e5b59d16830df268a71f222cf19ffba5ff7939287c85"   # SHA-256 of the manifest served by registry.ollama.ai on 2026-12-18 (no download needed).
+    # Weights file inside it: sha256:26ab3345f3ac987ac65ea34b4ef2f3f2d58c0211592022e3633d5d97a6ae9504 (14,579,450,336 bytes). `check-models` must print the same digest
+    # after `ollama pull`; simulate refuses to run if it differs.
+    training_cutoff: "2023-12-31"   # card says "Dec. 2023"; month end used
+    local_digest_required: true
+    enabled: true
+
+  # Added 2026-12-15 (Q27, adopted under D22) to keep >= 4 family labels in the primary set after Qwen 2.5
+  # moved to robustness (D20). Model card (huggingface.co/microsoft/Phi-3-medium-4k-instruct, read
+  # 2026-12-15): MIT licence, "static model trained on an offline dataset with cutoff date October 2023",
+  # weights released 2024-05-21. Runs locally through Ollama like llama31_8b_local:
+  # `ollama pull phi3:14b-medium-4k-instruct-q8_0`, then `python oracle.py check-models` and pin the digest.
+  - id: phi3_medium_local
+    family: microsoft
+    provider: ollama
+    model_name: phi3:14b-medium-4k-instruct-q8_0
+    requests_per_minute: 30
+    requests_per_day: 40000       # depends on your computer; check with a pilot
+    hf_repo: microsoft/Phi-3-medium-4k-instruct
+    revision: "sha256:87e27f01007b6f05e1cf8e186ca6e91062346294bd2dadef4e547ded690ece7f"   # SHA-256 of the manifest served by registry.ollama.ai on 2026-12-18 (no download needed).
+    # Weights file inside it: sha256:79045a18d10c3970640673d2bc39f254385c4cb86d177ad84bde79e886c80330 (14,834,712,160 bytes). `check-models` must print the same digest
+    # after `ollama pull`; simulate refuses to run if it differs.
+    training_cutoff: "2023-10-31"   # card says "October 2023"; month end used
+    local_digest_required: true
+    enabled: true
+
+  - id: gemma_open
+    family: google
+    provider: google
+    model_name: gemma-4-31b-it    # changed 2026-12-14: Google AI Studio no longer offers gemma-3-27b-it
+    requests_per_minute: 28
+    requests_per_day: 14000       # approx. Google AI Studio free tier for Gemma
+    hf_repo: google/gemma-4-31b-it
+    set: robustness               # newer model (moved to the robustness set 2026-12-14)
+    revision: "hf:842da3794eaa0b77d5f08bae87a17459d91ff475"   # Hugging Face weights commit, read 2026-12-18 (last change 2026-07-20). A hosted
+    # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
+    training_cutoff: "2025-01-31"   # Q7 (checked 2026-12-15): model card huggingface.co/google/gemma-4-31B-it, Training Dataset: "with a cutoff date of January 2025"; month end used
+    send_seed: false              # Gemma 4 on AI Studio rejects the seed field (exploratory run 2026-11-21)
+    system_role: false          # Gemma API rejects system messages; persona goes into the user turn
+    enabled: true
+
+  # Robustness set: newer open-weight models offered on Groq's free tier (seen with
+  # list-remote-models on 2026-12-14). Training cutoffs checked on 2026-12-15 (Q7); sources per entry.
+  - id: qwen38_27b
+    family: qwen
+    provider: groq
+    model_name: qwen/qwen3.8-27b
+    requests_per_minute: 28
+    requests_per_day: 14000       # approx.; check console.groq.com/settings/limits
+    hf_repo: Qwen/Qwen3.8-27B
+    set: robustness
+    revision: "hf:37561816e66b5b9153b1b64c10968c18c1e6f4a0"   # Hugging Face weights commit, read 2026-12-18 (last change 2026-11-07). A hosted
+    # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
+    # Q7 (checked 2026-12-15): the model card states no cutoff, so the weights release date is used (D23 rule):
+    # 2026-08-14 (Epoch AI and OpenCode model pages, via web search; the Hugging Face repository was created 2026-08-05).
+    training_cutoff: "2026-08-14"
+    enabled: true
+
+  - id: gpt_oss_120b
+    family: openai-oss
+    provider: groq
+    model_name: openai/gpt-oss-120b
+    requests_per_minute: 28
+    requests_per_day: 14000       # approx.
+    hf_repo: openai/gpt-oss-120b
+    set: robustness
+    revision: "hf:b5c939de8f754692c1647ca79fbf85e8c1e70f8a"   # Hugging Face weights commit, read 2026-12-18 (last change 2025-08-26). A hosted
+    # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
+    # Q7 (checked 2026-12-15): OpenAI's model page (developers.openai.com/api/docs/models/gpt-oss-120b) lists a June 2024
+    # knowledge cutoff, as shown in web search results (that site is blocked from the cloud session); OpenRouter and
+    # Oracle OCI docs give the same. The Hugging Face card states none. Month end used. Weights released 2025-08-05.
+    training_cutoff: "2024-06-30"
+    enabled: true
+
+  # Fully open training data: allows direct contamination checks.
+  - id: olmo_open
+    family: allenai
+    provider: openrouter
+    model_name: allenai/olmo-2-0325-32b-instruct  # check availability
+    hf_repo: allenai/OLMo-2-0325-32B-Instruct
+    revision: UNPINNED
+    training_cutoff: "2024-12-31"
+    enabled: false
+
+  # Offline dry-run backend. Produces FAKE answers. Never valid for
+  # registered predictions: `oracle freeze` refuses runs that used it.
+  - id: mock
+    family: mock
+    backend: mock
+    model_name: mock
+    revision: mock
+    training_cutoff: "1900-01-01"
+    enabled: false

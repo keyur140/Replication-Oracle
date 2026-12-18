@@ -1,0 +1,85 @@
+{
+  "author": {
+    "affiliations": [
+      "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK",
+      "Independent researcher"
+    ],
+    "name": "KEYUR SHAILESHKUMAR PATEL",
+    "note": "Conducted independently; not an official Brunel University London project.",
+    "orcid": "https://orcid.org/0009-0008-5261-043X"
+  },
+  "bundle_sha256": "5bd1d3670692bf4301659ec262a95a96ec75b2dabe61a6ea46f2d684a3201ab2",
+  "dry_run": false,
+  "master_seed": 20261025,
+  "models": [
+    {
+      "id": "llama31_8b_local",
+      "model_name": "llama3.1:8b-instruct-q8_0",
+      "revision": "sha256:b158ded76fa05be6bce8a682099ce5df8c5571340a04cf63a2923464679db576",
+      "set": "primary",
+      "training_cutoff": "2023-12-31"
+    },
+    {
+      "id": "llama33_70b",
+      "model_name": "meta-llama/llama-3.3-70b-instruct",
+      "revision": "hf:6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+      "set": "primary",
+      "training_cutoff": "2023-12-31"
+    },
+    {
+      "id": "qwen_open",
+      "model_name": "qwen/qwen-2.5-72b-instruct",
+      "revision": "hf:495f39366efef23836d0cfae4fbe635880d2be31",
+      "set": "robustness",
+      "training_cutoff": "2024-09-19"
+    },
+    {
+      "id": "mistral_open",
+      "model_name": "mistralai/mistral-nemo",
+      "revision": "hf:04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "set": "robustness",
+      "training_cutoff": "2024-07-18"
+    },
+    {
+      "id": "olmo2_13b_local",
+      "model_name": "olmo2:13b-1124-instruct-q8_0",
+      "revision": "sha256:54d0ec72e884e2768d30e5b59d16830df268a71f222cf19ffba5ff7939287c85",
+      "set": "primary",
+      "training_cutoff": "2023-12-31"
+    },
+    {
+      "id": "phi3_medium_local",
+      "model_name": "phi3:14b-medium-4k-instruct-q8_0",
+      "revision": "sha256:87e27f01007b6f05e1cf8e186ca6e91062346294bd2dadef4e547ded690ece7f",
+      "set": "primary",
+      "training_cutoff": "2023-10-31"
+    },
+    {
+      "id": "gemma_open",
+      "model_name": "gemma-4-31b-it",
+      "revision": "hf:842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "set": "robustness",
+      "training_cutoff": "2025-01-31"
+    },
+    {
+      "id": "qwen38_27b",
+      "model_name": "qwen/qwen3.8-27b",
+      "revision": "hf:37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "set": "robustness",
+      "training_cutoff": "2026-08-14"
+    },
+    {
+      "id": "gpt_oss_120b",
+      "model_name": "openai/gpt-oss-120b",
+      "revision": "hf:b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "set": "robustness",
+      "training_cutoff": "2024-06-30"
+    }
+  ],
+  "n_files_hashed": 158,
+  "note": "Wave 0 plan, step 1 of D29 (v1.7.0)",
+  "plan_id": "PLAN-20261218T153228Z",
+  "root_hash_sha256": "3f4821c5bc9f25dd2cf29d02241bc089618b26f86ae75732788c809a779bb0fb",
+  "utc": "2026-12-18T15:32:29Z",
+  "version": "1.7.0"
+}

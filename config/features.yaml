@@ -1,0 +1,87 @@
+# The Replication Oracle — KP26 Research Lab
+# Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent)
+# ORCID: https://orcid.org/0009-0008-5261-043X
+# Affiliations: (1) MSc Artificial Intelligence student, Department of Computer Science,
+#               Brunel University London, UK; (2) Independent researcher
+# Note: Conducted independently; not an official Brunel University London project.
+# License: code AGPL-3.0-only or commercial licence (COMMERCIAL.md); study materials CC BY 4.0.
+# =====================================================================
+# Study-feature coding scheme ("why does silicon fail?")
+#
+# Every target is coded on these features BEFORE the freeze, and they
+# are hashed with everything else. After outcomes arrive we test which
+# features predict (a) the gap between silicon and human replication
+# effects and (b) forecast error. This is a pre-specified secondary
+# analysis: Holm-corrected, reported in full, whatever the result.
+#
+# Objective features: coded once by the PI from the materials.
+# Judgement features: coded INDEPENDENTLY by two coders, who must not
+# see silicon results or outcomes; reliability (Cohen's kappa) reported.
+# Disagreements are resolved by discussion; both raw codes are kept.
+# YOUR CALL: add, drop or redefine features before freezing.
+# =====================================================================
+
+features:
+  paradigm:
+    kind: objective
+    type: categorical
+    levels: [choice_vignette, rating_vignette, numeric_estimate, allocation_game, other_text]
+    question: "What does the participant do?"
+
+  domain:
+    kind: objective
+    type: categorical
+    levels: [judgment_decision, social_cognition, moral, prosocial_economic, attitudes_persuasion, other]
+    question: "Research area of the original finding."
+
+  original_year:
+    kind: objective
+    type: numeric
+    question: "Publication year of the original study (older = more likely in training data)."
+
+  log10_original_n:
+    kind: objective
+    type: numeric
+    question: "log10 of the original total N."
+
+  original_sample_weird:
+    kind: objective
+    type: binary
+    question: "Was the original sample Western, educated, industrialised, rich, democratic (e.g. US/UK students)?"
+
+  replication_multisite_nonweird:
+    kind: objective
+    type: binary
+    question: "Does the replication sample include substantial non-WEIRD populations?"
+
+  manipulation_explicit_information:
+    kind: judgement
+    type: binary
+    question: "Does the manipulation change explicit, decision-relevant information (1), or only subtle framing, wording, priming or context (0)?"
+    rationale: "Language models may follow explicit information like humans but over-react or under-react to subtle cues."
+
+  effect_requires_emotion_or_embodiment:
+    kind: judgement
+    type: binary
+    question: "Does the effect plausibly depend on felt emotion, bodily state, effort or real stakes (1) rather than reasoning about text (0)?"
+    rationale: "Text-only agents cannot feel; expect larger silicon-human gaps here."
+
+  normative_answer_salient:
+    kind: judgement
+    type: binary
+    question: "Is there an obvious 'textbook-correct' or socially desirable answer an AI assistant might give (1) or not (0)?"
+    rationale: "Alignment training pushes models toward normative answers, which may erase or exaggerate biases."
+
+  finding_famous:
+    kind: judgement
+    type: ordinal
+    levels: [0, 1, 2]
+    question: "0 = obscure, 1 = known in the subfield, 2 = textbook-famous."
+    rationale: "Fame raises memorisation risk; tested against the memorisation probe."
+
+analysis:
+  outcome_gap: "silicon_d - rep_effect_d (inverse-variance weighted, random effects)"
+  outcome_error: "absolute forecast error |p_replicate - replicated|"
+  correction: holm
+  min_targets_per_feature_level: 5
+  multivariable_if_n_at_least_per_predictor: 10

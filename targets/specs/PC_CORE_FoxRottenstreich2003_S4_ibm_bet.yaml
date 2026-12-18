@@ -1,0 +1,124 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-15 from the replication's public Stage 1 files on OSF. The replication's
+# real-data files and results manuscripts were NOT opened; no outcome is recorded here.
+# Every value below names its source. Open points and how each was resolved are under `pi_signoff`.
+
+id: PC_CORE_FoxRottenstreich2003_S4_ibm_bet
+arm: post_cutoff
+role: target
+
+original:
+  citation: "Fox, C. R., & Rottenstreich, Y. (2003). Partition priming in judgment under uncertainty. Psychological Science, 14(3), 195-200."
+  doi: "10.1111/1467-9280.02431"
+  finding_summary: "Study 4: more people chose a $50 bet on IBM over $10 for sure when the bet was framed as IBM versus the rest (case partition) than when it was framed as which of the 30 Dow stocks would rise most (class partition)."
+  effect_d: 0.329
+  effect_conversion_note: "Stage 1 Table 3, Study 4: n = 74 (case) and 70 (class); 23% (case) and 11% (class) took the bet; z = 1.95, p = .05; the replication team gives h = -0.32 [-0.60, -0.05]. No cell counts. Recomputed from z and N = 144: phi = 1.95 / sqrt(144) = 0.1625; d = 2 phi / sqrt(1 - phi^2) = 0.329. Two-sided p from z = 1.95: 0.0512, so the original effect sits at the .05 boundary."
+  n_total: 144
+  p_value: 0.0512
+  test: "two-proportion z test, z = 1.95"
+  source: "Ding & Feldman (2024) Stage 1 manuscript, file Ding-Feldman-2024-PCIRR-S1-Fox-Rottenstreich-2003-replication-registered-report-preprint-v2.pdf (OSF project https://osf.io/g9czs, folder 'PCIRR Stage 1/PCIRR submission following R&R', 2024-05-23), Table 3 and Table 6"
+
+replication:
+  project: "CORE team (Ding & Feldman, University of Hong Kong): PCI RR Registered Report, replication and extensions of Fox and Rottenstreich (2003)"
+  url: "https://osf.io/g9czs"
+  stage1_url: null
+  status: reported
+  ipa_date: null
+  first_public_date: "2024-06-29"   # same evidence as PC_CORE_FoxRottenstreich2003_S1b_weekday
+  planned_n_per_condition: 300   # Stage 1: 600 in total, two between-subjects conditions
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    Same project, participants and evidence dates as PC_CORE_FoxRottenstreich2003_S1b_weekday. The answer options
+    differ by condition and are given verbatim per condition. In the class condition the replication lists the bet
+    first and the sure amount second; the pipeline shows the options in the order given here.
+
+population:
+  description: "U.S. American adults recruited on Prolific (Stage 1, Table 4)"
+  countries: {"United States": 1.0}
+
+design:
+  type: between
+  conditions:
+    - id: case_prime
+      text: |
+        Estimation decision: Bet on stocks
+        In this part, you make a decision between two options.
+        The Dow-Jones Industrial Average (DJIA) consists of 30 large industrial stocks, including International Business Machines Corporation (IBM).
+      options: ["Receive $10 for sure", "Receive $50 if IBM's price per share rises by a greater percentage today than any other stock on the DJIA"]
+    - id: class_prime
+      text: |
+        Estimation decision: Bet on stocks
+        In this part, you make a decision between two options.
+        The Dow-Jones Industrial Average (DJIA) consists of 30 large industrial stocks, including International Business Machines Corporation (IBM).
+      options: ["Receive $10 for sure", "Receive $50 if the stock whose price per share rises by the greatest percentage on the DJIA today is IBM."]
+  dv:
+    type: choice
+    question: "Which of the following would you prefer? Please choose between:"
+    options: ["Receive $10 for sure", "Receive $50 (bet on IBM)"]   # generic labels; each condition shows its own verbatim options
+    target_option: "Receive $50 (bet on IBM)"
+    target_option_by_condition:
+      case_prime: "Receive $50 if IBM's price per share rises by a greater percentage today than any other stock on the DJIA"
+      class_prime: "Receive $50 if the stock whose price per share rises by the greatest percentage on the DJIA today is IBM."
+  hypothesis:
+    contrast: [case_prime, class_prime]
+    direction: "More participants take the $50 bet on IBM under the case framing than under the class framing."
+  materials_source: "Qualtrics export Fox_and_Rottenstreich_2003_replication_extension.pdf (project https://osf.io/g9czs, folder 'PCIRR Stage 1/Qualtrics survey', 2024-06-09), blocks 'Partition_Study 4_Decision`_Case' and 'Partition_Study 4_Decision_Class'; design in Stage 1 Table 6"
+  materials_adaptations: "The class condition's option order is shown with the sure amount first, as in the case condition, so option order does not differ between conditions."
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-15"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15 (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "The original two-sided p is 0.0512, at the .05 boundary."
+      resolution: "Kept: the target article reported it as an effect and the replication tests it. Recorded so the forecast can be read with that in mind."
+    - item: "Option order differs between conditions in the replication's survey."
+      resolution: "Default adopted: same order in both conditions (materials_adaptations)."
+    - item: "No original cell counts; effect from z and N."
+      resolution: "Default adopted: d from z and N (phi conversion), recomputed by the code route."
+    - item: "Population age and gender."
+      resolution: "The pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; United States), because the replication's real demographics are in its results files, which are never opened."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: choice_vignette
+  domain: judgment_decision
+  original_year: 2003
+  log10_original_n: 2.1584   # log10 of original.n_total = 144
+  original_sample_weird: 1   # Stage 1 supplementary: Study 1b 'Duke University M.B.A. students'; Study 4 'Duke University M.B.A. students'
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 0
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 0
+  finding_famous: 1
+features_note: "Same bet, different partition wording; no obvious correct choice."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: g9czs
+  materials_file: "Fox_and_Rottenstreich_2003_replication_extension.pdf"
+  materials_folder: "PCIRR Stage 1/"
+  first_results_file: "Ding-Feldman-2024-PCIRR-S2-Fox-Rottenstreich-2003-replication-registered-report-preprint-v3.pdf"
+  stats_file: "Ding-Feldman-2024-PCIRR-S1-Fox-Rottenstreich-2003-replication-registered-report-preprint-v2.pdf"
+  stats:
+    - id: reported
+      kind: z
+      value: 1.95
+      n: 144
+      n_parts: [74, 70]
+      quote: ["n Case 41 22 32 74 Class 53 20 41 70", "z 1.95 p .05"]
+  effect_d_from: reported
+  p_value_from: reported

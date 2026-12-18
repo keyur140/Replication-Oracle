@@ -1,0 +1,167 @@
+target,check,status,detail
+LIVE_CORE_NewmanBloom2012_S2_purpose,S1,PASS,"materials Archive of OSF Storage/Pre-registration/Materials and Qualtrics/Newman_Bloom_2012_RRR.pdf (683888cc97a399a1d3ab813b, created 2025-05-29) sha256 5e1d877dd0b029bf"
+LIVE_CORE_NewmanBloom2012_S2_purpose,S2,PASS,all 5 material parts found word for word
+LIVE_CORE_NewmanBloom2012_S2_purpose,S3,PASS,"reported: quote found in Newman-Bloom-2012-RRR-main-manuscript-v3-G.docx; numbers ['9.12', '111'] present"
+LIVE_CORE_NewmanBloom2012_S2_purpose,S4,PASS,effect_d = 0.573 recomputed from reported as 0.573279
+LIVE_CORE_NewmanBloom2012_S2_purpose,S4,PASS,p_value = 0.0031 recomputed from reported as 0.00313782
+LIVE_CORE_NewmanBloom2012_S2_purpose,S5,WARN,"no results-like file among 12; 3 data file(s) dated after registration, e.g. Pre-registration/Simulated data and code/Newman-Bloom-2012-RRR-simulated-data-completed-coded.sav (2025-05-29)"
+LIVE_CORE_NewmanBloom2012_S2_purpose,S6,SKIP,live targets have no results date
+LIVE_CORE_GrayWegner2009_S3a_responsibility,S1,PASS,"materials Archive of OSF Storage/Pre-registration/Qualtrics materials/Moral_Typecasting_replication_Gray_and_Wegner_2009.pdf (6834504e81f17a6e48d6a2ed, created 2025-05-26) sha256 35994c3bbbb83230"
+LIVE_CORE_GrayWegner2009_S3a_responsibility,S2,PASS,all 4 material parts found word for word
+LIVE_CORE_GrayWegner2009_S3a_responsibility,S3,PASS,"reported: quote found in Xiao-Feldman-2025-Gray-Wegner-2009-replications-extensions-preprint-v2.pdf; numbers ['3.83', '77'] present"
+LIVE_CORE_GrayWegner2009_S3a_responsibility,S4,PASS,effect_d = 0.43 recomputed from reported as 0.433662
+LIVE_CORE_GrayWegner2009_S3a_responsibility,S4,PASS,p_value = 0.00026 recomputed from reported as 0.000259604
+LIVE_CORE_GrayWegner2009_S3a_responsibility,S5,WARN,"no results-like file among 16; 5 data file(s) dated after registration, e.g. Pre-registration/Simulated data and code/Gray-Wegner-2009-replication-extension-data-completed-coded.sav (2025-05-26)"
+LIVE_CORE_GrayWegner2009_S3a_responsibility,S6,SKIP,live targets have no results date
+LIVE_CORE_GrayWegner2009_S4a_pain,S1,PASS,"materials Archive of OSF Storage/Pre-registration/Qualtrics materials/Moral_Typecasting_replication_Gray_and_Wegner_2009.pdf (6834504e81f17a6e48d6a2ed, created 2025-05-26) sha256 35994c3bbbb83230"
+LIVE_CORE_GrayWegner2009_S4a_pain,S2,PASS,all 5 material parts found word for word
+LIVE_CORE_GrayWegner2009_S4a_pain,S3,PASS,"reported: quote found in Xiao-Feldman-2025-Gray-Wegner-2009-replications-extensions-preprint-v2.pdf; numbers ['4.92', '101'] present"
+LIVE_CORE_GrayWegner2009_S4a_pain,S4,PASS,effect_d = 0.44 recomputed from reported as 0.44142
+LIVE_CORE_GrayWegner2009_S4a_pain,S4,PASS,p_value = 0.0288 recomputed from reported as 0.0287872
+LIVE_CORE_GrayWegner2009_S4a_pain,S5,WARN,"no results-like file among 16; 5 data file(s) dated after registration, e.g. Pre-registration/Simulated data and code/Gray-Wegner-2009-replication-extension-data-completed-coded.sav (2025-05-26)"
+LIVE_CORE_GrayWegner2009_S4a_pain,S6,SKIP,live targets have no results date
+PC_CORE_Arkes1994_S1_spend_preference,S1,PASS,"materials PCIRR Stage 1/Qualtrics/PCIRR_Arkes_etal_1994_Studies_1-3_Replication_Lily.pdf (6857dfb84ddfa9e8f5d16308, created 2025-06-22) sha256 56dcbfe2d885866f"
+PC_CORE_Arkes1994_S1_spend_preference,S2,PASS,all 5 material parts found word for word
+PC_CORE_Arkes1994_S1_spend_preference,S3,PASS,"reported: quote found in Teng_etal_IPA.pdf; numbers ['2.97', '91'] present"
+PC_CORE_Arkes1994_S1_spend_preference,S4,PASS,effect_d = 0.623 recomputed from reported as 0.622681
+PC_CORE_Arkes1994_S1_spend_preference,S4,PASS,p_value = 0.0038 recomputed from reported as 0.00380759
+PC_CORE_Arkes1994_S1_spend_preference,S5,PASS,PCIRR Stage 1/Simulated data and code/Arkes-1994-real-data-completed-with-order.sav created 2025-05-26 = first_public_date
+PC_CORE_Arkes1994_S1_spend_preference,S6,PASS,earliest results date 2025-05-26 > primary cutoff 2023-12-31
+PC_CORE_Arkes1994_S2_invest,S1,PASS,"materials PCIRR Stage 1/Qualtrics/PCIRR_Arkes_etal_1994_Studies_1-3_Replication_Lily.pdf (6857dfb84ddfa9e8f5d16308, created 2025-06-22) sha256 56dcbfe2d885866f"
+PC_CORE_Arkes1994_S2_invest,S2,PASS,all 5 material parts found word for word
+PC_CORE_Arkes1994_S2_invest,S3,PASS,"cells: quote found in Teng_etal_IPA.pdf; numbers ['34', '45', '25', '47'] present"
+PC_CORE_Arkes1994_S2_invest,S3,PASS,reported_table: quote found in Teng_etal_IPA.pdf; numbers ['5'] present
+PC_CORE_Arkes1994_S2_invest,S4,PASS,effect_d = 0.552 recomputed from cells as 0.551677
+PC_CORE_Arkes1994_S2_invest,S4,PASS,p_value = 0.0254 recomputed from cells as 0.0253703
+PC_CORE_Arkes1994_S2_invest,S5,PASS,PCIRR Stage 1/Simulated data and code/Arkes-1994-real-data-completed-with-order.sav created 2025-05-26 = first_public_date
+PC_CORE_Arkes1994_S2_invest,S6,PASS,earliest results date 2025-05-26 > primary cutoff 2023-12-31
+PC_CORE_Arkes1996_S2_tax_rebate,S1,PASS,"materials PCIRR Stage 1/Qualtrics survey/PCIRR_Arkes_1996_replication_and_extension.pdf (663b41602eacc44afb09719d, created 2024-05-08) sha256 f9b45697f70995c3"
+PC_CORE_Arkes1996_S2_tax_rebate,S2,PASS,all 5 material parts found word for word
+PC_CORE_Arkes1996_S2_tax_rebate,S3,PASS,"cells: quote found in Zhu-Feldman-2024-Arkes-1996-replication-extension-registered-report-preprint-v3.pdf; numbers ['11', '29', '3', '26'] present"
+PC_CORE_Arkes1996_S2_tax_rebate,S3,PASS,reported: quote found in Zhu-Feldman-2024-Arkes-1996-replication-extension-registered-report-preprint-v3.pdf; numbers ['5.03'] present
+PC_CORE_Arkes1996_S2_tax_rebate,S4,PASS,effect_d = 0.851 recomputed from cells as 0.851475
+PC_CORE_Arkes1996_S2_tax_rebate,S4,PASS,p_value = 0.0249 recomputed from cells as 0.0248757
+PC_CORE_Arkes1996_S2_tax_rebate,S5,PASS,PCIRR Stage 2/Data and code/Arkes-1996-real-data.sav created 2024-06-04 = first_public_date
+PC_CORE_Arkes1996_S2_tax_rebate,S5,WARN,"3 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated dataset and planned data analysis/Arkes-coded-output.sav (2024-03-04): confirm they are simulated"
+PC_CORE_Arkes1996_S2_tax_rebate,S6,PASS,earliest results date 2024-06-04 > primary cutoff 2023-12-31
+PC_CORE_Arkes1996_S3_tent,S1,PASS,"materials PCIRR Stage 1/Qualtrics survey/PCIRR_Arkes_1996_replication_and_extension.pdf (663b41602eacc44afb09719d, created 2024-05-08) sha256 f9b45697f70995c3"
+PC_CORE_Arkes1996_S3_tent,S2,PASS,all 7 material parts found word for word
+PC_CORE_Arkes1996_S3_tent,S3,PASS,"cells_as_printed: quote found in Zhu-Feldman-2024-Arkes-1996-replication-extension-registered-report-preprint-v3.pdf; numbers ['23', '26', '19', '26'] present"
+PC_CORE_Arkes1996_S3_tent,S3,PASS,reported: quote found in Zhu-Feldman-2024-Arkes-1996-replication-extension-registered-report-preprint-v3.pdf; numbers ['4.15'] present
+PC_CORE_Arkes1996_S3_tent,S4,PASS,effect_d = 0.571 recomputed from reported as 0.571358
+PC_CORE_Arkes1996_S3_tent,S4,PASS,p_value = 0.0416 recomputed from reported as 0.0416345
+PC_CORE_Arkes1996_S3_tent,S5,PASS,PCIRR Stage 2/Data and code/Arkes-1996-real-data.sav created 2024-06-04 = first_public_date
+PC_CORE_Arkes1996_S3_tent,S5,WARN,"3 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated dataset and planned data analysis/Arkes-coded-output.sav (2024-03-04): confirm they are simulated"
+PC_CORE_Arkes1996_S3_tent,S6,PASS,earliest results date 2024-06-04 > primary cutoff 2023-12-31
+PC_CORE_FoxRottenstreich2003_S1b_weekday,S1,PASS,"materials PCIRR Stage 1/Qualtrics survey/Fox_and_Rottenstreich_2003_replication_extension.pdf (6665b4f50f8c800d143c916c, created 2024-06-09) sha256 39e705f3d9cc392c"
+PC_CORE_FoxRottenstreich2003_S1b_weekday,S2,PASS,all 5 material parts found word for word
+PC_CORE_FoxRottenstreich2003_S1b_weekday,S3,PASS,"reported: quote found in Ding-Feldman-2024-PCIRR-S1-Fox-Rottenstreich-2003-replication-registered-report-preprint-v2.pdf; numbers ['2.75', '22', '22', '20'] present"
+PC_CORE_FoxRottenstreich2003_S1b_weekday,S4,PASS,effect_d = 0.85 recomputed from reported as 0.849632
+PC_CORE_FoxRottenstreich2003_S1b_weekday,S4,PASS,p_value = 0.0117 recomputed from reported as 0.0116865
+PC_CORE_FoxRottenstreich2003_S1b_weekday,S5,PASS,PCIRR Stage 2/PCIRR-S2 submission/Ding-Feldman-2024-PCIRR-S2-Fox-Rottenstreich-2003-replication-registered-report-preprint-v3.pdf created 2024-06-29 = first_public_date
+PC_CORE_FoxRottenstreich2003_S1b_weekday,S5,WARN,"1 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated dataset and planned data analysis/Fox-Rottenstreich-2003-SimulatedDataRaw-v2.sav (2024-05-23): confirm they are simulated"
+PC_CORE_FoxRottenstreich2003_S1b_weekday,S6,PASS,earliest results date 2024-06-29 > primary cutoff 2023-12-31
+PC_CORE_FoxRottenstreich2003_S4_ibm_bet,S1,PASS,"materials PCIRR Stage 1/Qualtrics survey/Fox_and_Rottenstreich_2003_replication_extension.pdf (6665b4f50f8c800d143c916c, created 2024-06-09) sha256 39e705f3d9cc392c"
+PC_CORE_FoxRottenstreich2003_S4_ibm_bet,S2,PASS,all 7 material parts found word for word
+PC_CORE_FoxRottenstreich2003_S4_ibm_bet,S3,PASS,"reported: quote found in Ding-Feldman-2024-PCIRR-S1-Fox-Rottenstreich-2003-replication-registered-report-preprint-v2.pdf; numbers ['1.95', '74', '70'] present"
+PC_CORE_FoxRottenstreich2003_S4_ibm_bet,S4,PASS,effect_d = 0.329 recomputed from reported as 0.329378
+PC_CORE_FoxRottenstreich2003_S4_ibm_bet,S4,PASS,p_value = 0.0512 recomputed from reported as 0.0511761
+PC_CORE_FoxRottenstreich2003_S4_ibm_bet,S5,PASS,PCIRR Stage 2/PCIRR-S2 submission/Ding-Feldman-2024-PCIRR-S2-Fox-Rottenstreich-2003-replication-registered-report-preprint-v3.pdf created 2024-06-29 = first_public_date
+PC_CORE_FoxRottenstreich2003_S4_ibm_bet,S5,WARN,"1 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated dataset and planned data analysis/Fox-Rottenstreich-2003-SimulatedDataRaw-v2.sav (2024-05-23): confirm they are simulated"
+PC_CORE_FoxRottenstreich2003_S4_ibm_bet,S6,PASS,earliest results date 2024-06-29 > primary cutoff 2023-12-31
+PC_CORE_McKenzie2006_S2_ought,S1,PASS,"materials Archive of OSF Storage/PCIRR Stage 1/Materials/McKenzie_et_al_2006_Questionnaire_pre-registration.pdf (6834885e55ef67585da4db71, created 2025-05-26) sha256 2f775d6cbb33add7"
+PC_CORE_McKenzie2006_S2_ought,S2,PASS,all 6 material parts found word for word
+PC_CORE_McKenzie2006_S2_ought,S3,PASS,"cells: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['44', '51', '5', '52'] present"
+PC_CORE_McKenzie2006_S2_ought,S3,PASS,reported: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['62.2'] present
+PC_CORE_McKenzie2006_S2_ought,S4,PASS,effect_d = 2.249 recomputed from cells as 2.24886
+PC_CORE_McKenzie2006_S2_ought,S4,PASS,p_value = 3.11e-14 recomputed from reported as 3.11488e-14
+PC_CORE_McKenzie2006_S2_ought,S5,PASS,PCIPsychology/Data and code/2025-05-27-McKenzie-etal-2006-real-data.sav created 2025-12-17 = first_public_date
+PC_CORE_McKenzie2006_S2_ought,S5,WARN,"2 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated data and planned analysis code/NOCHECK-PCIRR-McKenzie-etal-2006-coded.sav (2025-05-26): confirm they are simulated"
+PC_CORE_McKenzie2006_S2_ought,S6,PASS,earliest results date 2025-12-17 > primary cutoff 2023-12-31
+PC_CORE_McKenzie2006_S2_willing,S1,PASS,"materials Archive of OSF Storage/PCIRR Stage 1/Materials/McKenzie_et_al_2006_Questionnaire_pre-registration.pdf (6834885e55ef67585da4db71, created 2025-05-26) sha256 2f775d6cbb33add7"
+PC_CORE_McKenzie2006_S2_willing,S2,PASS,all 6 material parts found word for word
+PC_CORE_McKenzie2006_S2_willing,S3,PASS,"cells: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['33', '51', '1', '52'] present"
+PC_CORE_McKenzie2006_S2_willing,S3,PASS,reported: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['51.4'] present
+PC_CORE_McKenzie2006_S2_willing,S4,PASS,effect_d = 2.502 recomputed from cells as 2.50191
+PC_CORE_McKenzie2006_S2_willing,S4,PASS,p_value = 6.9e-12 recomputed from reported as 6.89655e-12
+PC_CORE_McKenzie2006_S2_willing,S5,PASS,PCIPsychology/Data and code/2025-05-27-McKenzie-etal-2006-real-data.sav created 2025-12-17 = first_public_date
+PC_CORE_McKenzie2006_S2_willing,S5,WARN,"2 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated data and planned analysis code/NOCHECK-PCIRR-McKenzie-etal-2006-coded.sav (2025-05-26): confirm they are simulated"
+PC_CORE_McKenzie2006_S2_willing,S6,PASS,earliest results date 2025-12-17 > primary cutoff 2023-12-31
+PC_CORE_McKenzie2006_S3_hr_enrolled,S1,PASS,"materials Archive of OSF Storage/PCIRR Stage 1/Materials/McKenzie_et_al_2006_Questionnaire_pre-registration.pdf (6834885e55ef67585da4db71, created 2025-05-26) sha256 2f775d6cbb33add7"
+PC_CORE_McKenzie2006_S3_hr_enrolled,S2,PASS,all 6 material parts found word for word
+PC_CORE_McKenzie2006_S3_hr_enrolled,S3,PASS,"cells: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['20', '35', '10', '35'] present"
+PC_CORE_McKenzie2006_S3_hr_enrolled,S3,PASS,reported: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['6.1'] present
+PC_CORE_McKenzie2006_S3_hr_enrolled,S4,PASS,effect_d = 0.664 recomputed from cells as 0.663785
+PC_CORE_McKenzie2006_S3_hr_enrolled,S4,PASS,p_value = 0.0474 recomputed from reported as 0.0473589
+PC_CORE_McKenzie2006_S3_hr_enrolled,S5,PASS,PCIPsychology/Data and code/2025-05-27-McKenzie-etal-2006-real-data.sav created 2025-12-17 = first_public_date
+PC_CORE_McKenzie2006_S3_hr_enrolled,S5,WARN,"2 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated data and planned analysis code/NOCHECK-PCIRR-McKenzie-etal-2006-coded.sav (2025-05-26): confirm they are simulated"
+PC_CORE_McKenzie2006_S3_hr_enrolled,S6,PASS,earliest results date 2025-12-17 > primary cutoff 2023-12-31
+PC_CORE_McKenzie2006_S3_hr_ought,S1,PASS,"materials Archive of OSF Storage/PCIRR Stage 1/Materials/McKenzie_et_al_2006_Questionnaire_pre-registration.pdf (6834885e55ef67585da4db71, created 2025-05-26) sha256 2f775d6cbb33add7"
+PC_CORE_McKenzie2006_S3_hr_ought,S2,PASS,all 6 material parts found word for word
+PC_CORE_McKenzie2006_S3_hr_ought,S3,PASS,"cells: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['31', '35', '2', '35'] present"
+PC_CORE_McKenzie2006_S3_hr_ought,S3,PASS,reported: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['48.2'] present
+PC_CORE_McKenzie2006_S3_hr_ought,S4,PASS,effect_d = 2.675 recomputed from cells as 2.67453
+PC_CORE_McKenzie2006_S3_hr_ought,S4,PASS,p_value = 3.42e-11 recomputed from reported as 3.41588e-11
+PC_CORE_McKenzie2006_S3_hr_ought,S5,PASS,PCIPsychology/Data and code/2025-05-27-McKenzie-etal-2006-real-data.sav created 2025-12-17 = first_public_date
+PC_CORE_McKenzie2006_S3_hr_ought,S5,WARN,"2 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated data and planned analysis code/NOCHECK-PCIRR-McKenzie-etal-2006-coded.sav (2025-05-26): confirm they are simulated"
+PC_CORE_McKenzie2006_S3_hr_ought,S6,PASS,earliest results date 2025-12-17 > primary cutoff 2023-12-31
+PC_CORE_McKenzie2006_S3_hr_want,S1,PASS,"materials Archive of OSF Storage/PCIRR Stage 1/Materials/McKenzie_et_al_2006_Questionnaire_pre-registration.pdf (6834885e55ef67585da4db71, created 2025-05-26) sha256 2f775d6cbb33add7"
+PC_CORE_McKenzie2006_S3_hr_want,S2,PASS,all 6 material parts found word for word
+PC_CORE_McKenzie2006_S3_hr_want,S3,PASS,"cells: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['28', '35', '4', '35'] present"
+PC_CORE_McKenzie2006_S3_hr_want,S3,PASS,reported: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['39.7'] present
+PC_CORE_McKenzie2006_S3_hr_want,S4,PASS,effect_d = 1.893 recomputed from cells as 1.89326
+PC_CORE_McKenzie2006_S3_hr_want,S4,PASS,p_value = 2.39e-09 recomputed from reported as 2.39472e-09
+PC_CORE_McKenzie2006_S3_hr_want,S5,PASS,PCIPsychology/Data and code/2025-05-27-McKenzie-etal-2006-real-data.sav created 2025-12-17 = first_public_date
+PC_CORE_McKenzie2006_S3_hr_want,S5,WARN,"2 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated data and planned analysis code/NOCHECK-PCIRR-McKenzie-etal-2006-coded.sav (2025-05-26): confirm they are simulated"
+PC_CORE_McKenzie2006_S3_hr_want,S6,PASS,earliest results date 2025-12-17 > primary cutoff 2023-12-31
+PC_CORE_McKenzie2006_S3_more_enrolled,S1,PASS,"materials Archive of OSF Storage/PCIRR Stage 1/Materials/McKenzie_et_al_2006_Questionnaire_pre-registration.pdf (6834885e55ef67585da4db71, created 2025-05-26) sha256 2f775d6cbb33add7"
+PC_CORE_McKenzie2006_S3_more_enrolled,S2,PASS,all 6 material parts found word for word
+PC_CORE_McKenzie2006_S3_more_enrolled,S3,PASS,"cells: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['30', '35', '1', '35'] present"
+PC_CORE_McKenzie2006_S3_more_enrolled,S3,PASS,reported: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['52.6'] present
+PC_CORE_McKenzie2006_S3_more_enrolled,S4,PASS,effect_d = 2.932 recomputed from cells as 2.93203
+PC_CORE_McKenzie2006_S3_more_enrolled,S4,PASS,p_value = 3.78e-12 recomputed from reported as 3.78491e-12
+PC_CORE_McKenzie2006_S3_more_enrolled,S5,PASS,PCIPsychology/Data and code/2025-05-27-McKenzie-etal-2006-real-data.sav created 2025-12-17 = first_public_date
+PC_CORE_McKenzie2006_S3_more_enrolled,S5,WARN,"2 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated data and planned analysis code/NOCHECK-PCIRR-McKenzie-etal-2006-coded.sav (2025-05-26): confirm they are simulated"
+PC_CORE_McKenzie2006_S3_more_enrolled,S6,PASS,earliest results date 2025-12-17 > primary cutoff 2023-12-31
+PC_CORE_McKenzie2006_S3_self_enrolled,S1,PASS,"materials Archive of OSF Storage/PCIRR Stage 1/Materials/McKenzie_et_al_2006_Questionnaire_pre-registration.pdf (6834885e55ef67585da4db71, created 2025-05-26) sha256 2f775d6cbb33add7"
+PC_CORE_McKenzie2006_S3_self_enrolled,S2,PASS,all 6 material parts found word for word
+PC_CORE_McKenzie2006_S3_self_enrolled,S3,PASS,"cells: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['25', '35', '5', '35'] present"
+PC_CORE_McKenzie2006_S3_self_enrolled,S3,PASS,reported: quote found in PCIRR-S1-RNR-McKenzie-etal-2006-replication-extension-supplementary-v1-L.docx; numbers ['29.3'] present
+PC_CORE_McKenzie2006_S3_self_enrolled,S4,PASS,effect_d = 1.493 recomputed from cells as 1.49303
+PC_CORE_McKenzie2006_S3_self_enrolled,S4,PASS,p_value = 4.34e-07 recomputed from reported as 4.34096e-07
+PC_CORE_McKenzie2006_S3_self_enrolled,S5,PASS,PCIPsychology/Data and code/2025-05-27-McKenzie-etal-2006-real-data.sav created 2025-12-17 = first_public_date
+PC_CORE_McKenzie2006_S3_self_enrolled,S5,WARN,"2 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated data and planned analysis code/NOCHECK-PCIRR-McKenzie-etal-2006-coded.sav (2025-05-26): confirm they are simulated"
+PC_CORE_McKenzie2006_S3_self_enrolled,S6,PASS,earliest results date 2025-12-17 > primary cutoff 2023-12-31
+PC_CORE_Norton2007_S1b_know_more,S1,PASS,"materials PCIRR Stage 1/Materials/PCIRR_Norton-etal-2007-replication-extension.pdf (665dce7c65e1de4d41893e8f, created 2024-06-03) sha256 b6bca9c2bd1d02fa"
+PC_CORE_Norton2007_S1b_know_more,S2,PASS,all 4 material parts found word for word
+PC_CORE_Norton2007_S1b_know_more,S3,PASS,"cells: quote found in PCIRR-S1-RNR2-Norton-etal-2007-rep-ext-supplementary.docx; numbers ['43', '49'] present"
+PC_CORE_Norton2007_S1b_know_more,S3,PASS,reported: quote found in PCIRR-S1-RNR2-Norton-etal-2007-rep-ext-supplementary.docx; numbers ['27.94'] present
+PC_CORE_Norton2007_S1b_know_more,S4,PASS,effect_d = 1.086 recomputed from cells as 1.08581
+PC_CORE_Norton2007_S1b_know_more,S4,PASS,p_value = 1.25e-07 recomputed from cells as 1.25215e-07
+PC_CORE_Norton2007_S1b_know_more,S5,PASS,PCIRR Stage 2/Data and analyses/Norton-etal-2007-replication-real-data.sav created 2024-11-19 = first_public_date
+PC_CORE_Norton2007_S1b_know_more,S5,WARN,"1 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated data and planned analyses/test data.csv (2024-04-22): confirm they are simulated"
+PC_CORE_Norton2007_S1b_know_more,S6,PASS,earliest results date 2024-11-19 > primary cutoff 2023-12-31
+PC_CORE_OlivolaShafir2013_E4_donation,S1,PASS,"materials PCIRR Stage 1/Qualtrics survey/Olivola-Shafir-2013-replication-PCIRR.pdf (661995e3bba39a482172a22b, created 2024-04-12) sha256 069f53d3a97bd1b7"
+PC_CORE_OlivolaShafir2013_E4_donation,S2,PASS,all 5 material parts found word for word
+PC_CORE_OlivolaShafir2013_E4_donation,S3,PASS,"reported: quote found in Cheng-Feldman-2024-PCIRR-Olivola-Shafir-2013-replication-extension-Registered-Report-preprint-v2.pdf; numbers ['4.56', '224.61'] present"
+PC_CORE_OlivolaShafir2013_E4_donation,S4,PASS,effect_d = 0.609 recomputed from reported as 0.608528
+PC_CORE_OlivolaShafir2013_E4_donation,S4,PASS,p_value = 8.41e-06 recomputed from reported as 8.40801e-06
+PC_CORE_OlivolaShafir2013_E4_donation,S5,PASS,Thesis/CHENG-Emanuel-YimTung-2024-Olivola-and-Shafir-2013-replication-thesis.pdf created 2024-05-03 = first_public_date
+PC_CORE_OlivolaShafir2013_E4_donation,S5,WARN,"2 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated dataset and planned data analysis/simulated_data.sav (2024-03-27): confirm they are simulated"
+PC_CORE_OlivolaShafir2013_E4_donation,S6,PASS,earliest results date 2024-05-03 > primary cutoff 2023-12-31
+PC_CORE_Read1999_S5_joint_bets,S1,PASS,"materials Stage 1/Qualtrics survey/Read_et_al_1999_replication__extension_PCIRR.pdf (661819b7219e714ecbf6a798, created 2024-04-11) sha256 13e140496a12f73c"
+PC_CORE_Read1999_S5_joint_bets,S2,PASS,all 5 material parts found word for word
+PC_CORE_Read1999_S5_joint_bets,S3,PASS,reported: quote found in Wong-Feldman-2024-PCIRR-Read-etal-1999-replication-extension-Registered-Report-preprint-v2.pdf; numbers ['4.57'] present
+PC_CORE_Read1999_S5_joint_bets,S4,PASS,effect_d = 0.363 recomputed from reported as 0.36339
+PC_CORE_Read1999_S5_joint_bets,S4,PASS,p_value = 0.0325 recomputed from reported as 0.0325366
+PC_CORE_Read1999_S5_joint_bets,S5,PASS,Thesis/WONG-Chris-ChunLam-2024-Read-etal-1999-replication-thesis.pdf created 2024-05-02 = first_public_date
+PC_CORE_Read1999_S5_joint_bets,S5,WARN,"1 data file(s) dated before first_public_date, earliest Stage 1/Simulated dataset and planned data analysis/COPY+NOCHECK+Read+et+al.+(1999)+replication+&+extension_March+18,+2024_18.43.sav (2024-03-20): confirm they are simulated"
+PC_CORE_Read1999_S5_joint_bets,S6,PASS,earliest results date 2024-05-02 > primary cutoff 2023-12-31
+PC_CORE_Tsang2006_S3_gratitude,S1,PASS,"materials PCIRR Stage 1/Qualtrics survey/RRR_Tsang_2006_Studies_23.pdf (65e8afa28992ec06307885ad, created 2024-03-06) sha256 1e1ccca41ec4070b"
+PC_CORE_Tsang2006_S3_gratitude,S2,PASS,all 15 material parts found word for word
+PC_CORE_Tsang2006_S3_gratitude,S3,PASS,"reported: quote found in PCIRR-RNR2-Tsang2006-replication-extension-supplementary.docx; numbers ['2.07', '41.63'] present"
+PC_CORE_Tsang2006_S3_gratitude,S4,PASS,effect_d = 0.642 recomputed from reported as 0.641648
+PC_CORE_Tsang2006_S3_gratitude,S4,PASS,p_value = 0.0447 recomputed from reported as 0.0446941
+PC_CORE_Tsang2006_S3_gratitude,S5,PASS,PCIRR Stage 2/Data and code/Tsang-2006-replication-real-data.sav created 2024-05-16 = first_public_date
+PC_CORE_Tsang2006_S3_gratitude,S5,WARN,"2 data file(s) dated before first_public_date, earliest PCIRR Stage 1/Simulated dataset and planned data analysis/afteranalyses.sav (2023-07-26): confirm they are simulated"
+PC_CORE_Tsang2006_S3_gratitude,S6,PASS,earliest results date 2024-05-16 > primary cutoff 2023-12-31

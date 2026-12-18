@@ -1,0 +1,135 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-15 from the replication's public Stage 1 files on OSF. The replication's
+# real-data files, figures and results manuscripts were NOT opened; no outcome is recorded here.
+# Every value below names its source. The former `pi_review` items and how each was resolved are under `pi_signoff`.
+
+id: PC_CORE_Arkes1996_S2_tax_rebate
+arm: post_cutoff
+role: target
+
+original:
+  citation: "Arkes, H. R. (1996). The psychology of waste. Journal of Behavioral Decision Making, 9(3), 213-224."
+  doi: "10.1002/(SICI)1099-0771(199609)9:3<213::AID-BDM230>3.0.CO;2-1"   # from OpenAlex, 2026-12-15
+  finding_summary: "Study 2: people were more willing to buy a new tax software package when their obsolete old program earned a rebate (no appearance of waste) than when it was simply worthless, although the price paid was the same."
+  effect_d: 0.851
+  effect_conversion_note: "Original cell counts (Stage 1 manuscript, 'Study 2: Tax program' and Table 1): bought the new program 11 of 29 (rebate, no waste) vs 3 of 26 (no rebate, waste). Log odds ratio = ln((11 x 23) / (18 x 3)) = 1.5443; d = lnOR x sqrt(3)/pi = 0.851 (Chinn 2000). Chi-square recomputed from the counts without continuity correction = 5.033 (p = 0.0249), which matches the reported chi2(1) = 5.03, p < .05."
+  n_total: 55
+  p_value: 0.0249   # recomputed from the cell counts (uncorrected chi-square), matching the reported 5.03
+  test: "chi-square test of independence, chi2(1) = 5.03"
+  source: "Zhu & Feldman (2024) Stage 1 manuscript, file Zhu-Feldman-2024-Arkes-1996-replication-extension-registered-report-preprint-v3.pdf (OSF project https://osf.io/gf8rc, folder 'PCIRR Stage 1/PCIRR submission following R&R 2', 2024-04-30), section 'Study 2: Tax program' and Table 1"
+
+replication:
+  project: "CORE team (Zhu & Feldman, University of Hong Kong): PCI RR Registered Report, replication and extensions of Arkes (1996) Studies 1-3"
+  url: "https://osf.io/gf8rc"
+  stage1_url: "https://doi.org/10.24072/pci.rr.100657"   # PCI RR Stage 1 recommendation, from OpenAlex
+  status: reported
+  ipa_date: "2024-05-07"   # Stage 1 recommendation date recorded in the screening log; PI to confirm
+  first_public_date: "2024-06-04"   # see notes
+  planned_n_per_condition: 330   # total target N = 660, two conditions per study (Stage 1, 'Power analysis'); sensitivity computed at N = 600
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    OSF project https://osf.io/gf8rc. The folder 'PCIRR Stage 2/Data and code' holds 'Arkes-1996-real-data.sav'
+    and 'Arkes-1996-real-data-completed.sav', and 'PCIRR Stage 2/PCIRR-S2 submission' holds the Stage 2 preprint v4,
+    all dated 2024-06-04 (file names and dates only; not opened). The Stage 1 folder 'Simulated dataset and planned
+    data analysis' also holds 'Arkes-coded-output.sav' (2024-04-15) and 'febdat.sav' (2024-05-02); by folder they are
+    simulated data, but the PI should confirm. The Qualtrics survey was first uploaded 2024-05-08, after the Stage 1
+    acceptance, so data collection most likely started after that. PCI RR recommendation https://doi.org/10.24072/pci.rr.100801
+    dated 2024-09-18 (from OpenAlex; probably the Stage 2 recommendation).
+    2024-06-04 is after the latest training cutoff in the primary model set after D20 (2024-04-30, Mistral Nemo,
+    unconfirmed: Q7), by about five weeks. It is BEFORE the robustness set's cutoffs.
+    Design: each participant did Studies 1, 2 and 3 in random order, with one condition per study. Before the
+    choice they answered two comprehension questions and then saw the scenario again as a reminder.
+    The replication doubled the original amounts ($50 new program and $30 rebate in the original, per the Stage 1
+    summary; $100 and $60 here).
+
+population:
+  description: "U.S. American adults recruited on Prolific (Stage 1, 'Participants')"
+  countries: {"United States": 1.0}
+  # age, gender and student shares in the Stage 1 come from simulated data. PI to set.
+
+design:
+  type: between
+  conditions:
+    - id: rebate_no_waste
+      text: |
+        It is now possible to buy computer programs that help you calculate your income taxes. Suppose that you have purchased one of the standard tax programs for $50, which is a very good price. This program does all your federal income tax calculations for you, and it even generates the forms you have to send in to the Internal Revenue Service. Suppose you are very pleased with the product.
+        Now it is one year later, and you have to pay your taxes for this new year. Since the Congress always changes the tax laws every year, you have to buy a new computer program for your federal taxes. The old program you purchased is completely worthless this year. This year the computer program that calculates your federal taxes is being sold with a computer program that does your state taxes. (The package of two programs costs $160. However, the money you spent on last year's program isn't wasted; the company that sells the programs is offering a $60 rebate to people who bought last year's federal tax computer program. If you send in your old computer program, they will give you a $60 reduction in the $160 purchase price so that the package of two new programs will cost you only $100.) Since you cannot buy the programs separately, you will have to spend $100 if you want to do your taxes with a computer. Of course, you can save $100 by doing your state and federal taxes by hand without the computer programs.
+    - id: no_rebate_waste
+      text: |
+        It is now possible to buy computer programs that help you calculate your income taxes. Suppose that you have purchased one of the standard tax programs for $50, which is a very good price. This program does all your federal income tax calculations for you, and it even generates the forms you have to send in to the Internal Revenue Service. Suppose you are very pleased with the product.
+        Now it is one year later, and you have to pay your taxes for this new year. Since the Congress always changes the tax laws every year, you have to buy a new computer program for your federal taxes. The old program you purchased is completely worthless this year. This year the computer program that calculates your federal taxes is being sold with a computer program that does your state taxes. (The package of two programs costs $160, but you can get them on sale for $100.) Since you cannot buy the programs separately, you will have to spend $100 if you want to do your taxes with a computer. Of course, you can save $100 by doing your state and federal taxes by hand without the computer programs.
+  dv:
+    type: choice
+    question: "Would you be willing to spend $100 for the package of two computer programs to do your taxes?"
+    options: ["Yes - willing to spend $100 on a package of two computer programs", "No - not willing, I will do taxes without the computer programs"]
+    target_option: "Yes - willing to spend $100 on a package of two computer programs"
+  hypothesis:
+    contrast: [rebate_no_waste, no_rebate_waste]
+    direction: "More participants are willing to buy the new package when the old program earns a rebate than when it is simply worthless."
+  materials_source: "Qualtrics export PCIRR_Arkes_1996_replication_and_extension.pdf (project https://osf.io/gf8rc, folder 'PCIRR Stage 1/Qualtrics survey', 2024-05-08), blocks 'Study2A Tax program Waste condition' and 'Study2B Tax program No waste condition (rebate)'; design in Stage 1 Table 1"
+  materials_adaptations: "The block title 'The tax program' and the lead-in 'This is a marketing survey. We are interested in your opinion of a particular product. Please read the following carefully, imagine yourself in that situation, and answer the questions that follow:' are left out; the pipeline's own study frame replaces them. In condition 2B the first showing reads 'Internal Revenue Service, Suppose'; the text here uses the reminder showing, 'Internal Revenue Service. Suppose'. The comprehension questions and the reminder page are not simulated."
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-15"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15: no FAIL (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "Eligibility rests on D20 and on Mistral Nemo's cutoff being 2024-04-30 or earlier (Q7). First results 2024-06-04 are only about five weeks later."
+      resolution: "Superseded by D23: the primary cutoff is now 2023-12-31, sourced from every model card, so first results on 2024-06-04 are five months after it."
+    - item: "Confirm that 'Arkes-coded-output.sav' (2024-04-15) in the Stage 1 simulated-data folder is simulated, not real data. If it is real, the target fails the cutoff."
+      resolution: "The code route lists 'Arkes-coded-output.sav' (created 2024-03-04) as a data file in the simulated-data folder (S5 WARN). Taken as simulated under D22; even if real, 2024-03-04 is after the 2023-12-31 cutoff, so eligibility does not change."
+    - item: "The Stage 1 says the 'marketing survey' reference was removed, but the Qualtrics export still has it. It is left out here either way; confirm."
+      resolution: "Default adopted: the 'marketing survey' lead-in is left out, as drafted."
+    - item: "Clustering (Q26): this and PC_CORE_Arkes1996_S3_tent come from the same paper and the same participants."
+      resolution: "Q26 adopted under D22: all targets from one paper are kept and analysed as one cluster, with a one-target-per-study sensitivity run."
+    - item: "Set population age and gender, add the original DOI and the Stage 1 recommendation link."
+      resolution: "Population age and gender: the pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; country as stated), because the replication's real demographics are in its results files, which are never opened. Original DOI added from OpenAlex (2026-12-15). Stage 1 recommendation: https://doi.org/10.24072/pci.rr.100657 (2024-05-07, OpenAlex)."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: choice_vignette
+  domain: judgment_decision
+  original_year: 1996
+  log10_original_n: 1.7404   # log10 of original.n_total = 55
+  original_sample_weird: 1   # Stage 1 Table 'Differences and similarities': geographic origin 'US' for Studies 2 and 3
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 1
+  finding_famous: 1
+features_note: "Stated fact differs (rebate vs worthless); sunk-cost 'textbook' answer is salient."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: gf8rc
+  materials_file: "PCIRR_Arkes_1996_replication_and_extension.pdf"
+  materials_folder: "PCIRR Stage 1/"
+  first_results_file: "Arkes-1996-real-data.sav"
+  stats_file: "Zhu-Feldman-2024-Arkes-1996-replication-extension-registered-report-preprint-v3.pdf"
+  stats:
+    - id: cells
+      kind: two_proportions
+      a: [11, 29]   # rebate (no waste): bought / n
+      b: [3, 26]    # no rebate (waste): bought / n
+      quote: "They found that 3 out of 26 subjects (11.5%) in the waste (no rebate) condition chose to buy the program. However, 11 out of 29 subjects (37.9%) in no waste (rebate) condition made the same purchase"
+    - id: reported
+      kind: chi2
+      value: 5.03
+      df: 1
+      n: 55
+      quote: "the same purchase (difference: χ²(1) = 5.03, p < .05)."
+  effect_d_from: cells
+  p_value_from: cells

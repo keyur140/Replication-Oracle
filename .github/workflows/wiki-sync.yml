@@ -1,0 +1,27 @@
+# Copies the pages in wiki/ to the GitHub wiki, by hand (Actions > wiki-sync > Run workflow).
+# The wiki must exist first: open the Wiki tab once and save any first page; this workflow then replaces it.
+name: wiki-sync
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push wiki/ to the repository wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki-repo
+          find wiki-repo -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp wiki/*.md wiki-repo/
+          cd wiki-repo
+          git config user.name "KEYUR SHAILESHKUMAR PATEL"
+          git config user.email "kp26.research.lab@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "wiki already up to date"; exit 0; fi
+          git commit -m "Sync wiki from wiki/ at ${GITHUB_SHA}"
+          git push

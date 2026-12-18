@@ -1,0 +1,126 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-15 from the replication's public Stage 1 files on OSF. The replication's
+# real-data files and results manuscripts were NOT opened; no outcome is recorded here.
+# Every value below names its source. Open points and how each was resolved are under `pi_signoff`.
+
+id: PC_CORE_Read1999_S5_joint_bets
+arm: post_cutoff
+role: target
+
+original:
+  citation: "Read, D., Loewenstein, G., & Rabin, M. (1999). Choice bracketing. Journal of Risk and Uncertainty, 19(1-3), 171-197."
+  doi: "10.1023/A:1007879411489"   # from OpenAlex, 2026-12-15
+  finding_summary: "Study 5 (cognitive inertia): people who made all five decisions about a repeated positive-value bet at once (broad bracketing) were more likely to take the first bet than people who decided one day at a time (narrow bracketing)."
+  effect_d: 0.363
+  effect_conversion_note: "The Stage 1 gives only the test for the original: chi2(1, N = 143) = 4.57, p < .05, Cohen's w = 0.18 (Table 4). No cell counts. phi = sqrt(4.57 / 143) = 0.1788; d = 2 phi / sqrt(1 - phi^2) = 0.363. p recomputed from chi2(1) = 4.57: 0.0325."
+  n_total: 143
+  p_value: 0.0325
+  test: "chi-square test of independence, chi2(1, N = 143) = 4.57"
+  source: "Wong & Feldman (2024) Stage 1 manuscript, file Wong-Feldman-2024-PCIRR-Read-etal-1999-replication-extension-Registered-Report-preprint-v2.pdf (OSF project https://osf.io/vdqek, folder 'Stage 1/PCIRR submission following R&R', 2024-03-20), Table 4 and the section 'Study 5 (Determinants of bracketing - Cognitive inertia)'"
+
+replication:
+  project: "CORE team (Wong & Feldman, University of Hong Kong): Registered Report replicating seven experiments reviewed in Read et al. (1999); Stage 1 accepted at Royal Society Open Science"
+  url: "https://osf.io/vdqek"
+  stage1_url: null     # RSOS Stage 1; the IPA letter is on OSF ('Stage 1/Stage 1 IPA', uploaded 2025-01-07)
+  status: reported
+  ipa_date: null       # the IPA letter's own date is not read here; upload date 2025-01-07
+  first_public_date: "2024-05-02"   # earliest results-like file, found by the code route; see notes
+  planned_n_per_condition: 447   # Stage 1, 'Power and sensitivity analyses': 894 in total, 447 per condition for two-condition contrasts
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    OSF project https://osf.io/vdqek. The earliest results-like file is a student thesis,
+    'Thesis/WONG-Chris-ChunLam-2024-Read-etal-1999-replication-thesis.pdf', created 2024-05-02 (name and date only; not
+    opened; theses count as public results). The folder 'Stage 2/RSOS submission' holds the Stage 2 manuscript and preprint v4,
+    created 2024-06-12; 'Stage 2/Data and code' holds 'read-1999-replication-real-data.sav' (file names and dates only;
+    not opened). Both dates are after the primary set's latest cutoff (2023-12-31, D23). Participants did all seven
+    studies; Study 5 is one between-subjects block. The Stage 1 manuscript reports simulated results only.
+
+population:
+  description: "U.S. American adults recruited on Prolific (Stage 1, 'Participants')"
+  countries: {"United States": 1.0}
+
+design:
+  type: between
+  conditions:
+    - id: joint_broad
+      text: |
+        Imagine that you are faced with 5 opportunities to make the following bet:
+        50% chance to win $40 and
+        50% chance to lose $25.
+        The results will be revealed to you once a day for five consecutive days starting from today.
+        You will have to make all 5 bets today.
+    - id: separate_narrow
+      text: |
+        Imagine that you are faced with 5 opportunities to make the following bet:
+        50% chance to win $40 and
+        50% chance to lose $25.
+        The results will be revealed to you once a day for five consecutive days starting from today.
+        Today, you only make the first bet.
+  dv:
+    type: choice
+    question: "Now please make your choice for the first day. On the first day, you will..."
+    options: ["Take the bet - 50% chance to win $40 and 50% chance to lose $25", "NOT take the bet"]
+    target_option: "Take the bet - 50% chance to win $40 and 50% chance to lose $25"
+  hypothesis:
+    contrast: [joint_broad, separate_narrow]
+    direction: "More participants take the first bet when all five bets are decided together than when only the first bet is decided today."
+  materials_source: "Qualtrics export Read_et_al_1999_replication__extension_PCIRR.pdf (project https://osf.io/vdqek, folder 'Stage 1/Qualtrics survey', 2024-04-11), blocks 'Study 5 Joint Betting (5 bets together)' and 'Study 5 Separate Betting (1 bet each day)'; design in Stage 1 Table 10"
+  materials_adaptations: "The block title '5 daily bets' is left out. In the joint condition the replication then asks for all five days on one page; here only the first-day question is asked, which is the registered dependent variable. The joint condition still states 'You will have to make all 5 bets today.'"
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-15"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15 (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "The Stage 1 states the direction two ways: Table 1 says joint presentation DECREASES taking the first bet, while the text of 'Study 5' says those in the broad bracketing condition were MORE likely to take it."
+      resolution: "Default adopted: the direction in the Study 5 text (broad bracketing, more bets taken), which matches the theory the target article reviews (broad bracketing lowers loss aversion over repeated gambles). The Table 1 wording is recorded here as a discrepancy."
+    - item: "The joint condition shows all five day questions; the pipeline asks only the first."
+      resolution: "Default adopted: first-day question only, recorded under materials_adaptations."
+    - item: "No original cell counts; effect from the reported chi-square and N."
+      resolution: "Default adopted: d from chi-square and N (phi conversion), recomputed by the code route."
+    - item: "Population age and gender."
+      resolution: "The pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; United States), because the replication's real demographics are in its results files, which are never opened."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: choice_vignette
+  domain: judgment_decision
+  original_year: 1999
+  log10_original_n: 2.1553   # log10 of original.n_total = 143
+  original_sample_weird: 1   # Stage 1 Table 5: Study 5 'Carnegie Mellon University undergraduates'
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 0
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 1
+  finding_famous: 1
+features_note: "Same bets, only how decisions are grouped differs; taking a positive-EV bet is the textbook answer."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: vdqek
+  materials_file: "Read_et_al_1999_replication__extension_PCIRR.pdf"
+  materials_folder: "Stage 1/"
+  first_results_file: "WONG-Chris-ChunLam-2024-Read-etal-1999-replication-thesis.pdf"
+  stats_file: "Wong-Feldman-2024-PCIRR-Read-etal-1999-replication-extension-Registered-Report-preprint-v2.pdf"
+  stats:
+    - id: reported
+      kind: chi2
+      value: 4.57
+      df: 1
+      n: 143
+      quote: "Study 5 (N = 143) 4.57 1 < .05 0.18 [0.00, 0.35]"
+  effect_d_from: reported
+  p_value_from: reported

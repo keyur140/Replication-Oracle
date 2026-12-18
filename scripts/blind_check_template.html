@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replication Oracle · Blind second screen</title>
+<!-- The Replication Oracle, KP26 Research Lab. KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent),
+     ORCID 0009-0008-5261-043X. Conducted independently; not an official Brunel University London project.
+     Licence: AGPL-3.0-only or commercial (code); CC BY 4.0 (docs). Built by scripts/build_blind_check.py. -->
+<style>
+  :root { --blue:#257de0; --orange:#f47230; --green:#00b894; --red:#d63031; --ink:#1f2933; --muted:#5f6b7a;
+          --bg:#f6f8fb; --card:#ffffff; --line:#e3e8ef; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8edf3; --muted:#9aa7b5; --bg:#0f1419; --card:#18202a; --line:#2a3542; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:linear-gradient(120deg,var(--blue),#6c5ce7 55%,var(--orange)); color:#fff; padding:22px 18px 26px; }
+  header h1 { margin:0 0 6px; font-size:1.45rem; }
+  header p { margin:0; opacity:.95; max-width:760px; }
+  main { max-width:820px; margin:0 auto; padding:14px; }
+  .note { background:var(--card); border-left:5px solid var(--orange); border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .bar { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line); padding:10px 14px;
+         display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .prog { flex:1; min-width:140px; height:10px; background:var(--line); border-radius:6px; overflow:hidden; }
+  .prog > div { height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--blue)); transition:width .3s; }
+  button { font:inherit; border:0; border-radius:9px; padding:9px 14px; cursor:pointer; background:var(--blue); color:#fff; }
+  button.alt { background:var(--orange); } button.ghost { background:transparent; color:var(--blue); border:1px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .card h2 { font-size:1.05rem; margin:0 0 4px; word-break:break-word; }
+  .tag { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:20px; color:#fff; margin-right:6px; }
+  .tag.live { background:var(--green); } .tag.post_cutoff { background:var(--blue); } .tag.k { background:#6c5ce7; }
+  .cite { color:var(--muted); font-size:.9rem; margin:6px 0; }
+  .links a { display:inline-block; margin:4px 8px 4px 0; color:var(--blue); }
+  label.q { display:block; margin:12px 0 4px; font-weight:600; font-size:.95rem; }
+  input[type=text] { width:100%; font:inherit; padding:9px 10px; border:1px solid var(--line); border-radius:8px;
+                     background:var(--bg); color:var(--ink); }
+  .opts label { display:block; padding:6px 8px; border:1px solid var(--line); border-radius:8px; margin:5px 0; }
+  .res { margin-top:10px; font-size:.9rem; }
+  .ok { color:var(--green); font-weight:700; } .no { color:var(--red); font-weight:700; }
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .tile b { display:block; font-size:1.6rem; } .tile span { color:var(--muted); font-size:.85rem; }
+  footer { color:var(--muted); font-size:.8rem; text-align:center; padding:20px 14px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔍 Blind second screen</h1>
+  <p>The Replication Oracle · KP26 dual-route screening, blind route. You check each target from the public
+     sources, without seeing the first screener's answers. Then the page scores how often you agree.</p>
+</header>
+<div class="bar">
+  <div class="prog"><div id="prog"></div></div>
+  <span id="count"></span>
+  <button onclick="score()">Score</button>
+  <button class="alt" onclick="download()">Download answers</button>
+</div>
+<main>
+  <div class="note">
+    <b>How to do it.</b> For each target, open the OSF links, find the original study's numbers in the named
+    Stage 1 file, and type them. Do not open any real-data or Stage 2 file: the date question needs only the
+    file list. Your answers save in this browser as you type. <b>Blindness is on trust:</b> the first
+    screener's answers are inside this page in encoded form (key fingerprint <code>__KEYSHA__</code>), so please
+    do not look at the page source until you have pressed Score.
+    <br><br><b>Part 2, coding (📝).</b> The last four questions on each card ask for YOUR judgement of the study
+    (you are coder 2 for the study features). They are not scored against anyone; answer from the materials
+    alone, before you see any silicon result.
+  </div>
+  <div id="summary"></div>
+  <div id="list"></div>
+</main>
+<footer>The Replication Oracle · KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) ·
+  ORCID 0009-0008-5261-043X · Conducted independently; not an official Brunel University London project.</footer>
+<script>
+const TARGETS = __TARGETS__;
+const KEY_B64 = "__KEY__";
+const STORE = "ro-blind-check-v1";
+let answers = JSON.parse(localStorage.getItem(STORE) || "{}");
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function save() { localStorage.setItem(STORE, JSON.stringify(answers)); progress(); }
+function set(t, q, v) { (answers[t] ||= {})[q] = v; save(); }
+function totalQ() { return TARGETS.reduce((n, t) => n + t.questions.length, 0); }
+function doneQ() { return TARGETS.reduce((n, t) => n + t.questions.filter(q => (answers[t.id]||{})[q.qid]).length, 0); }
+function progress() {
+  const d = doneQ(), n = totalQ();
+  document.getElementById("prog").style.width = (100 * d / n) + "%";
+  document.getElementById("count").textContent = d + " / " + n + " answered";
+}
+function render() {
+  const L = document.getElementById("list");
+  L.innerHTML = TARGETS.map((t, i) => {
+    const a = answers[t.id] || {};
+    const qs = t.questions.map(q => {
+      const name = t.id + "__" + q.qid, val = a[q.qid] || "";
+      if (q.type === "choice") {
+        return `<label class="q">${q.code ? "📝 " : ""}${esc(q.label)}</label><div class="opts">` + q.options.map(o =>
+          `<label><input type="radio" name="${esc(name)}" value="${esc(o)}" ${val === o ? "checked" : ""}
+           onchange="set('${t.id}','${q.qid}',this.value)"> ${esc(o)}</label>`).join("") + `</div>`;
+      }
+      const ph = q.type === "date" ? "yyyy-mm-dd" : "number as printed";
+      return `<label class="q">${esc(q.label)}</label><input type="text" inputmode="${q.type === "number" ? "decimal" : "text"}"
+               placeholder="${ph}" value="${esc(val)}" oninput="set('${t.id}','${q.qid}',this.value.trim())">`;
+    }).join("");
+    return `<div class="card" id="c${i}"><span class="tag ${t.arm}">${t.arm === "live" ? "live" : "post-cutoff"}</span>
+      <span class="tag k">${esc(t.design)} · ${esc(t.dv)}</span>
+      <h2>${i + 1}. ${esc(t.id)}</h2>
+      <div class="cite">${esc(t.citation)}</div>
+      ${t.target_option ? `<div class="cite">Target answer: <i>${esc(t.target_option)}</i></div>` : ""}
+      <div class="cite">Where the original numbers are: ${esc(t.source)}</div>
+      <div class="links">📄 <a href="${t.stats_link}" target="_blank" rel="noopener">Stage 1 files</a> (${esc(t.stats_file)})
+        · 🧾 <a href="${t.materials_link}" target="_blank" rel="noopener">materials</a>
+        · 🗂️ <a href="${t.project_link}" target="_blank" rel="noopener">project file list</a></div>
+      ${qs}<div class="res" id="r${i}"></div></div>`;
+  }).join("");
+  progress();
+}
+function same(user, key) {
+  if (user === undefined || user === "") return null;
+  if (typeof key === "number") {
+    const u = Number(String(user).replace(",", "."));
+    if (!isFinite(u)) return false;
+    const dec = (String(key).split(".")[1] || "").length;
+    return Math.abs(u - key) <= 0.5 * Math.pow(10, -dec) + 1e-12;
+  }
+  return String(user).trim().toLowerCase() === String(key).trim().toLowerCase();
+}
+function kappa(pairs) {
+  if (!pairs.length) return NaN;
+  const cats = [...new Set(pairs.flat())];
+  const n = pairs.length, po = pairs.filter(p => p[0] === p[1]).length / n;
+  const pe = cats.reduce((s, c) => s + (pairs.filter(p => p[0] === c).length / n) * (pairs.filter(p => p[1] === c).length / n), 0);
+  return pe === 1 ? 1 : (po - pe) / (1 - pe);
+}
+let lastScore = null;
+function score() {
+  const key = JSON.parse(atob(KEY_B64));
+  let agree = 0, total = 0; const dir = [], rows = [];
+  TARGETS.forEach((t, i) => {
+    const k = key.find(x => x.id === t.id), a = answers[t.id] || {};
+    const lines = t.questions.map(q => {
+      if (q.code) {
+        rows.push({target: t.id, question: q.qid, yours: a[q.qid] ?? null, first_screener: null, agree: null, coder2_code: true});
+        return `<div>📝 ${esc(q.qid)}: ${a[q.qid] ? "coded " + esc(a[q.qid]) : "not coded yet"}</div>`;
+      }
+      const r = same(a[q.qid], k.answers[q.qid]);
+      if (r !== null) { total++; if (r) agree++; }
+      if (q.qid === "direction" && a.direction) dir.push([a.direction, k.answers.direction]);
+      rows.push({target: t.id, question: q.qid, yours: a[q.qid] ?? null, first_screener: k.answers[q.qid], agree: r});
+      return r === null ? `<div>⏳ ${esc(q.qid)}: not answered</div>`
+        : `<div>${r ? '<span class="ok">✓ agree</span>' : '<span class="no">✗ differ</span>'} ${esc(q.qid)}: you ${esc(a[q.qid])}, first screener ${esc(k.answers[q.qid])}</div>`;
+    });
+    document.getElementById("r" + i).innerHTML = lines.join("");
+  });
+  const kap = kappa(dir);
+  lastScore = {scored_at: new Date().toISOString(), answered: total, agreed: agree,
+               percent_agreement: total ? agree / total : null, direction_kappa: isFinite(kap) ? kap : null, items: rows};
+  document.getElementById("summary").innerHTML = `<div class="score">
+    <div class="tile"><b>${total}</b><span>items answered</span></div>
+    <div class="tile"><b style="color:var(--green)">${total ? Math.round(100 * agree / total) : 0}%</b><span>agreement</span></div>
+    <div class="tile"><b style="color:var(--orange)">${isFinite(kap) ? kap.toFixed(2) : "–"}</b><span>Cohen's kappa, direction</span></div>
+    <div class="tile"><b>${total - agree}</b><span>items to discuss</span></div></div>
+    <p class="cite">Every "differ" item goes to discussion and is logged in docs/DECISIONS.md. Save your answers with
+    "Download answers" and put the file in screening/.</p>`;
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function download() {
+  const blob = new Blob([JSON.stringify({page: "blind_check", key_fingerprint: "__KEYSHA__", answers, score: lastScore}, null, 1)],
+                        {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "blind_check_answers_" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+}
+render();
+</script>
+</body>
+</html>

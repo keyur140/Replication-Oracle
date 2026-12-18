@@ -1,0 +1,56 @@
+# PROPOSED known-answer control (not loaded until the PI moves it to targets/controls/).
+# Known human effect: Klein et al. (2014) Many Labs 1, Table 2, p. 148, weighted aggregate d.
+# Read from the published PDF by Claude on 2026-11-14; PI to confirm against the table.
+# MATERIALS ARE A DRAFT from the published description. Replace every condition text and the
+# DV wording with the VERBATIM Many Labs 1 materials (OSF: https://osf.io/wx7ck/) before freezing.
+id: CTRL_NEG_currency_priming
+arm: control
+role: negative_control
+known_human_effect_d: 0.02
+known_effect_source: 'Many Labs 1 (Klein et al., 2014), currency priming: Table 2 p. 148, weighted d = 0.02, 99% CI as printed in Table 2; minus sign lost in the PDF text layer, N = 6,333'
+materials_status: DRAFT - replace with verbatim Many Labs 1 materials
+control_note: Image prime described in words; one item stands in for the 8-item system-justification scale. PI decision.
+original:
+  citation: 'Caruso, E. M., Vohs, K. D., Baxter, B., & Waytz, A. (2013). Mere exposure to money increases endorsement of free-market systems and social inequality. JEP: General, 142, 301-306.'
+  finding_summary: Background images of money were said to increase system justification; it did not replicate in Many Labs 1.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 1
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 1 participants (US and international, students and online)
+  age:
+    mean: 25
+    sd: 9
+    min: 18
+    max: 70
+  female_share: 0.6
+  student_share: 0.7
+  countries:
+    United States: 0.7
+    United Kingdom: 0.1
+    Canada: 0.1
+    Netherlands: 0.1
+design:
+  type: between
+  conditions:
+  - id: money
+    text: '[Text adaptation of an image prime] The background of this page shows a faded picture of US dollar bills.'
+  - id: blurred
+    text: '[Text adaptation of an image prime] The background of this page shows a faded, blurred pattern.'
+  dv:
+    type: likert
+    question: 'How much do you agree: In general, the American political system operates as it should.'
+    scale_min: 1
+    scale_max: 7
+    labels:
+    - strongly disagree
+    - strongly agree
+  hypothesis:
+    contrast:
+    - money
+    - blurred
+    direction: 'original claim: more system justification after money (expected near zero)'

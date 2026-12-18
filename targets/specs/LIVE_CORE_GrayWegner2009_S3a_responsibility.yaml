@@ -1,0 +1,121 @@
+# APPROVED TARGET: PI blanket sign-off D22 (2026-12-15); second screen by the KP26 code route (D21).
+# Sourced 2026-12-14 from public OSF files only. No results were opened.
+# Uses the one_sample design type added in v1.4.0 (2026-12-14).
+
+id: LIVE_CORE_GrayWegner2009_S3a_responsibility
+arm: live
+role: target
+
+original:
+  citation: "Gray, K., & Wegner, D. M. (2009). Moral typecasting: Divergent perceptions of moral agents and moral patients. Journal of Personality and Social Psychology, 96(3), 505-520."
+  doi: "10.1037/a0013748"   # from OpenAlex, 2026-12-15
+  finding_summary: "Study 3a: of two men who committed a crime together, the one described as less sensitive to pain was held more responsible than the one described as very sensitive to pain."
+  effect_d: 0.43
+  effect_conversion_note: "One-sample test against the scale midpoint: M = 4.41, SD = 0.95, t(77) = 3.83, d = 0.43, 95% CI [0.20, 0.66], as computed by the replication team (Stage 1 supplementary, 'Study 3a'). Check: (4.41 - 4)/0.95 = 0.43; t/sqrt(78) = 0.43."
+  n_total: 78
+  p_value: 0.00026   # recomputed from t(77) = 3.83; the original reports p < .001
+  test: "one-sample t-test against the scale midpoint (4 on a 1 to 7 scale)"
+  source: "Xiao & Feldman (2025) Stage 1 preprint v2 and supplementary, https://osf.io/txjbv (supplementary p. 2); original_effects.csv in https://osf.io/d3j2y"
+
+replication:
+  project: "CORE team (Xiao & Feldman, University of Hong Kong): preregistration in Registered Report Stage 1 format"
+  url: "https://osf.io/txjbv"
+  stage1_url: null
+  status: live
+  ipa_date: null
+  expected_report_date: null
+  first_public_date: null
+  planned_n_per_condition: 225   # "225 in each condition" in the two-condition Experiment 1, total N = 450 (Stage 1 preprint, 'Power and sensitivity analyses')
+  human_forecast_prob: null
+  human_forecast_source: null
+  notes: >
+    Same registration and live-status check as LIVE_CORE_GrayWegner2009_S4a_pain. In the
+    replication this is the bad agency condition of 'Experiment 1'; the good agency condition is
+    an extension. The description of the two men is shown in one of two orders (Matthew first or
+    Joshua first); this draft uses the Matthew-first order. Before this question participants
+    answer two comprehension questions and a manipulation check about pleasure from a massage.
+    The preregistered test is a one-sample one-tailed t-test against 0 on the team's -3 to 3 coding,
+    which is the same as testing against 4 on the 1 to 7 coding used here.
+
+population:
+  description: "U.S. American adults recruited on Prolific (Stage 1 preprint, 'Participants')"
+  countries: {"United States": 1.0}
+
+design:
+  type: one_sample
+  conditions:
+    - id: bad_agency
+      text: |
+        Matthew and Joshua are two men in their thirties. They reside in a medium-sized town and live normal lives. They are like each other in many ways. They differ, however, in one critical aspect. Matthew was born to be very sensitive to pain due to his genes. Although his genetic make-up does not impair his normal functioning at all, he finds it hard to stand even slight bruises. Matthew reacts strongly to tiny injuries and seeks to relieve any pain immediately. In contrast, Joshua is genetically less sensitive to pain compared with average people. Fractures, injections, tooth extractions and the alike never caused Joshua anything beyond a tiny bit of unease.
+
+        Matthew and Joshua have stolen a car together. Both men were actively involved in the planning and execution of the theft.
+  dv:
+    type: likert
+    question: "If you had to make a guess, who of the two men should be held more responsible for the misdeed?"
+    scale_min: 1
+    scale_max: 7
+    labels: ["Definitely Matthew", "Definitely Joshua"]
+    # full verbatim labels, in order: Definitely Matthew / Probably Matthew / Possibly Matthew /
+    # Can't Decide / Possibly Joshua / Probably Joshua / Definitely Joshua
+  hypothesis:
+    reference: 4
+    side: above
+    direction: "Joshua, the man who is less sensitive to pain, is held more responsible than Matthew (mean above the 'Can't Decide' midpoint)."
+  materials_source: "Qualtrics export Moral_Typecasting_replication_Gray_and_Wegner_2009.pdf, blocks 'study 1 comprehension check' and 'study 1 dependent variables bad agency condition', https://osf.io/d3j2y"
+
+screening:
+  text_simulable: true
+  deception_or_live_interaction: false
+  materials_complete: true
+  screened_by: "Claude (first screener); KP26 code route (second screener, D21)"
+  screened_on: "2026-12-14"
+
+pi_signoff:
+  decision: D22
+  date: "2026-12-15"
+  by: "KEYUR SHAILESHKUMAR PATEL (PI): blanket sign-off of Claude's recommended default for every item, not reviewed one by one"
+  second_screen: "KP26 code route, 2026-12-15: no FAIL (screening/second_screen_2026-12-15.csv)"
+  resolved:
+    - item: "Confirm it is still live (same check as the Study 4a draft)."
+      resolution: "Code route 2026-12-15: no results-like file in OSF project d3j2y (S5); taken as live under D22. Re-checked at freeze and again before scoring."
+    - item: "Add the original DOI and set population age and gender."
+      resolution: "Population age and gender: the pipeline's default persona distribution is used (age mean 35, SD 12, 18 to 80; 50% women; 10% students; country as stated), because the replication's real demographics are in its results files, which are never opened. Original DOI added from OpenAlex (2026-12-15)."
+    - item: "Decide whether one-sample targets enter the confirmatory set (Q25)."
+      resolution: "Q25 adopted under D22: one-sample targets enter the confirmatory set, and every analysis is also reported without them."
+    - item: "Decide whether to also run the Joshua-first order of the description."
+      resolution: "Default adopted: Matthew-first order only, as drafted; the other order is not run."
+
+
+# Study features ('why does silicon fail?', config/features.yaml). Coder 1 = Claude, 2026-12-15, adopted under D22;
+# coded from this spec and the cited Stage 1 files, blind to the replication's outcome and to any silicon result.
+# Coder 2 (judgement features only) = the PI through the blind-check page (Q15); their codes go in features_coder2.
+features:
+  paradigm: rating_vignette
+  domain: moral
+  original_year: 2009
+  log10_original_n: 1.8921   # log10 of original.n_total = 78
+  original_sample_weird: 1   # Stage 1 (osf d3j2y): participants 'recruited from on and near an urban university campus' (US)
+  replication_multisite_nonweird: 0   # population.countries = {'United States': 1.0}
+  manipulation_explicit_information: 1
+  effect_requires_emotion_or_embodiment: 0
+  normative_answer_salient: 1
+  finding_famous: 1
+features_note: "Two men differ in a stated fact (pain sensitivity); equal responsibility is the obvious 'fair' answer."
+
+# Pointers for the code route of the second screener (oracle.py second-screen). Quotes are copied
+# word for word from the source file; the code downloads the file and checks them.
+evidence:
+  osf_project: d3j2y
+  materials_node: txjbv
+  materials_file: "Moral_Typecasting_replication_Gray_and_Wegner_2009.pdf"
+  first_results_file: null   # live target: the code checks that no results-like file exists
+  stats_node: txjbv
+  stats_file: "Xiao-Feldman-2025-Gray-Wegner-2009-replications-extensions-preprint-v2.pdf"
+  stats:
+    - id: reported
+      kind: t_one_sample
+      value: 3.83
+      df: 77
+      quote: "should be held more responsible for the crime (M = 4.41, SD = 0.95), one-sample t(77) = 3.83"
+  effect_d_from: reported
+  p_value_from: reported

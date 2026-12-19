@@ -18,6 +18,8 @@ This study answers that honestly: every forecast is locked with SHA-256 fingerpr
 
 ![Key numbers](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/key_numbers.png)
 
+**Live ledger:** https://keyur140.github.io/Replication-Oracle/ · **OSF:** [osf.io/dzwgq](https://osf.io/dzwgq/) · [[FAQ]] · [[Glossary]]
+
 New here? Read the [[Introduction]] (easy words first). Then [[Project brief]], [[Impact]], [[Model card]] and [[Data card]]. To run it: [[Quick start]].
 
 ---

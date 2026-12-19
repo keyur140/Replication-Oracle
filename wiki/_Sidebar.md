@@ -1,6 +1,8 @@
 **The Replication Oracle**
 
 - [[Home|Home]]
+- [[Live ledger|Live-ledger]]
+- [[OSF registration|OSF-registration]]
 - [[Introduction|Introduction]]
 - [[Project brief|Project-brief]]
 - [[Impact|Impact]]
@@ -15,4 +17,6 @@
 - [[Project layout|Project-layout]]
 - [[Documents|Documents]]
 - [[Deviations|Deviations]]
+- [[FAQ|FAQ]]
+- [[Glossary|Glossary]]
 - [[How to cite|How-to-cite]]

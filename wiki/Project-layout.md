@@ -14,6 +14,8 @@
 | `tests/` | Automatic tests (run on every push) |
 | `tools/` | Pictures, PDFs, fingerprints, OSF upload and registration |
 | `wiki/` | These wiki pages |
+| `pages/` | Builds the public live ledger website (GitHub Pages) from the package files |
+| `OSF_REGISTRATION.md` | Links, DOI and fingerprints of the OSF registration |
 | `SHA256SUMS.txt` | A fingerprint for every file; check with `sha256sum -c SHA256SUMS.txt` |
 
 

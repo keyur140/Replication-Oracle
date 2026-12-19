@@ -1,0 +1,31 @@
+# Rebuilds the public live ledger (GitHub Pages, gh-pages branch) from the package files on every push to main.
+# Settings > Pages > Source: "Deploy from a branch", branch gh-pages, folder / (root).
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Build the site
+        run: python pages/build_site.py _site
+      - name: Publish the website (gh-pages branch)
+        run: |
+          set -euo pipefail
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "KEYUR SHAILESHKUMAR PATEL"
+          git config user.email "kp26.research.lab@gmail.com"
+          git add -A
+          git commit -q -m "Live ledger from ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

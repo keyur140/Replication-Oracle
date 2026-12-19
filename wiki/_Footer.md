@@ -1,0 +1,1 @@
+The Replication Oracle · KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X) · OSF [10.17605/OSF.IO/DZWGQ](https://doi.org/10.17605/OSF.IO/DZWGQ) · [Live ledger](https://keyur140.github.io/Replication-Oracle/)

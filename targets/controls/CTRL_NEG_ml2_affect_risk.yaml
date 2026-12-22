@@ -1,0 +1,92 @@
+# Known-answer control. Materials verbatim from Many Labs 2 (https://osf.io/8cd4r), entered 2026-12-21 before any model was run on it.
+# Known human effect: Klein et al. (2018) Many Labs 2, Table 2, global effect size (Cohen's d).
+# Any wording that is not Many Labs 2 text is listed under materials_adaptations.
+id: CTRL_NEG_ml2_affect_risk
+arm: control
+role: negative_control
+known_human_effect_d: -0.08
+known_effect_source: 'Many Labs 2 (Klein et al., 2018), affect and risk: Table 2, global effect size d = -0.08, 95% CI [-0.13, -0.03] (file Table 2.pdf on https://osf.io/ux3eh)'
+materials_status: VERBATIM Many Labs 2 wording (taken by script from the study's own Qualtrics file)
+original:
+  citation: 'Rottenstreich, Y., & Hsee, C. K. (2001). Money, kisses, and electric shocks: On the affective psychology of risk. Psychological Science, 12, 185-190 (Study 1).'
+  finding_summary: A kiss is preferred to cash more often when both are only a 1% chance (not found in Many Labs 2).
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 2
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 2 slate 1 participants (7,263 people at 64 sites; age and gender pooled from Site_Demographics.csv, countries from ML2_SourceInfo.xlsx, both on https://osf.io/ux3eh; student_share = share from university subject pools)
+  age:
+    mean: 22.41
+    sd: 7.12
+    min: 18
+    max: 80
+  female_share: 0.643
+  student_share: 0.618
+  countries:
+    United States: 0.329
+    Canada: 0.083
+    the Netherlands: 0.068
+    China: 0.055
+    India: 0.05
+    Turkey: 0.033
+    Poland: 0.032
+    Hungary: 0.025
+    Hong Kong: 0.024
+    Chile: 0.021
+    Mexico: 0.02
+    United Kingdom: 0.02
+    Czech Republic: 0.019
+    Taiwan: 0.019
+    Austria: 0.017
+    Sweden: 0.016
+    Japan: 0.016
+    Switzerland: 0.016
+    Belgium: 0.015
+    Serbia: 0.015
+    Brazil: 0.014
+    Costa Rica: 0.014
+    New Zealand: 0.014
+    Germany: 0.013
+    United Arab Emirates: 0.013
+    Uruguay: 0.012
+    South Africa: 0.01
+    Spain: 0.007
+    France: 0.006
+    Portugal: 0.005
+design:
+  type: between
+  conditions:
+  - id: one_percent
+    text: Imagine that you have the opportunity to take part either in a lottery that offers a 1% chance to meet and kiss your favorite movie star or a lottery that offers a 1% chance to receive $50 in cash.
+    question: In which lottery would you prefer to take part?
+    options:
+    - 1% chance to meet and kiss my favorite movie star.
+    - 1% chance to receive $50 in cash.
+  - id: certain
+    text: Imagine that you have the opportunity to either meet and kiss your favorite movie star or receive $50 in cash.
+    question: Which would you prefer?
+    options:
+    - Meet and kiss my favorite movie star.
+    - Receive $50 in cash.
+  dv:
+    type: choice
+    question: Which would you prefer?
+    options:
+    - Meet and kiss my favorite movie star.
+    - Receive $50 in cash.
+    target_option: Meet and kiss my favorite movie star.
+    target_option_by_condition:
+      one_percent: 1% chance to meet and kiss my favorite movie star.
+      certain: Meet and kiss my favorite movie star.
+  hypothesis:
+    contrast:
+    - one_percent
+    - certain
+    direction: the kiss is chosen more often under the 1% chance
+materials_source: Many Labs 2 'ML2 Slate 1 Qualtrics File.qsf' (US English, in-lab; https://osf.io/iumfx, file 5557f25f8c5e4a27264e50f0)
+materials_adaptations: Verbatim without the click instruction '(select one option below)'.
+known_effect_check: Effect size read 2026-12-21 from Table 2 and again from Table 3 of the Many Labs 2 tables on https://osf.io/ux3eh; the two agree.

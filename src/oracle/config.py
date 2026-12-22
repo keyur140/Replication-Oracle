@@ -181,7 +181,7 @@ def config_summary(cfg: StudyConfig) -> dict[str, Any]:
         "master_seed": cfg.master_seed,
         "prompt_styles": cfg.prompt_styles,
         "models": [{"id": m.id, "model_name": m.model_name, "backend": m.backend,
-                    "provider": m.extra.get("provider"), "base_url": m.base_url,
+                    "provider": m.extra.get("provider"), "host_name": m.extra.get("host_name"), "base_url": m.base_url,
                     "revision": m.revision, "training_cutoff": m.training_cutoff}
                    for m in cfg.enabled_models()],
         "model_set": cfg.model_set,

@@ -6,7 +6,7 @@ Every document has a colourful PDF in [`docs/pdf/`](https://github.com/keyur140/
 - Model card: `docs/MODEL_CARD.md` · Data card: `docs/DATA_CARD.md`
 - Protocol: `docs/PROTOCOL.md`
 - OSF form answers: `docs/PREREGISTRATION_OSF.md`
-- Decisions log: `docs/DECISIONS.md` · Deviations: `docs/DEVIATIONS.md` · Issues: `ISSUES.md`
+- Decisions log: `docs/DECISIONS.md` · Amendment 1: `docs/AMENDMENT_1.md` · Deviations: `docs/DEVIATIONS.md` · Issues: `ISSUES.md`
 - Stage 1 Registered Report draft: `docs/STAGE1_MANUSCRIPT.md`
 - Exploratory validation on synthetic worlds: `docs/EXPLORATORY_VALIDATION.md`
 - Reproduce everything: `REPRODUCE.md`

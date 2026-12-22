@@ -7,7 +7,7 @@
 # License: AGPL-3.0-only, or commercial licence (see COMMERCIAL.md). Docs and outputs: CC BY 4.0.
 """Replication Oracle: prospective silicon-sample forecasts of replication outcomes."""
 
-__version__ = "1.7.0"
+__version__ = "1.8.0"
 
 AUTHOR = {
     "name": "KEYUR SHAILESHKUMAR PATEL",

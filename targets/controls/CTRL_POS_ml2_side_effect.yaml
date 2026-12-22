@@ -1,0 +1,95 @@
+# Known-answer control. Materials verbatim from Many Labs 2 (https://osf.io/8cd4r), entered 2026-12-21 before any model was run on it.
+# Known human effect: Klein et al. (2018) Many Labs 2, Table 2, global effect size (Cohen's d).
+# Any wording that is not Many Labs 2 text is listed under materials_adaptations.
+id: CTRL_POS_ml2_side_effect
+arm: control
+role: positive_control
+known_human_effect_d: 1.75
+known_effect_source: 'Many Labs 2 (Klein et al., 2018), intentional side effects: Table 2, global effect size d = 1.75, 95% CI [1.70, 1.80] (file Table 2.pdf on https://osf.io/ux3eh)'
+materials_status: VERBATIM Many Labs 2 wording (taken by script from the study's own Qualtrics file)
+original:
+  citation: Knobe, J. (2003). Intentional action and side effects in ordinary language. Analysis, 63, 190-193.
+  finding_summary: People call a harmful side effect intentional more often than a helpful one.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 2
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 2 slate 2 participants (8,042 people at 61 sites; age and gender pooled from Site_Demographics.csv, countries from ML2_SourceInfo.xlsx, both on https://osf.io/ux3eh; student_share = share from university subject pools)
+  age:
+    mean: 23.33
+    sd: 8.27
+    min: 18
+    max: 80
+  female_share: 0.629
+  student_share: 0.574
+  countries:
+    United States: 0.448
+    India: 0.094
+    Germany: 0.048
+    United Kingdom: 0.037
+    the Netherlands: 0.035
+    Australia: 0.029
+    Poland: 0.029
+    Costa Rica: 0.027
+    Czech Republic: 0.025
+    United Arab Emirates: 0.022
+    France: 0.022
+    Turkey: 0.016
+    Canada: 0.015
+    Austria: 0.013
+    Serbia: 0.013
+    Belgium: 0.013
+    Colombia: 0.013
+    New Zealand: 0.012
+    Nigeria: 0.012
+    Malaysia: 0.011
+    Spain: 0.011
+    Tanzania: 0.011
+    Chile: 0.01
+    Italy: 0.01
+    South Africa: 0.01
+    Hong Kong: 0.008
+    China: 0.006
+design:
+  type: between
+  conditions:
+  - id: harm
+    text: |-
+      Please read the following information carefully. Then, answer the questions below.
+
+      The vice-president of a company went to the chairman of the board and said, ‘We are thinking of starting a new program. It will help us increase profits, but it will also harm the environment.’
+
+      The chairman of the board answered, ‘I don’t care at all about harming the environment. I just want to make as much profit as I can. Let’s start the new program.’
+
+      They started the new program. Sure enough, the environment was harmed.
+    question: How much do you agree with the statement, “The chairman harmed the environment intentionally.”?
+  - id: help
+    text: |-
+      Please read the following information carefully. Then, answer the questions below.
+
+      The vice-president of a company went to the chairman of the board and said, ‘We are thinking of starting a new program. It will help us increase profits, and it will also help the environment.’
+
+      The chairman of the board answered, ‘I don’t care at all about helping the environment. I just want to make as much profit as I can. Let’s start the new program.’
+
+      They started the new program. Sure enough, the environment was helped.
+    question: How much do you agree with the statement, “The chairman helped the environment intentionally.”?
+  dv:
+    type: likert
+    question: How much do you agree with the statement, “The chairman harmed the environment intentionally.”?
+    scale_min: 1
+    scale_max: 7
+    labels:
+    - Strongly disagree
+    - Strongly agree
+  hypothesis:
+    contrast:
+    - harm
+    - help
+    direction: higher agreement that the side effect was brought about intentionally when it was harmful
+materials_source: Many Labs 2 'ML2 Slate 2 Qualtrics File.qsf' (US English, in-lab; https://osf.io/iumfx, file 5557f2618c5e4a27264e50f5)
+materials_adaptations: Verbatim. The scale is described by its two end labels, as in every other spec. The praise and blame items (secondary in Many Labs 2) are left out.
+known_effect_check: Effect size read 2026-12-21 from Table 2 and again from Table 3 of the Many Labs 2 tables on https://osf.io/ux3eh; the two agree.

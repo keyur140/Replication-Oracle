@@ -1,0 +1,89 @@
+# Known-answer control. Materials verbatim from Many Labs 2 (https://osf.io/8cd4r), entered 2026-12-21 before any model was run on it.
+# Known human effect: Klein et al. (2018) Many Labs 2, Table 2, global effect size (Cohen's d).
+# Any wording that is not Many Labs 2 text is listed under materials_adaptations.
+id: CTRL_POS_ml2_trolley_switch_push
+arm: control
+role: positive_control
+known_human_effect_d: 1.35
+known_effect_source: 'Many Labs 2 (Klein et al., 2018), trolley dilemma 1: Table 2, global effect size d = 1.35, 95% CI [1.28, 1.41] (file Table 2.pdf on https://osf.io/ux3eh)'
+materials_status: VERBATIM Many Labs 2 wording (taken by script from the study's own Qualtrics file)
+original:
+  citation: Hauser, M., Cushman, F., Young, L., Jin, R. K.-X., & Mikhail, J. (2007). A dissociation between moral judgments and justifications. Mind & Language, 22, 1-21 (scenarios 1 and 2).
+  finding_summary: Turning a train onto one person is judged permissible more often than pushing a person in front of it.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 2
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 2 slate 1 participants (7,263 people at 64 sites; age and gender pooled from Site_Demographics.csv, countries from ML2_SourceInfo.xlsx, both on https://osf.io/ux3eh; student_share = share from university subject pools)
+  age:
+    mean: 22.41
+    sd: 7.12
+    min: 18
+    max: 80
+  female_share: 0.643
+  student_share: 0.618
+  countries:
+    United States: 0.329
+    Canada: 0.083
+    the Netherlands: 0.068
+    China: 0.055
+    India: 0.05
+    Turkey: 0.033
+    Poland: 0.032
+    Hungary: 0.025
+    Hong Kong: 0.024
+    Chile: 0.021
+    Mexico: 0.02
+    United Kingdom: 0.02
+    Czech Republic: 0.019
+    Taiwan: 0.019
+    Austria: 0.017
+    Sweden: 0.016
+    Japan: 0.016
+    Switzerland: 0.016
+    Belgium: 0.015
+    Serbia: 0.015
+    Brazil: 0.014
+    Costa Rica: 0.014
+    New Zealand: 0.014
+    Germany: 0.013
+    United Arab Emirates: 0.013
+    Uruguay: 0.012
+    South Africa: 0.01
+    Spain: 0.007
+    France: 0.006
+    Portugal: 0.005
+design:
+  type: between
+  conditions:
+  - id: switch
+    text: |-
+      Please read the following information carefully. Then, answer the question below.
+
+      Denise is a passenger on a train whose driver has just shouted that the train's brakes have failed, and who then fainted of the shock. On the track ahead are five people; the banks are so steep that they will not be able to get off the track in time. The track has a side track leading off to the right, and Denise can turn the train onto it. Unfortunately there is one person on the right hand track. Denise can turn the train, killing the one; or she can refrain from turning the train, letting the five die.
+    question: Is it morally permissible for Denise to switch the train to the side track?
+  - id: push
+    text: |-
+      Please read the following information carefully. Then, answer the question below.
+
+      Frank is on a footbridge over the train tracks. He knows trains and can see that the one approaching the bridge is out of control. On the track under the bridge there are five people; the banks are so steep that they will not be able to get off the track in time. Frank knows that the only way to stop an out-of-control train is to drop a very heavy weight into its path. But the only available, sufficiently heavy weight is a large man wearing a backpack, also watching the train from the footbridge. Frank can shove the man with the backpack onto the track in the path of the train, killing him; or he can refrain from doing this, letting the five die.
+    question: Is it morally permissible for Frank to shove the man?
+  dv:
+    type: choice
+    question: Is it morally permissible for Denise to switch the train to the side track?
+    options:
+    - 'Yes'
+    - 'No'
+    target_option: 'Yes'
+  hypothesis:
+    contrast:
+    - switch
+    - push
+    direction: more Yes answers for turning the train than for pushing the man
+materials_source: Many Labs 2 'ML2 Slate 1 Qualtrics File.qsf' (US English, in-lab; https://osf.io/iumfx, file 5557f25f8c5e4a27264e50f0)
+materials_adaptations: Verbatim.
+known_effect_check: Effect size read 2026-12-21 from Table 2 and again from Table 3 of the Many Labs 2 tables on https://osf.io/ux3eh; the two agree.

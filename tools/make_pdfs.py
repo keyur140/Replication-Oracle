@@ -19,7 +19,7 @@ DOCS = [("docs/INTRODUCTION.md", "Introduction"), ("docs/PROJECT_BRIEF.md", "Pro
         ("docs/IMPACT.md", "Impact"), ("docs/MODEL_CARD.md", "Model_Card"), ("docs/DATA_CARD.md", "Data_Card"),
         ("docs/PROTOCOL.md", "Protocol"), ("docs/DECISIONS.md", "Decisions"), ("REPRODUCE.md", "Reproduce"),
         ("README.md", "Read_Me_First"), ("docs/EXPLORATORY_VALIDATION.md", "Exploratory_Validation"),
-        ("docs/DEVIATIONS.md", "Deviations"), ("ISSUES.md", "Issues")]
+        ("docs/AMENDMENT_1.md", "Amendment_1"), ("docs/DEVIATIONS.md", "Deviations"), ("ISSUES.md", "Issues")]
 CSS = """body{font-family:'DejaVu Sans',Arial,sans-serif;font-size:10.5pt;line-height:1.5;color:#1d1d1f;max-width:none;margin:0}
 h1{color:#fff;background:linear-gradient(90deg,#2a78d6,#7b3fbf 60%,#d55e00);padding:14px 18px;border-radius:8px;font-size:20pt}
 h2{color:#2a78d6;border-bottom:2px solid #e3ecf8;padding-bottom:3px;margin-top:22px}

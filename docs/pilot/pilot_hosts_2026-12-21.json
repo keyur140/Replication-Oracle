@@ -1,0 +1,248 @@
+{
+  "controls": [
+    "CTRL_NEG_placebo",
+    "CTRL_POS_allowed_forbidden",
+    "CTRL_POS_anchor_babies",
+    "CTRL_POS_asian_disease",
+    "CTRL_POS_category_scales",
+    "CTRL_POS_gamblers_fallacy",
+    "CTRL_POS_imagined_contact",
+    "CTRL_POS_quote_attribution",
+    "CTRL_POS_reciprocity",
+    "CTRL_POS_sunk_cost"
+  ],
+  "date": "2026-12-21",
+  "hosts": {
+    "akashml": {
+      "asked_again_same_host": {
+        "questions": 120,
+        "same_answer": 0.9916666666666667
+      },
+      "calls": 1800,
+      "cells": 30,
+      "cells_dropped": {
+        "answer_collapse": 15
+      },
+      "check_note": "fewer than 10 usable controls: not passed",
+      "check_passed": false,
+      "cost_usd": 0.0708056,
+      "model": "llama33_70b",
+      "p_one_sided_on_usable": 0.2098765432098766,
+      "people": 1800,
+      "per_control": {
+        "CTRL_NEG_placebo": {
+          "human_d": 0.0,
+          "silicon_d": 0.5557762685358292
+        },
+        "CTRL_POS_allowed_forbidden": {
+          "human_d": 1.96,
+          "silicon_d": 1.2889002907686131
+        },
+        "CTRL_POS_anchor_babies": {
+          "human_d": 2.42,
+          "silicon_d": 5.364212803464325
+        },
+        "CTRL_POS_asian_disease": {
+          "human_d": 0.6,
+          "silicon_d": null
+        },
+        "CTRL_POS_category_scales": {
+          "human_d": 0.49,
+          "silicon_d": -0.8958124050850388
+        },
+        "CTRL_POS_gamblers_fallacy": {
+          "human_d": 0.61,
+          "silicon_d": 7.018104072683582
+        },
+        "CTRL_POS_imagined_contact": {
+          "human_d": 0.13,
+          "silicon_d": 1.7478054138840506
+        },
+        "CTRL_POS_quote_attribution": {
+          "human_d": 0.32,
+          "silicon_d": 9.87012987012987
+        },
+        "CTRL_POS_reciprocity": {
+          "human_d": 0.3,
+          "silicon_d": 1.2454339062247652
+        },
+        "CTRL_POS_sunk_cost": {
+          "human_d": 0.27,
+          "silicon_d": null
+        }
+      },
+      "prompt_tokens": 389794,
+      "readable_share": 1.0,
+      "right_direction_on_effects_above_0.2": [
+        5,
+        6
+      ],
+      "spearman_on_usable": 0.3333333333333334,
+      "usable_controls": 8,
+      "without_collapse_rule": {
+        "p_one_sided": 0.27753799799927914,
+        "spearman": 0.2127669402880226,
+        "usable_controls": 10
+      }
+    },
+    "coreweave": {
+      "calls": 1800,
+      "cells": 30,
+      "cells_dropped": {
+        "answer_collapse": 12
+      },
+      "check_note": "fewer than 10 usable controls: not passed",
+      "check_passed": false,
+      "cost_usd": 0.26591985,
+      "model": "llama33_70b",
+      "p_one_sided_on_usable": 0.13020238371844264,
+      "people": 1800,
+      "per_control": {
+        "CTRL_NEG_placebo": {
+          "human_d": 0.0,
+          "silicon_d": 0.2669041201044279
+        },
+        "CTRL_POS_allowed_forbidden": {
+          "human_d": 1.96,
+          "silicon_d": 1.1299214612203965
+        },
+        "CTRL_POS_anchor_babies": {
+          "human_d": 2.42,
+          "silicon_d": 4.178156788504433
+        },
+        "CTRL_POS_asian_disease": {
+          "human_d": 0.6,
+          "silicon_d": null
+        },
+        "CTRL_POS_category_scales": {
+          "human_d": 0.49,
+          "silicon_d": -0.8958124050850388
+        },
+        "CTRL_POS_gamblers_fallacy": {
+          "human_d": 0.61,
+          "silicon_d": 4.657015483944789
+        },
+        "CTRL_POS_imagined_contact": {
+          "human_d": 0.13,
+          "silicon_d": 0.797673173286666
+        },
+        "CTRL_POS_quote_attribution": {
+          "human_d": 0.32,
+          "silicon_d": 9.570675818837527
+        },
+        "CTRL_POS_reciprocity": {
+          "human_d": 0.3,
+          "silicon_d": 0.6724364950127059
+        },
+        "CTRL_POS_sunk_cost": {
+          "human_d": 0.27,
+          "silicon_d": null
+        }
+      },
+      "prompt_tokens": 353794,
+      "readable_share": 1.0,
+      "right_direction_on_effects_above_0.2": [
+        5,
+        6
+      ],
+      "spearman_on_usable": 0.4523809523809524,
+      "usable_controls": 8,
+      "without_collapse_rule": {
+        "p_one_sided": 0.27753799799927914,
+        "spearman": 0.2127669402880226,
+        "usable_controls": 10
+      }
+    },
+    "parasail": {
+      "asked_again_same_host": {
+        "questions": 120,
+        "same_answer": 0.9583333333333334
+      },
+      "calls": 1800,
+      "cells": 30,
+      "cells_dropped": {
+        "answer_collapse": 12
+      },
+      "check_note": "fewer than 10 usable controls: not passed",
+      "check_passed": false,
+      "cost_usd": 0.07323936,
+      "model": "llama33_70b",
+      "p_one_sided_on_usable": 0.14696705380012598,
+      "people": 1800,
+      "per_control": {
+        "CTRL_NEG_placebo": {
+          "human_d": 0.0,
+          "silicon_d": 0.3249752309118947
+        },
+        "CTRL_POS_allowed_forbidden": {
+          "human_d": 1.96,
+          "silicon_d": null
+        },
+        "CTRL_POS_anchor_babies": {
+          "human_d": 2.42,
+          "silicon_d": 5.594846267864721
+        },
+        "CTRL_POS_asian_disease": {
+          "human_d": 0.6,
+          "silicon_d": null
+        },
+        "CTRL_POS_category_scales": {
+          "human_d": 0.49,
+          "silicon_d": -0.206982569487837
+        },
+        "CTRL_POS_gamblers_fallacy": {
+          "human_d": 0.61,
+          "silicon_d": 2.463861313714322
+        },
+        "CTRL_POS_imagined_contact": {
+          "human_d": 0.13,
+          "silicon_d": 1.3987740936148068
+        },
+        "CTRL_POS_quote_attribution": {
+          "human_d": 0.32,
+          "silicon_d": 9.20810005542816
+        },
+        "CTRL_POS_reciprocity": {
+          "human_d": 0.3,
+          "silicon_d": 1.413677553357671
+        },
+        "CTRL_POS_sunk_cost": {
+          "human_d": 0.27,
+          "silicon_d": null
+        }
+      },
+      "prompt_tokens": 355594,
+      "readable_share": 1.0,
+      "right_direction_on_effects_above_0.2": [
+        4,
+        5
+      ],
+      "spearman_on_usable": 0.4642857142857144,
+      "usable_controls": 7,
+      "without_collapse_rule": {
+        "p_one_sided": 0.27815288755146494,
+        "spearman": 0.2121212121212121,
+        "usable_controls": 10
+      }
+    }
+  },
+  "label": "EXPLORATORY: Llama 3.3 70B on three OpenRouter hosts, the ten registered controls, same questions and seeds; no target study",
+  "n_per_cell": 60,
+  "same_answer_between_hosts": {
+    "akashml and coreweave": {
+      "questions": 1800,
+      "same_answer": 0.8661111111111112,
+      "same_prompt": 1.0
+    },
+    "akashml and parasail": {
+      "questions": 1800,
+      "same_answer": 0.8255555555555556,
+      "same_prompt": 1.0
+    },
+    "coreweave and parasail": {
+      "questions": 1800,
+      "same_answer": 0.8211111111111111,
+      "same_prompt": 1.0
+    }
+  }
+}

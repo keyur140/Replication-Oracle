@@ -8,7 +8,7 @@
 """Exploratory REAL-MODEL run on the known-answer controls only.
 
 What it is
-    Real language models answer the 12 known-answer controls (Many Labs 1
+    Real language models answer the known-answer controls (Many Labs 1 and 2
     effects with known human results, plus the placebo). Their effects are
     compared with the human effects, and the known-answer gate is applied.
 
@@ -21,7 +21,7 @@ Why only controls
 
 What it answers
     Do real models parse cleanly, give varied answers (no collapse), get the
-    direction of each human effect right, and rank the 12 effects like
+    direction of each human effect right, and rank the effects like
     humans do (the gate)? This is the first real-data test of the gate.
 
 Usage
@@ -110,7 +110,7 @@ def figure(per_control: list[dict], out: Path) -> str | None:
     for r in df.drop_duplicates("control_id").itertuples():
         ax.annotate(r.control_id.replace("CTRL_POS_", "").replace("CTRL_NEG_", ""), (r.human_d, lim[0] + 0.05),
                     rotation=90, fontsize=6, color="#666", ha="center", va="bottom")
-    ax.set_xlabel("Human effect, Many Labs 1 (d)")
+    ax.set_xlabel("Human effect, Many Labs 1 and 2 (d)")
     ax.set_ylabel("Silicon effect (pooled d)")
     ax.set_title("EXPLORATORY: real models on the known-answer controls")
     ax.set_xlim(lim); ax.set_ylim(lim); ax.legend(fontsize=8, frameon=False)

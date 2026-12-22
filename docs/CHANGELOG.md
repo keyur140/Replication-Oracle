@@ -2,6 +2,18 @@
 
 KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X
 
+## 1.8.0 (2026-12-22): Amendment 1
+- **Amendment 1 to the registered plan** (`docs/AMENDMENT_1.md`, `docs/DEVIATIONS.md`), written after a pilot of Llama 3.3 70B on the ten registered controls and before any model was asked about a target:
+  - ten known-answer controls added from Many Labs 2 (20 in total; `targets/controls/ML2_SELECTION.md` gives the rule and the reason for each of the 28 effects);
+  - a model with fewer than 10 usable controls has not passed the known-answer gate (the code only warned before; the protocol text already said so);
+  - `predictions_ungated.csv`: the same forecast with every model kept, always labelled secondary; frozen, verified and scored beside the primary forecast (`ungated_forecast_set.json`);
+  - one fixed host per OpenRouter model; the host's name is stored with every reply and checked by `verify-run` (V1.3);
+  - the ±10 cap on d also applies when the spread of answers is almost zero;
+  - `budget` counts all three passes and measures the length of the real prompts.
+- Novelty wording corrected and recent related work cited in the Stage 1 draft and the project brief.
+- New: `scripts/gate_with_20_controls.py` (simulation of the gate with 10 and 20 controls), `scripts/pilot_tables.py` with the raw pilot answers in `docs/pilot/2026-12-21/`, `scripts/run_queue.py` (collects the replies of one model in as many sittings as needed), `tools/osf_update_registration.py` (adds an amended plan to the OSF registration), `tools/make_wiki.py`, pictures `controls_known_effects.png` and `pilot_usable_controls.png`, and the Kaggle programs in `kaggle/`.
+- 9 new tests (91 pass). No model has been run on a target and no outcome has been entered.
+
 ## 1.7.0 (2026-12-18)
 - **Plan-first registration** (D29): `oracle.py lock-plan` writes `registry/PLAN-<utc>/` (MANIFEST.sha256 of every code, config, target, disguise, screening and document file; ROOT_HASH.txt; plan.json; bundle.tar.gz). `oracle.py status` reports MATCHES_PLAN_LOCK or the changed files. The forecast `freeze` refuses if the plan changed since the latest lock and records the plan root hash. `scripts/fill_prereg.py` fills the OSF text from the lock.
 - **Every model revision pinned** (D30, closes Q7): local models by the SHA-256 of their registry.ollama.ai manifest; hosted models by the Hugging Face commit of their weights. Readiness: 0 blockers.

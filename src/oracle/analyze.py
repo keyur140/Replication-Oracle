@@ -10,7 +10,8 @@
 Pipeline (all rules fixed in config/study.yaml before freezing):
   1. Per cell (target x model x prompt style): parse rate, effect size d.
   2. Quality rules: drop cells with too many unparseable answers; drop
-     models that fail every positive control; drop cells of a model whose
+     models that fail every positive control or do not pass the known-answer
+     gate; drop cells of a model whose
      training cutoff is on or after the date the target's results first
      became public (per-model date rule, D27).
   3. Calibrated shrinkage factor from positive controls (secondary).
@@ -18,6 +19,9 @@ Pipeline (all rules fixed in config/study.yaml before freezing):
      probability that the human replication succeeds (assurance).
   5. Baselines: p-value + N, base rate, optional historical logistic
      model, optional human forecasts.
+  6. A second, labelled forecast set (predictions_ungated.csv, Amendment 1)
+     that keeps every model whether or not it passed the two model checks.
+     It is secondary and never replaces the main forecast.
 """
 
 from __future__ import annotations
@@ -114,6 +118,8 @@ def apply_quality(cfg: StudyConfig, cells: pd.DataFrame, targets: list[Target]) 
     if mc is not None and "modal_share_min" in cells:
         collapsed = (cells["modal_share_min"] > float(mc)) & (cells.excluded == "")
         cells.loc[collapsed, "excluded"] = "answer_collapse"
+    # what the "ungated" secondary set leaves out: bad cells, but no model as a whole (Amendment 1)
+    cells["excluded_ungated"] = cells["excluded"]
 
     # positive controls: model passes a control if the pooled (across styles)
     # effect is positive and significant at alpha
@@ -144,12 +150,11 @@ def apply_quality(cfg: StudyConfig, cells: pd.DataFrame, targets: list[Target]) 
     controls.attrs["known_answer"] = known
     if gate.get("enabled") and not known.empty:
         for r in known.itertuples():
-            if r.passed is False:
-                log.warning("model %s FAILED the known-answer gate (rho=%.2f, p=%.3f): reported as uninformative",
-                            r.model_id, r.spearman_rho, r.p_one_sided)
+            if not r.passed:
+                log.warning("model %s did NOT pass the known-answer gate (rho=%.2f, p=%.3f, %d usable controls%s): "
+                            "reported as uninformative", r.model_id, r.spearman_rho, r.p_one_sided, r.k_controls,
+                            f"; {r.note}" if r.note else "")
                 cells.loc[(cells.model_id == r.model_id) & (cells.excluded == ""), "excluded"] = "failed_known_answer_gate"
-            elif r.passed is None:
-                log.warning("known-answer gate not run for %s: %s", r.model_id, r.note)
     if q.get("require_positive_controls") and pos_ids and not controls.empty:
         pos = controls[controls.role == "positive_control"]
         for m, g in pos.groupby("model_id"):
@@ -163,7 +168,7 @@ def apply_quality(cfg: StudyConfig, cells: pd.DataFrame, targets: list[Target]) 
     if not cells.empty:
         seen = cells.apply(lambda r: bool(r.target_id in tmap and r.model_id in cut
                                           and not model_may_forecast(tmap[r.target_id], cut[r.model_id])), axis=1)
-        cells.loc[seen.astype(bool), "excluded"] = "results_public_before_model_cutoff"
+        cells.loc[seen.astype(bool), ["excluded", "excluded_ungated"]] = "results_public_before_model_cutoff"
     return cells, controls
 
 
@@ -296,14 +301,17 @@ def analyze(cfg: StudyConfig, targets: list[Target], rdir: Path, tag: str = "") 
     cells, controls = apply_quality(cfg, cells, targets)
     shrink = calibrated_shrinkage(cells, targets)
     preds = predict(cfg, targets, cells, rdir, shrink)
+    ungated = cells.assign(excluded=cells["excluded_ungated"])
+    preds_ungated = predict(cfg, targets, ungated, rdir, calibrated_shrinkage(ungated, targets))
     n_pred = int(preds["p_replicate"].notna().sum()) if "p_replicate" in preds else 0
     if n_pred == 0:
         log.warning("NO target received a silicon forecast. Check model_quality.csv and controls.csv: "
-                    "models may have been excluded (parse failures or failed positive controls).")
+                    "models may have been excluded (parse failures, positive controls or the known-answer gate).")
     cells.to_csv(out / "cells.csv", index=False)
     controls.to_csv(out / "controls.csv", index=False)
     controls.attrs.get("known_answer", pd.DataFrame()).to_csv(out / "known_answer_check.csv", index=False)
     preds.to_csv(out / "predictions.csv", index=False)
+    preds_ungated.to_csv(out / "predictions_ungated.csv", index=False)
     mq = cells.groupby(["model_id", "style"]).agg(
         n_cells=("target_id", "count"), mean_parse_fail=("parse_fail_rate", "mean"),
         n_excluded=("excluded", lambda s: int((s != "").sum()))).reset_index()

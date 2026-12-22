@@ -20,11 +20,11 @@
 | Set | Model | Developer | Training cutoff used | Runs on | Pinned to | Weights licence |
 |---|---|---|---|---|---|---|
 | Primary | Llama 3.1 8B Instruct (q8_0) | Meta | 2023-12-31 | Ollama on a free GPU notebook | `sha256:b158ded7…` (registry manifest) | Llama 3.1 |
-| Primary | Llama 3.3 70B Instruct | Meta | 2023-12-31 | OpenRouter | Hugging Face commit `6f6073b4…` | Llama 3.3 |
+| Primary | Llama 3.3 70B Instruct | Meta | 2023-12-31 | OpenRouter, fixed host Parasail (fp8) | Hugging Face commit `6f6073b4…` | Llama 3.3 |
 | Primary | OLMo 2 13B Instruct (q8_0) | Allen Institute for AI | 2023-12-31 | Ollama on a free GPU notebook | `sha256:54d0ec72…` (registry manifest) | Apache-2.0 |
 | Primary | Phi-3 medium 14B 4k Instruct (q8_0) | Microsoft | 2023-10-31 | Ollama on a free GPU notebook | `sha256:87e27f01…` (registry manifest) | MIT |
-| Robustness | Qwen 2.5 72B Instruct | Alibaba Qwen | 2024-09-19 (release date; no cutoff stated) | OpenRouter | Hugging Face commit `495f3936…` | Qwen licence |
-| Robustness | Mistral Nemo 12B Instruct | Mistral AI | 2024-07-18 (release date; no cutoff stated) | OpenRouter | Hugging Face commit `04d8a905…` | Apache-2.0 |
+| Robustness | Qwen 2.5 72B Instruct | Alibaba Qwen | 2024-09-19 (release date; no cutoff stated) | OpenRouter, fixed host DeepInfra (fp8) | Hugging Face commit `495f3936…` | Qwen licence |
+| Robustness | Mistral Nemo 12B Instruct | Mistral AI | 2024-07-18 (release date; no cutoff stated) | OpenRouter, fixed host DeepInfra (fp8) | Hugging Face commit `04d8a905…` | Apache-2.0 |
 | Robustness | Gemma 4 31B it | Google | 2025-01-31 | Google AI Studio | Hugging Face commit `842da379…` | Apache-2.0 |
 | Robustness | Qwen 3.8 27B | Alibaba Qwen | 2026-08-14 (release date; no cutoff stated) | Groq | Hugging Face commit `37561816…` | Apache-2.0 |
 | Robustness | gpt-oss-120b | OpenAI | 2024-06-30 | Groq | Hugging Face commit `b5c939de…` | Apache-2.0 |
@@ -55,6 +55,7 @@ Full hashes, the exact provider model names and the source of every cutoff are i
 
 ## Known limits
 
+- OpenRouter passes a request to one of several host companies. Since Amendment 1 each model has one fixed host and its name is stored with every reply; in a test on the controls two hosts gave a different answer to the same seeded question about one time in six, the same host asked twice 1 to 4 times in a hundred (`docs/AMENDMENT_1.md`).
 - Hosted providers cannot prove which weights they serve; the pinned commit records which weights were requested, and a drift check re-asks a fixed sample at the end.
 - Some providers do not honour seeds exactly; the stored replies are the record.
 - Quantised local models (q8_0) can answer slightly differently from full-precision copies.

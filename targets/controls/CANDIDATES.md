@@ -60,3 +60,9 @@ near zero; verbatim materials; no control is also a target.
 - Quote attribution uses the Many Labs 1 quote (George Washington vs Osama Bin Laden) and its scale (1 = strongly agree, 9 = strongly disagree), so the contrast is disliked minus liked.
 - Reciprocity uses Many Labs 1's North Korea wording.
 - Imagined contact asks the first of the four Many Labs 1 DV items only; the human d = 0.13 is for the four-item mean.
+
+## Update 2026-12-21 (Amendment 1, v1.8.0)
+
+- Ten controls from Many Labs 2 added, so 20 are active. How they were chosen, with the reason for each of the 28 effects, is in `ML2_SELECTION.md`; why they were needed is in `docs/AMENDMENT_1.md`.
+- The gate still needs at least 10 usable controls at one-sided p < .05. A model with fewer has not passed.
+- Flag and currency priming stay in `proposed/` (image primes, Q24).

@@ -167,6 +167,13 @@ def freeze(cfg: StudyConfig, rdir: Path, tags: list[str], dry_run: bool = False,
         df.insert(0, "freeze_id", fid)
         df.to_csv(dst, index=False)
         pred_files.append(dst)
+    # all models, whether or not they passed the model checks: labelled secondary set (Amendment 1)
+    ung = rdir / "analysis" / "primary" / "predictions_ungated.csv"
+    if ung.exists():
+        df = pd.read_csv(ung)
+        df.insert(0, "freeze_id", fid)
+        df.to_csv(out / "predictions_ungated.csv", index=False)
+        pred_files.append(out / "predictions_ungated.csv")
 
     files = iter_files(ROOT, CODE_PATTERNS) + iter_files(rdir, RUN_PATTERNS) + pred_files
     files = sorted(set(files))

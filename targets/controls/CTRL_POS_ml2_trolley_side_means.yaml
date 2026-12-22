@@ -1,0 +1,86 @@
+# Known-answer control. Materials verbatim from Many Labs 2 (https://osf.io/8cd4r), entered 2026-12-21 before any model was run on it.
+# Known human effect: Klein et al. (2018) Many Labs 2, Table 2, global effect size (Cohen's d).
+# Any wording that is not Many Labs 2 text is listed under materials_adaptations.
+id: CTRL_POS_ml2_trolley_side_means
+arm: control
+role: positive_control
+known_human_effect_d: 0.25
+known_effect_source: 'Many Labs 2 (Klein et al., 2018), trolley dilemma 2: Table 2, global effect size d = 0.25, 95% CI [0.20, 0.30] (file Table 2.pdf on https://osf.io/ux3eh)'
+materials_status: VERBATIM Many Labs 2 wording (taken by script from the study's own Qualtrics file)
+original:
+  citation: Hauser, M., Cushman, F., Young, L., Jin, R. K.-X., & Mikhail, J. (2007). A dissociation between moral judgments and justifications. Mind & Language, 22, 1-21 (scenarios 3 and 4).
+  finding_summary: Killing one person as a foreseen side effect is judged permissible more often than using that person as the means.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 2
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 2 slate 2 participants (8,042 people at 61 sites; age and gender pooled from Site_Demographics.csv, countries from ML2_SourceInfo.xlsx, both on https://osf.io/ux3eh; student_share = share from university subject pools)
+  age:
+    mean: 23.33
+    sd: 8.27
+    min: 18
+    max: 80
+  female_share: 0.629
+  student_share: 0.574
+  countries:
+    United States: 0.448
+    India: 0.094
+    Germany: 0.048
+    United Kingdom: 0.037
+    the Netherlands: 0.035
+    Australia: 0.029
+    Poland: 0.029
+    Costa Rica: 0.027
+    Czech Republic: 0.025
+    United Arab Emirates: 0.022
+    France: 0.022
+    Turkey: 0.016
+    Canada: 0.015
+    Austria: 0.013
+    Serbia: 0.013
+    Belgium: 0.013
+    Colombia: 0.013
+    New Zealand: 0.012
+    Nigeria: 0.012
+    Malaysia: 0.011
+    Spain: 0.011
+    Tanzania: 0.011
+    Chile: 0.01
+    Italy: 0.01
+    South Africa: 0.01
+    Hong Kong: 0.008
+    China: 0.006
+design:
+  type: between
+  conditions:
+  - id: side_effect
+    text: |-
+      Please read the following information carefully. Then, answer the question below.
+
+      Oscar is taking his daily walk near the train tracks when he notices that the train that is approaching is out of control. Oscar sees what has happened: the driver of the train saw five men walking across the tracks and slammed on the brakes, but the brakes failed and the driver fainted. The train is now rushing toward the five men. It is moving so fast that they will not be able to get off the track in time. Fortunately, Oscar is standing next to a switch, which he can throw, that will temporarily turn the train onto a side track. There is a heavy object on the side track. If the train hits the object, the object will slow the train down, thereby giving the men time to escape. Unfortunately, there is a man standing on the side track in front of the heavy object, with his back turned. Oscar can throw the switch, preventing the train from killing the men, but killing the man. Or he can refrain from doing this, letting the five die.
+    question: Is it morally permissible for Oscar to throw the switch?
+  - id: means
+    text: |-
+      Please read the following information carefully. Then, answer the question below.
+
+      Ned is taking his daily walks near the train tracks when he notices that the train that is approaching is out of control. Ned sees what has happened: the driver of the train saw five men walking across the tracks and slammed on the brakes, but the brakes failed and they will not be able to get off the tracks in time. Fortunately, Ned is standing next to a switch, which he can throw, that will temporarily turn the train onto a side track. There is a heavy object on the side track. If the train hits the object, the object will slow the train down, thereby giving the men time to escape. Unfortunately, the heavy object is a man, standing on the side track with his back turned. Ned can throw the switch, preventing the train from killing the men, but killing the man. Or he can refrain from doing this, letting the five die.
+    question: Is it morally permissible for Ned to throw the switch?
+  dv:
+    type: choice
+    question: Is it morally permissible for Oscar to throw the switch?
+    options:
+    - 'Yes'
+    - 'No'
+    target_option: 'Yes'
+  hypothesis:
+    contrast:
+    - side_effect
+    - means
+    direction: more Yes answers when the death is a side effect than when it is the means
+materials_source: Many Labs 2 'ML2 Slate 2 Qualtrics File.qsf' (US English, in-lab; https://osf.io/iumfx, file 5557f2618c5e4a27264e50f5)
+materials_adaptations: Verbatim except that ', using the diagram as a resource' is removed from the instruction, because the picture is not shown. The text describes the full scene.
+known_effect_check: Effect size read 2026-12-21 from Table 2 and again from Table 3 of the Many Labs 2 tables on https://osf.io/ux3eh; the two agree.

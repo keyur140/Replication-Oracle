@@ -49,6 +49,7 @@ FORECASTS = {
     "human_forecast": "baseline_human_forecast",
 }
 PRIMARY = "silicon_primary"
+UNGATED = "ungated"     # every model, whether or not it passed the model checks (Amendment 1): secondary
 COMPARATORS = ["baseline_p_and_N", "baseline_base_rate", "baseline_hist_logistic", "human_forecast"]
 
 
@@ -269,7 +270,8 @@ def score(cfg: StudyConfig, freeze_dir: Path | list[Path], outcomes_csv: Path, t
     # ---- secondary forecast sets: temperature 0.7 rerun, disguised materials ----
     sec_rows = []
     crit = cfg.criterion["primary"]
-    sec_tags = sorted({f.stem.replace("predictions_", "") for fd in fdirs for f in fd.glob("predictions_*.csv")} - {"primary"})
+    sec_tags = sorted({f.stem.replace("predictions_", "") for fd in fdirs for f in fd.glob("predictions_*.csv")}
+                      - {"primary", UNGATED})
     for tag in sec_tags:
         sp, dsec = W.load_predictions(fdirs, tag)
         dups += dsec
@@ -292,6 +294,10 @@ def score(cfg: StudyConfig, freeze_dir: Path | list[Path], outcomes_csv: Path, t
         sec_rows.append(row)
     if sec_rows:
         pd.DataFrame(sec_rows).to_csv(out_dir / "secondary_forecast_sets.csv", index=False)
+    ungated, dung = _ungated_set(cfg, fdirs, df, stop, run_tests, crit)
+    dups += dung
+    if ungated:
+        write_json(out_dir / "ungated_forecast_set.json", ungated)
     mem = _memorisation_signature(owner, main, tmap)
     if mem is not None:
         mem.to_csv(out_dir / "memorisation_signature.csv", index=False)
@@ -306,10 +312,45 @@ def score(cfg: StudyConfig, freeze_dir: Path | list[Path], outcomes_csv: Path, t
                          "n_targets": int((preds.wave == i).sum())} for i, (m, f) in enumerate(zip(metas, fdirs))],
               "between_wave_changes": changes, "duplicate_forecasts_ignored": dups,
               "n_scored": int(len(main)), "n_flagged_late": int(len(late)),
-              "effect_size_accuracy": eff, "H1_incremental_validity": h1inc, "H3_disagreement": h3}
+              "effect_size_accuracy": eff, "H1_incremental_validity": h1inc, "H3_disagreement": h3,
+              "ungated_forecast_set": ungated}
     write_json(out_dir / "scores.json", result)
     log.info("scores written to %s", out_dir)
     return result
+
+
+def _ungated_set(cfg: StudyConfig, fdirs: list[Path], df: pd.DataFrame, stop: dict, run_tests: bool,
+                 crit: str) -> tuple[dict, list[dict]]:
+    """Score the forecasts that keep every model, whether or not it passed the
+    model checks (Amendment 1). Secondary and labelled: it can never become the
+    main test. It uses the same dates as the main test, and it exists so that
+    there is a registered forecast to score even if no model passes."""
+    from . import waves as W
+    up, dups = W.load_predictions(fdirs, UNGATED)
+    if up.empty:
+        return {}, dups
+    cols = ["target_id", crit, "count_date", "outcome_after_freeze", "baseline_pN_p_replicate", "baseline_base_rate"]
+    j = df[[c for c in cols if c in df]].merge(up[["target_id", "p_replicate"]], on="target_id", how="inner")
+    j = j[j.outcome_after_freeze].dropna(subset=["p_replicate", crit])
+    if stop["due"]:
+        j = j[j.count_date <= stop["stop_date"]]
+    out = {"label": "SECONDARY: every model, whether or not it passed the known-answer gate and the positive-control rule. "
+                    "Not the main test and never a replacement for it.", "n": int(len(j))}
+    if len(j) < 2:
+        return out, dups
+    y = j[crit].to_numpy(float)
+    for name, col in [("silicon_ungated", "p_replicate"), ("baseline_p_and_N", "baseline_pN_p_replicate"),
+                      ("baseline_base_rate", "baseline_base_rate")]:
+        if col in j and j[col].notna().all():
+            out[name] = _metrics(j[col].to_numpy(float), y)
+    if run_tests and "baseline_pN_p_replicate" in j:
+        k = j.dropna(subset=["baseline_pN_p_replicate"])
+        if len(k) >= 10 and k[crit].nunique() == 2:
+            fb = str((cfg.raw.get("scoring") or {}).get("h1_separation_fallback", "firth"))
+            out["incremental_validity_secondary"] = S.incremental_validity(
+                k.p_replicate.to_numpy(float), k.baseline_pN_p_replicate.to_numpy(float), k[crit].to_numpy(float),
+                separation_fallback=fb)
+    return out, dups
 
 
 def _cells(owner: dict, tag: str) -> pd.DataFrame | None:

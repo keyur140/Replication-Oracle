@@ -166,17 +166,36 @@ def cmd_budget(args):
     from oracle.targets import model_may_forecast
     cfg = _cfg(args)
     ts = _targets(args)
-    mult = 2 if not args.no_robustness else 1
+    # passes: main run, the 0.7 rerun and the disguised rerun (controls are asked in every pass)
+    mult = 1 if args.no_robustness else 3
+
+    # Prompt length is measured on the real prompts, not assumed. The two constants come from 1,800 control
+    # calls to Llama 3.3 70B on 2026-12-21; other tokenisers differ by some percent.
+    chars_per_token, template_tokens, answer_tokens = 4.575, 25, 12
+    from oracle.personas import assign_condition, sample_persona
+    from oracle.prompts import build_messages, within_order
+
+    def prompt_tokens(t, k=12):
+        n = 0
+        for style in cfg.prompt_styles:
+            for i in range(k):
+                conds = ([assign_condition(cfg.master_seed, t.id, i, t.condition_ids)] if t.design_type != "within"
+                         else within_order(cfg.master_seed, t, i))
+                msgs, _ = build_messages(style, t, sample_persona(cfg.master_seed, t.id, i, t.population), conds)
+                n += sum(len(x["content"]) for x in msgs)
+        return n / (k * len(cfg.prompt_styles)) / chars_per_token + template_tokens
+    tokens = {t.id: prompt_tokens(t) for t in ts}
 
     def calls(m):
         # per-model date rule (D27): a model is never asked about a target whose results it may have seen
-        n = sum(n_participants(cfg, t) * len(cfg.prompt_styles) for t in ts if model_may_forecast(t, m.training_cutoff))
-        return int(n * mult * 1.05) + len(ts)   # ~5% parse retries + probe (every model, every target)
+        ok = [t for t in ts if model_may_forecast(t, m.training_cutoff)]
+        n = {t.id: n_participants(cfg, t) * len(cfg.prompt_styles) * mult * 1.05 for t in ok}   # ~5% parse retries
+        return int(sum(n.values())) + len(ts), sum(k * tokens[i] for i, k in n.items())   # + probe (every target)
     print(f"Targets+controls: {len(ts)}; styles: {len(cfg.prompt_styles)}; "
-          f"robustness rerun: {'no' if args.no_robustness else 'yes'}")
+          f"passes: {'main run only' if args.no_robustness else '3 (main, temperature 0.7, disguised)'}")
     worst, local_days = 0, 0.0
     for m in cfg.enabled_models():
-        per_model_total = calls(m)
+        per_model_total, tok_in = calls(m)
         skipped = sum(not model_may_forecast(t, m.training_cutoff) for t in ts)
         skip_note = f" ({skipped} target(s) skipped by the date rule, D27)" if skipped else ""
         rpd = float(m.extra.get("requests_per_day", 0) or 0)
@@ -190,14 +209,14 @@ def cmd_budget(args):
         cost = ""
         pin, pout = m.extra.get("usd_per_mtok_in"), m.extra.get("usd_per_mtok_out")
         if pin is not None:
-            usd = per_model_total * (380 * float(pin) + 40 * float(pout or 0)) / 1e6
-            cost = f"  cost ~${usd:,.0f} (approx. 380 input + 40 output tokens per call)"
+            usd = (tok_in * float(pin) + per_model_total * answer_tokens * float(pout or 0)) / 1e6
+            cost = f"  cost ~${usd:,.2f} ({tok_in / 1e6:,.1f}M prompt tokens)"
         print(f"  {m.id:16s} calls ~{per_model_total:,}{skip_note}; limit ~{cap:,.0f}/day -> ~{days:,.1f} days{cost}")
     n_local = sum(m.needs_local_digest for m in cfg.enabled_models())
     note = (f"; the {n_local} local model(s) share one computer, so they run one after another (~{local_days:,.1f} days)"
             if n_local else "")
     print(f"Wall-clock: ~{max(worst, local_days):,.1f} days (hosted models run in parallel{note}). "
-          "Tokens per call ~350-500.")
+          f"Prompt tokens per call: {min(tokens.values()):.0f} to {max(tokens.values()):.0f}.")
 
 
 def cmd_probe(args):

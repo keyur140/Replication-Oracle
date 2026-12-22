@@ -93,7 +93,25 @@ def layer1_provenance(cfg: StudyConfig, targets: list[Target], rdir: Path, tag: 
     out.append(_check("V1.1 records rebuild from targets + seed (persona, condition, prompt hash, call seed)",
                       n_bad == 0 and n_rec > 0, f"{n_rec} records sampled, {n_bad} mismatched {bad_examples}"))
     out.append(_check("V1.2 every sampled prompt passes the leak scan", n_leak == 0, f"{n_leak} with leak terms"))
+    out.append(layer1_hosts(cfg, targets, rdir, tag))
     return out
+
+
+def layer1_hosts(cfg: StudyConfig, targets: list[Target], rdir: Path, tag: str = "") -> dict:
+    """Every reply of a model that is pinned to one host came from that host (Amendment 1).
+    Reads all replies, not a sample."""
+    seen, bad = {}, {}
+    for m in cfg.enabled_models():
+        if not m.extra.get("host_name"):
+            continue
+        hosts = {a.get("host") for t in targets for style in cfg.prompt_styles
+                 for r in read_jsonl(responses_path(rdir, t.id, m.id, style, tag))
+                 for a in r.get("attempts", []) if not a.get("error")}
+        seen[m.id] = sorted(map(str, hosts))
+        if hosts - {m.extra["host_name"]}:
+            bad[m.id] = seen[m.id]
+    return _check("V1.3 every reply of a host-pinned model came from its pinned host", not bad,
+                  f"hosts seen {seen}" if seen else "no host-pinned model in this run")
 
 
 # ------------------------------------------------------------------ layer 2
@@ -123,10 +141,13 @@ def _assurance_numeric(m: float, var: float, se_rep: float, alpha: float) -> flo
     return float(val)
 
 
-def layer2_analysis(cfg: StudyConfig, targets: list[Target], adir: Path) -> list[dict]:
+def layer2_analysis(cfg: StudyConfig, targets: list[Target], adir: Path, ungated: bool = False) -> list[dict]:
     out = []
     cells = pd.read_csv(adir / "cells.csv")
-    preds = pd.read_csv(adir / "predictions.csv").set_index("target_id")
+    if ungated:                       # the labelled secondary set that keeps every model (Amendment 1)
+        cells["excluded"] = cells["excluded_ungated"]
+    preds = pd.read_csv(adir / ("predictions_ungated.csv" if ungated else "predictions.csv")).set_index("target_id")
+    label = " (ungated secondary set)" if ungated else ""
     tmap = {t.id: t for t in targets}
     alpha = float(cfg.criterion.get("alpha", 0.05))
     floor = float(cfg.prediction.get("tau_floor", 0.0))
@@ -145,8 +166,8 @@ def layer2_analysis(cfg: StudyConfig, targets: list[Target], adir: Path) -> list
         p = _assurance_numeric(s * m, s ** 2 * (se_m ** 2 + max(tau2, floor ** 2)), se_rep, alpha)
         mp = max(mp, abs(p - row.p_replicate))
         n += 1
-    out.append(_check("V2.1 pooled silicon effects recomputed independently", md < 1e-6, f"{n} targets, max |diff| {md:.2e}"))
-    out.append(_check("V2.2 forecast probabilities recomputed by numerical integration", mp < 1e-5,
+    out.append(_check(f"V2.1 pooled silicon effects recomputed independently{label}", md < 1e-6, f"{n} targets, max |diff| {md:.2e}"))
+    out.append(_check(f"V2.2 forecast probabilities recomputed by numerical integration{label}", mp < 1e-5,
                       f"{n} targets, max |diff| {mp:.2e}"))
     return out
 
@@ -243,6 +264,8 @@ def verify_run(cfg: StudyConfig, targets: list[Target], rdir: Path, tag: str = "
     adir = rdir / "analysis" / (tag or "primary")
     if (adir / "predictions.csv").exists():
         checks += layer2_analysis(cfg, targets, adir)
+        if (adir / "predictions_ungated.csv").exists():
+            checks += layer2_analysis(cfg, targets, adir, ungated=True)
         checks += layer3_reexecute(cfg, targets, rdir, tag)
     if score_dir and (score_dir / "scores.json").exists():
         checks += layer2_scores(cfg, score_dir)

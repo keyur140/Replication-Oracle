@@ -68,7 +68,7 @@ def _one_participant(cfg: StudyConfig, backend, model: ModelSpec, t: Target, sty
         parsed = parse_answer(c.text, dv_for(t, conds), keys) if not c.error else None
         attempts.append({"attempt": attempt, "seed": seed, "raw": c.text, "error": c.error,
                          "latency_s": round(c.latency_s, 3), "model_reported": c.model_reported,
-                         "fingerprint": c.fingerprint, "usage": c.usage})
+                         "fingerprint": c.fingerprint, "host": c.host, "usage": c.usage})
         if parsed is not None:
             break
     # map q1..qk back to condition ids for within designs
@@ -199,7 +199,7 @@ def probe(cfg: StudyConfig, targets: list[Target], rdir: Path) -> None:
                 pass
             append_jsonl(path, {"utc": utc_now(), "target_id": t.id, "model_id": model.id,
                                 "raw": c.text, "error": c.error, "knows_study": knows,
-                                "replication_status": status, "seed": seed})
+                                "replication_status": status, "seed": seed, "host": c.host})
             log.info("probe %s/%s: knows=%s status=%s", t.id, model.id, knows, status)
 
 

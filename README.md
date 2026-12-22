@@ -18,10 +18,10 @@ Predict which psychology findings will replicate, **before** the replication rep
 
 **Use of AI assistance:** An AI assistant (Claude, by Anthropic) was used to help draft text, write and test code, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.
 
-Licence: code AGPL-3.0-only, or a paid commercial licence (see [`COMMERCIAL.md`](COMMERCIAL.md)); documents, materials, forecasts and benchmarks CC BY 4.0 (see [`LICENSE`](LICENSE)). Version 1.7.0. To check or rebuild the work, see [`REPRODUCE.md`](REPRODUCE.md); licences and credits: [`NOTICE.md`](NOTICE.md).
+Licence: code AGPL-3.0-only, or a paid commercial licence (see [`COMMERCIAL.md`](COMMERCIAL.md)); documents, materials, forecasts and benchmarks CC BY 4.0 (see [`LICENSE`](LICENSE)). Version 1.8.0. To check or rebuild the work, see [`REPRODUCE.md`](REPRODUCE.md); licences and credits: [`NOTICE.md`](NOTICE.md).
 
 
-![Version](https://img.shields.io/badge/version-1.7.0-2a78d6)
+![Version](https://img.shields.io/badge/version-1.8.0-2a78d6)
 ![Python](https://img.shields.io/badge/python-3.11%2B-2a78d6)
 ![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-0ca30c)
 ![Docs licence](https://img.shields.io/badge/docs-CC%20BY%204.0-0ca30c)
@@ -60,6 +60,8 @@ flowchart LR
 
 ![Planned power](docs/img/power_by_targets.png)
 
+![The 20 control studies and their known effects](docs/img/controls_known_effects.png)
+
 </details>
 
 | Read this | For |
@@ -70,6 +72,7 @@ flowchart LR
 | [Model card](docs/MODEL_CARD.md) · [Data card](docs/DATA_CARD.md) | The nine models; the data the study makes |
 | [Protocol](docs/PROTOCOL.md) · [Decisions](docs/DECISIONS.md) · [OSF answers](docs/PREREGISTRATION_OSF.md) | Researchers and reviewers |
 | [OSF registration record](OSF_REGISTRATION.md) | Links, DOI and fingerprints of the registration |
+| [Amendment 1](docs/AMENDMENT_1.md) · [PDF](docs/pdf/Amendment_1.pdf) · [Deviations log](docs/DEVIATIONS.md) | What changed after the plan was registered, why, and what did not change |
 
 
 ---
@@ -89,7 +92,7 @@ python -m pytest -q tests      # unit tests
 
 ## 2. Add your API keys
 
-Keys (sign up, then create a key). Since 2026-12-18 (D30) the registered set needs Groq and Google AI Studio (free), OpenRouter (paid, about 20 USD for Llama 3.3 70B and about 9 USD for Qwen 2.5 and Mistral Nemo), and Ollama on a GPU for the three local models:
+Keys (sign up, then create a key). Since 2026-12-18 (D30) the registered set needs Groq and Google AI Studio (free), OpenRouter (paid; estimate of 2026-12-21: about 12 USD for Llama 3.3 70B and about 14 USD for Qwen 2.5 and Mistral Nemo), and Ollama on a GPU for the three local models:
 
 | Provider | Get a key | Environment variable |
 |---|---|---|
@@ -118,7 +121,7 @@ python oracle.py readiness             # lists every BLOCKER and TO-DO before th
 python scripts/explore_controls.py --models llama31_8b_local --n 60      # or: make explore MODELS=llama31_8b_local
 ```
 
-Real models answer the 12 known-answer controls only (public Many Labs 1 results, never targets), so this
+Real models answer the known-answer controls only (public Many Labs 1 and 2 results, never targets), so this
 cannot leak anything about the targets. It shows parse rates, answer collapse, direction of each effect and
 whether the model would pass the known-answer gate. Output: `runs/<run>/explore/EXPLORATORY_REAL_CONTROLS.md`.
 It is labelled exploratory and is never part of a freeze.
@@ -284,7 +287,7 @@ BibTeX:
       author  = {PATEL, KEYUR SHAILESHKUMAR},
       title   = {The Replication Oracle: prospective silicon-sample forecasts of replication outcomes},
       year    = {2026},
-      version = {1.7.0},
+      version = {1.8.0},
       note    = {ORCID: 0009-0008-5261-043X. Conducted independently; not an official Brunel University London project.}
     }
 

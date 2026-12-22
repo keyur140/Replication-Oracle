@@ -39,6 +39,7 @@ class Completion:
     latency_s: float
     usage: dict
     error: str | None = None
+    host: str | None = None      # company that ran the model, as OpenRouter reports it (Amendment 1)
 
 
 class Backend:
@@ -113,7 +114,7 @@ class OpenAICompatibleBackend(Backend):
                     text = (j.get("choices") or [{}])[0].get("message", {}).get("content") or ""
                     return Completion(text=text, model_reported=j.get("model", ""),
                                       fingerprint=j.get("system_fingerprint"),
-                                      latency_s=lat, usage=j.get("usage") or {})
+                                      latency_s=lat, usage=j.get("usage") or {}, host=j.get("provider"))
                 last_err = f"HTTP {r.status_code}: {r.text[:300]}"
                 if r.status_code in (429, 500, 502, 503, 504):
                     ra = r.headers.get("retry-after")

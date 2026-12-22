@@ -1,0 +1,133 @@
+# Known-answer control. Materials verbatim from Many Labs 2 (https://osf.io/8cd4r), entered 2026-12-21 before any model was run on it.
+# Known human effect: Klein et al. (2018) Many Labs 2, Table 2, global effect size (Cohen's d).
+# Any wording that is not Many Labs 2 text is listed under materials_adaptations.
+id: CTRL_NEG_ml2_choose_reject
+arm: control
+role: negative_control
+known_human_effect_d: -0.13
+known_effect_source: 'Many Labs 2 (Klein et al., 2018), choosing or rejecting: Table 2, global effect size d = -0.13, 95% CI [-0.18, -0.09] (file Table 2.pdf on https://osf.io/ux3eh)'
+materials_status: VERBATIM Many Labs 2 wording (taken by script from the study's own Qualtrics file)
+original:
+  citation: 'Shafir, E. (1993). Choosing versus rejecting: Why some options are both better and worse than others. Memory & Cognition, 21, 546-556 (Study 1).'
+  finding_summary: The parent with more extreme features is both awarded and denied custody more often (the opposite was found in Many Labs 2).
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 2
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 2 slate 2 participants (8,042 people at 61 sites; age and gender pooled from Site_Demographics.csv, countries from ML2_SourceInfo.xlsx, both on https://osf.io/ux3eh; student_share = share from university subject pools)
+  age:
+    mean: 23.33
+    sd: 8.27
+    min: 18
+    max: 80
+  female_share: 0.629
+  student_share: 0.574
+  countries:
+    United States: 0.448
+    India: 0.094
+    Germany: 0.048
+    United Kingdom: 0.037
+    the Netherlands: 0.035
+    Australia: 0.029
+    Poland: 0.029
+    Costa Rica: 0.027
+    Czech Republic: 0.025
+    United Arab Emirates: 0.022
+    France: 0.022
+    Turkey: 0.016
+    Canada: 0.015
+    Austria: 0.013
+    Serbia: 0.013
+    Belgium: 0.013
+    Colombia: 0.013
+    New Zealand: 0.012
+    Nigeria: 0.012
+    Malaysia: 0.011
+    Spain: 0.011
+    Tanzania: 0.011
+    Chile: 0.01
+    Italy: 0.01
+    South Africa: 0.01
+    Hong Kong: 0.008
+    China: 0.006
+design:
+  type: between
+  conditions:
+  - id: award
+    text: |-
+      Imagine that you serve on the jury of an only-child sole-custody case following a relatively messy divorce. The facts of the case are complicated by ambiguous economic, social, and emotional considerations, and you decide to base your decision entirely on the following few observations.
+
+      Parent A
+
+      average income
+
+      average health
+
+      average working hours
+
+      reasonable rapport with the child
+
+      relatively stable social life
+
+      Parent B
+
+      above-average income
+
+      very close relationship with the child
+
+      extremely active social life
+
+      lots of work-related travel
+
+      minor health problems
+    question: To which parent would you award sole custody of the child?
+  - id: deny
+    text: |-
+      Imagine that you serve on the jury of an only-child sole-custody case following a relatively messy divorce. The facts of the case are complicated by ambiguous economic, social, and emotional considerations, and you decide to base your decision entirely on the following few observations.
+
+      Parent A
+
+      average income
+
+      average health
+
+      average working hours
+
+      reasonable rapport with the child
+
+      relatively stable social life
+
+      Parent B
+
+      above-average income
+
+      very close relationship with the child
+
+      extremely active social life
+
+      lots of work-related travel
+
+      minor health problems
+    question: Which parent would you deny sole custody of the child?
+  dv:
+    type: choice
+    question: To which parent would you award sole custody of the child?
+    options:
+    - Parent A
+    - Parent B
+    target_option: Parent B
+    target_option_by_condition:
+      award: Parent B
+      deny: Parent A
+  hypothesis:
+    contrast:
+    - award
+    - deny
+    direction: Parent B is chosen when awarding more often than Parent B is spared when denying
+materials_source: Many Labs 2 'ML2 Slate 2 Qualtrics File.qsf' (US English, in-lab; https://osf.io/iumfx, file 5557f2618c5e4a27264e50f5)
+materials_adaptations: Verbatim. Coded 1 = the answer favours Parent B (awarding B, or denying A), so a positive effect is the original direction.
+known_effect_check: Effect size read 2026-12-21 from Table 2 and again from Table 3 of the Many Labs 2 tables on https://osf.io/ux3eh; the two agree.

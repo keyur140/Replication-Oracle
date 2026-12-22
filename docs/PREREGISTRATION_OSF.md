@@ -51,7 +51,7 @@ Registration prior to analysis of the data. Live arm: outcome data do not yet ex
 Post-cutoff targets were chosen by a mechanical date rule: results first public after {latest_cutoff}, the latest training cutoff in the primary (confirmatory) model set. In the newer robustness set the rule is applied per model (D27): a model is never asked about, or scored on, results that were public on or before its own training cutoff. The PI may have incidental knowledge of some outcomes. Mitigations: (1) all eligible effects from listed sources are included; (2) the pipeline has no free parameters after freezing; (3) arms are reported separately.
 
 **Data collection procedures**
-Silicon data are generated through OpenAI-compatible APIs (providers: {providers}) and three local models run through Ollama (Llama 3.1 8B, OLMo 2 13B, Phi-3 medium) whose file digests are pinned and checked before every run; hosted models are pinned to their Hugging Face weights commit and the provider-reported model id is stored with every reply. Before any call, each prompt passes a leak scan (no "replication", project names, OSF links or original author surnames). Every raw reply is stored with the seed, prompt hash, and the model ID and fingerprint reported by the provider. Hosted APIs may not honour seeds exactly, so the stored replies are the authoritative record.
+Silicon data are generated through OpenAI-compatible APIs (providers: {providers}) and three local models run through Ollama (Llama 3.1 8B, OLMo 2 13B, Phi-3 medium) whose file digests are pinned and checked before every run; hosted models are pinned to their Hugging Face weights commit, each OpenRouter model is asked through one fixed host company, and the provider-reported model id and host are stored with every reply. Before any call, each prompt passes a leak scan (no "replication", project names, OSF links or original author surnames). Every raw reply is stored with the seed, prompt hash, and the model ID and fingerprint reported by the provider. Hosted APIs may not honour seeds exactly, so the stored replies are the authoritative record.
 
 **Sample size**
 {n_targets} targets ({n_live} live, {n_post} post-cutoff) plus {n_controls} controls. Silicon N per target and condition as described above.
@@ -71,7 +71,7 @@ Per target: the original experimental conditions (verbatim). Across the study: m
 Per silicon participant: the dependent variable of the original study (choice, Likert or numeric), in strict JSON. Per target: replication outcome (effect d, SE, p) taken from the published replication.
 
 **Indices**
-Effect d per cell (log-OR × √3/π for binary outcomes; Hedges' g for continuous; d_z for within-subject designs). Pooled with DerSimonian–Laird random effects across cells. Forecast P(replicate) = Φ((m − 1.96·se_rep)/√(se_rep² + s² + max(τ², {tau_floor}²))).
+Effect d per cell (log-OR × √3/π for binary outcomes; Hedges' g for continuous; d_z for within-subject designs). The size of d is capped at 10 before the small-sample correction. Pooled with DerSimonian–Laird random effects across cells. Forecast P(replicate) = Φ((m − 1.96·se_rep)/√(se_rep² + s² + max(τ², {tau_floor}²))).
 
 ## Analysis Plan
 
@@ -85,16 +85,17 @@ All effects converted to signed Cohen's d (positive = original direction). Conve
 One-sided α = .05 via bootstrap CIs as stated in Hypotheses. No correction across H1–H3, because they are distinct questions; H1 (incremental validity) is the single primary test.
 
 **Data exclusion**
-Mechanical rules applied before forecasting, in this order: (1) a cell is dropped if > 20% of replies are unparseable; (2) a cell is dropped if in every condition > 95% of answers are identical (answer collapse); (3) a model is dropped if it fails all positive controls; (4) known-answer gate: a model is dropped and reported as uninformative unless its pooled control effects rank with the known human effects of the 12 controls (Spearman ρ > 0, one-sided p < .05, ≥ 10 usable controls); dropped models are never replaced after the fact; (5) a target needs ≥ 3 cells. Live targets whose results became public on or before their wave's lock date are flagged and kept out of the confirmatory tests.
+Mechanical rules applied before forecasting, in this order: (1) a cell is dropped if > 20% of replies are unparseable; (2) a cell is dropped if in every condition > 95% of answers are identical (answer collapse); (3) a model is dropped if it fails all positive controls; (4) known-answer gate: a model is dropped and reported as uninformative unless its pooled control effects rank with the known human effects of the 20 controls (Spearman ρ > 0, one-sided p < .05, ≥ 10 usable controls; a model with fewer usable controls has not passed); dropped models are never replaced after the fact; (5) a target needs ≥ 3 cells. Live targets whose results became public on or before their wave's lock date are flagged and kept out of the confirmatory tests.
 
 **Missing data**
 Targets whose replications have not reported by the stop date are listed; they are scored in labelled updates when they report and never enter the main test. Unparseable replies are excluded at participant level and their rate is reported.
 
 **Exploratory analysis**
-Spec curve by model × prompt; leave-one-family-out; complete rerun with a second, newer set of open-weight models (the primary set is confirmatory; in the newer set the post-cutoff date rule is applied per model, D27, and the set is reported on the primary stop date, also on the targets every newer model may forecast); by arm; excluding memorisation-flagged targets; calibrated vs raw; temperature 0.7; disguised-materials rerun (accuracy and agreement vs primary, per model); drift re-ask check; local vs hosted Llama 3.1 8B (when a hosted copy is available, Q22); secondary success rules; replication moderators.
+Ungated forecast set (every model kept, whether or not it passed the model checks; labelled secondary); spec curve by model × prompt; leave-one-family-out; complete rerun with a second, newer set of open-weight models (the primary set is confirmatory; in the newer set the post-cutoff date rule is applied per model, D27, and the set is reported on the primary stop date, also on the targets every newer model may forecast); by arm; excluding memorisation-flagged targets; calibrated vs raw; temperature 0.7; disguised-materials rerun (accuracy and agreement vs primary, per model); drift re-ask check; local vs hosted Llama 3.1 8B (when a hosted copy is available, Q22); secondary success rules; replication moderators.
 
 ## Other
 
+Amendment 1 (2026-12-22), made after a pilot of Llama 3.3 70B on the ten registered controls and before any model was asked about a target or any outcome was opened: ten known-answer controls added from Many Labs 2 (20 in total, pass mark unchanged); a model with fewer than 10 usable controls has not passed the known-answer gate; a labelled secondary forecast set keeps every model; one fixed host for each OpenRouter model; the cap of 10 on an effect size also covers cells with almost no spread; corrected cost estimate and novelty wording. Reasons and evidence: `docs/AMENDMENT_1.md`; log: `docs/DEVIATIONS.md`. The plan first registered (root hash 1ad976f6e57514103912ef781518deb89a091743ac4cdc8c8e688bb646d78b3f) stays public and unchanged.
 Plan root hash (SHA-256): `{plan_root_hash}`
 Plan bundle hash (SHA-256): `{plan_bundle_hash}`
 Plan lock ID: `{plan_id}`, created `{plan_utc}`; {n_files} files hashed; software version {version}

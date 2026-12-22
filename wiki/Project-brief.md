@@ -16,7 +16,7 @@
 
 ## 1. Problem
 
-Large replication projects (Many Labs, the Reproducibility Project: Psychology, SCORE, CORE) found that a large share of published findings do not replicate. Choosing which findings to re-test is itself expensive. Human prediction markets can forecast replication outcomes better than chance, but they need many experts per study. "Silicon samples", language models answering as simulated participants, are cheap and fast, but nobody has tested **prospectively**, before outcomes exist, whether they predict replication beyond the simple strength of the original evidence.
+Large replication projects (Many Labs, the Reproducibility Project: Psychology, SCORE, CORE) found that a large share of published findings do not replicate. Choosing which findings to re-test is itself expensive. Human prediction markets can forecast replication outcomes better than chance, but they need many experts per study. "Silicon samples", language models answering as simulated participants, are cheap and fast. To our knowledge (searches of 21 December 2026), nobody has yet registered such forecasts of replication outcomes **in advance** and tested whether they add to the simple strength of the original evidence.
 
 ## 2. Aim
 
@@ -57,7 +57,7 @@ Test whether silicon-sample forecasts from open-weight language models add infor
 | Several targets from one paper | A one-target-per-study sensitivity analysis is pre-registered |
 | Hosted models change silently | Weights pinned by commit; local models by file digest; drift check at the end |
 | Researcher degrees of freedom | Every rule, seed and threshold is in the locked plan; every decision is logged in `docs/DECISIONS.md`; deviations in `docs/DEVIATIONS.md` |
-| Cost | Local models on free GPU notebooks; hosted models on low-cost APIs (about 20 USD for Llama 3.3 70B; about 9 USD for the two robustness models on OpenRouter) |
+| Cost | Local models on free GPU notebooks; hosted models on low-cost APIs through OpenRouter, each at one fixed host (estimate of 2026-12-21: about 12 USD for Llama 3.3 70B and about 14 USD for the two robustness models) |
 
 ## 7. Outputs
 

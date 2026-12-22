@@ -123,8 +123,12 @@ models:
     model_name: meta-llama/llama-3.3-70b-instruct
     requests_per_minute: 120
     requests_per_day: 150000
-    usd_per_mtok_in: 0.59         # OpenRouter list price read 2026-12-18; confirmed on the controls pilot before the full run
-    usd_per_mtok_out: 0.79
+    # Amendment 1 (2026-12-21): one fixed host. OpenRouter offers this model from 7 companies and, left alone, moves
+    # between them during a run. Three hosts were compared on 1,800 control calls each (docs/AMENDMENT_1.md).
+    request_overrides: {provider: {only: ["parasail/fp8"], allow_fallbacks: false}}
+    host_name: Parasail           # verify-run (V1.3) fails if any reply came from another host
+    usd_per_mtok_in: 0.22         # Parasail price on OpenRouter, read 2026-12-21
+    usd_per_mtok_out: 0.50
     hf_repo: meta-llama/Llama-3.3-70B-Instruct
     revision: "hf:6f6073b423013f6a7d4d9f39144961bfbfbc386b"   # Hugging Face weights commit, read 2026-12-18 (last change 2024-12-21). A hosted
     # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
@@ -137,7 +141,9 @@ models:
     model_name: qwen/qwen-2.5-72b-instruct
     requests_per_minute: 120
     requests_per_day: 150000
-    usd_per_mtok_in: 0.36         # OpenRouter list price read 2026-12-18
+    request_overrides: {provider: {only: ["deepinfra/fp8"], allow_fallbacks: false}}   # Amendment 1: one fixed host (the only one)
+    host_name: DeepInfra
+    usd_per_mtok_in: 0.36         # DeepInfra price on OpenRouter, read 2026-12-21
     usd_per_mtok_out: 0.40
     hf_repo: Qwen/Qwen2.5-72B-Instruct
     set: robustness               # moved from primary 2026-12-15 (D20, PI): its late cutoff made most post-cutoff targets ineligible
@@ -159,7 +165,9 @@ models:
     model_name: mistralai/mistral-nemo             # Apache-2.0 open weights
     requests_per_minute: 120
     requests_per_day: 150000
-    usd_per_mtok_in: 0.029        # OpenRouter list price read 2026-12-18
+    request_overrides: {provider: {only: ["deepinfra/fp8"], allow_fallbacks: false}}   # Amendment 1: one fixed host
+    host_name: DeepInfra
+    usd_per_mtok_in: 0.029        # DeepInfra price on OpenRouter, read 2026-12-21
     usd_per_mtok_out: 0.03
     hf_repo: mistralai/Mistral-Nemo-Instruct-2407
     revision: "hf:04d8a90549d23fc6bd7f642064003592df51e9b3"   # Hugging Face weights commit, read 2026-12-18 (last change 2025-07-28). A hosted

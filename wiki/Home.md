@@ -6,7 +6,7 @@ This study answers that honestly: every forecast is locked with SHA-256 fingerpr
 
 | | |
 |---|---|
-| Targets in Wave 0 | 19 (2 live, 17 post-cutoff) plus 10 known-answer controls |
+| Targets in Wave 0 | 19 (2 live, 17 post-cutoff) plus 20 known-answer controls (10 registered, 10 added by [[Amendment 1|Amendment-1]]) |
 | Main (confirmatory) models | Llama 3.1 8B, Llama 3.3 70B, OLMo 2 13B, Phi-3 medium (training cutoffs up to 2023-12-31) |
 | Newer models (robustness) | Qwen 2.5 72B, Mistral Nemo, Gemma 4 31B, Qwen 3.8 27B, gpt-oss-120b |
 | Main test | when 60 targets count, or on 2028-12-31, whichever comes first |

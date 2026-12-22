@@ -218,7 +218,10 @@ def modal_shares(t: Target, valid: list[dict]) -> dict[str, float]:
 # ------------------------------------------------------------ known answer
 def known_answer_check(controls: pd.DataFrame, targets: list[Target], cfg_gate: dict) -> pd.DataFrame:
     """Per model: Spearman between silicon pooled control effects and the
-    known human effects. One-sided test (rho > 0)."""
+    known human effects. One-sided test (rho > 0). Having `min_controls` usable
+    controls is part of passing (PROTOCOL 7.2d): a model with fewer has not shown
+    that its answers carry information, so it does not pass (Amendment 1; the
+    first version left such a model in the forecasts with only a warning)."""
     known = {t.id: t.raw.get("known_human_effect_d") for t in targets
              if t.role in ("positive_control", "negative_control", "known_answer_control")
              and t.raw.get("known_human_effect_d") is not None}
@@ -232,7 +235,7 @@ def known_answer_check(controls: pd.DataFrame, targets: list[Target], cfg_gate: 
         k = len(g)
         if k < min_k:
             rows.append({"model_id": m, "k_controls": k, "spearman_rho": np.nan, "p_one_sided": np.nan,
-                         "passed": None, "note": f"fewer than {min_k} usable controls: check not run"})
+                         "passed": False, "note": f"fewer than {min_k} usable controls: not passed"})
             continue
         kd = np.array([known[c] for c in g.control_id], float)
         rho, p2 = st.spearmanr(g.d_pooled.to_numpy(float), kd)

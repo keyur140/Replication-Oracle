@@ -116,7 +116,7 @@ Only **open-weight** models are used (their files are public, so anyone can re-r
 | Personas | Age, gender, country, education and student status drawn from the replication's described population; seed = SHA-256(master seed, "persona", target, i); identical across models and prompts (paired) |
 | Prompt styles | 3: first-person persona, interview profile, minimal (no persona) |
 | Generation | Temperature 1.0 (primary), 0.7 rerun (robustness); top_p 1.0; up to 1,024 tokens; per-call seed; strict JSON answer |
-| Quality rules | Cell dropped if more than 20% unparseable or answer collapse (more than 95% identical in every condition); model dropped if it fails all positive controls or the known-answer gate (Spearman ρ with 10 to 12 known human control effects, one-sided p < .05) |
+| Quality rules | Cell dropped if more than 20% unparseable or answer collapse (more than 95% identical in every condition); model dropped if it fails all positive controls or the known-answer gate (Spearman ρ with the known human effects of 20 controls, one-sided p < .05, at least 10 of them usable) |
 | Pooling | DerSimonian–Laird random effects over surviving cells; τ floor 0.20 d |
 | Forecast | Assurance: P(replication significant in the original direction) at the replication's planned N |
 | Outcome | Primary: same direction and p < .05 two-sided. Secondary: small telescopes; original inside the replication's 95% prediction interval |

@@ -1,0 +1,19 @@
+{
+  "models": [
+    {
+      "fingerprint_changed": false,
+      "fingerprints_before": [
+        "vllm-0.31.0-tp2-e1f0aa81"
+      ],
+      "fingerprints_now": [
+        "vllm-0.31.0-tp2-e1f0aa81"
+      ],
+      "mean_shift": -0.014084507042253521,
+      "model_id": "llama33_70b",
+      "n_reasked": 120,
+      "share_identical": 0.9916666666666667,
+      "wilcoxon_p_numeric_shift": 0.31731050786291415
+    }
+  ],
+  "tag": "primary"
+}

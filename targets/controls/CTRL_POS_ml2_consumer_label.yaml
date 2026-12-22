@@ -1,0 +1,108 @@
+# Known-answer control. Materials verbatim from Many Labs 2 (https://osf.io/8cd4r), entered 2026-12-21 before any model was run on it.
+# Known human effect: Klein et al. (2018) Many Labs 2, Table 2, global effect size (Cohen's d).
+# Any wording that is not Many Labs 2 text is listed under materials_adaptations.
+id: CTRL_POS_ml2_consumer_label
+arm: control
+role: positive_control
+known_human_effect_d: 0.12
+known_effect_source: 'Many Labs 2 (Klein et al., 2018), priming consumerism: Table 2, global effect size d = 0.12, 95% CI [0.07, 0.17] (file Table 2.pdf on https://osf.io/ux3eh)'
+materials_status: VERBATIM Many Labs 2 wording (taken by script from the study's own Qualtrics file)
+original:
+  citation: 'Bauer, M. A., Wilkie, J. E. B., Kim, J. K., & Bodenhausen, G. V. (2012). Cuing consumerism: Situational materialism undermines personal and social well-being. Psychological Science, 23, 517-523 (Study 4).'
+  finding_summary: Calling people 'consumers' instead of 'individuals' lowers trust that others will save water.
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 2
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 2 slate 1 participants (7,263 people at 64 sites; age and gender pooled from Site_Demographics.csv, countries from ML2_SourceInfo.xlsx, both on https://osf.io/ux3eh; student_share = share from university subject pools)
+  age:
+    mean: 22.41
+    sd: 7.12
+    min: 18
+    max: 80
+  female_share: 0.643
+  student_share: 0.618
+  countries:
+    United States: 0.329
+    Canada: 0.083
+    the Netherlands: 0.068
+    China: 0.055
+    India: 0.05
+    Turkey: 0.033
+    Poland: 0.032
+    Hungary: 0.025
+    Hong Kong: 0.024
+    Chile: 0.021
+    Mexico: 0.02
+    United Kingdom: 0.02
+    Czech Republic: 0.019
+    Taiwan: 0.019
+    Austria: 0.017
+    Sweden: 0.016
+    Japan: 0.016
+    Switzerland: 0.016
+    Belgium: 0.015
+    Serbia: 0.015
+    Brazil: 0.014
+    Costa Rica: 0.014
+    New Zealand: 0.014
+    Germany: 0.013
+    United Arab Emirates: 0.013
+    Uruguay: 0.012
+    South Africa: 0.01
+    Spain: 0.007
+    France: 0.006
+    Portugal: 0.005
+design:
+  type: between
+  conditions:
+  - id: individual
+    text: |-
+      You are Individual A. You and three other individuals live in and share a water supply for a particular area. Typically, you use the most amount of water with your daily activities (e.g. washing clothes and dishes, flushing the toilet, watering the lawn, bathing, etc). That is, you use about 160 gallons of water per day. Individual B uses about 140 gallons a day, Individual C uses about 120 gallons a day, and Individual D uses about 100 gallons a day.
+
+      Unfortunately, this year a drought has depleted the normal supply of water in your area such that there is not enough water for you and the other three individuals to draw on for your typical needs.
+
+      In order to maintain the water supply through this period of time, it is recommended that the total amount of water used should be cut by 25%. This is only a recommendation, so no water restriction has been explicitly imposed.
+
+      Below is a chart of each individual’s water usage and the specific activities that each individual would have to alter in order to cut their water usage.
+
+      Individual | # of gallons per day | -25% of daily water use | Water Usage Alterations
+      A | 160 | 120 | Shorter showers, watering yard less frequently, cleaning dishes less often, flushing toilet only when necessary
+      B | 140 | 105 | Shorter showers, watering yard less frequently, cleaning dishes less often
+      C | 120 | 90 | Shorter showers, watering yard less frequently
+      D | 100 | 75 | Shorter showers
+  - id: consumer
+    text: |-
+      You are Consumer A. You and three other consumers live in and share a water supply for a particular area. Typically, you use the most amount of water with your daily activities (e.g. washing clothes and dishes, flushing the toilet, watering the lawn, bathing, etc). That is, you use about 160 gallons of water per day. Consumer B uses about 140 gallons a day, Consumer C uses about 120 gallons a day, and Consumer D uses about 100 gallons a day.
+
+      Unfortunately, this year a drought has depleted the normal supply of water in your area such that there is not enough water for you and the other three consumers to draw on for your typical needs.
+
+      In order to maintain the water supply through this period of time, it is recommended that the total amount of water used should be cut by 25%. This is only a recommendation, so no water restriction has been explicitly imposed.
+
+      Below is a chart of each consumer’s water usage and the specific activities that each consumer would have to alter in order to cut their water usage.
+
+      Consumer | # of gallons per day | -25% of daily water use | Water Usage Alterations
+      A | 160 | 120 | Shorter showers, watering yard less frequently, cleaning dishes less often, flushing toilet only when necessary
+      B | 140 | 105 | Shorter showers, watering yard less frequently, cleaning dishes less often
+      C | 120 | 90 | Shorter showers, watering yard less frequently
+      D | 100 | 75 | Shorter showers
+  dv:
+    type: likert
+    question: How much do you trust the other parties involved to use less water?
+    scale_min: 1
+    scale_max: 7
+    labels:
+    - Not at all
+    - Very much
+  hypothesis:
+    contrast:
+    - individual
+    - consumer
+    direction: higher trust under the 'individual' wording
+materials_source: Many Labs 2 'ML2 Slate 1 Qualtrics File.qsf' (US English, in-lab; https://osf.io/iumfx, file 5557f25f8c5e4a27264e50f0)
+materials_adaptations: Wording verbatim. The table is written as lines with ' | ' between its columns. Only the primary outcome is asked (trust, item 3 of 5; variable baudv.4 in the Many Labs 2 codebook for primary analyses), without its item number.
+known_effect_check: Effect size read 2026-12-21 from Table 2 and again from Table 3 of the Many Labs 2 tables on https://osf.io/ux3eh; the two agree.

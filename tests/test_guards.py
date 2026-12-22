@@ -75,7 +75,7 @@ def test_known_answer_gate_pass_and_fail(demo):
 def test_known_answer_gate_needs_enough_controls(demo):
     df = pd.DataFrame({"model_id": "m", "control_id": ["DEMO_POSCTRL"], "d_pooled": [0.3]})
     r = known_answer_check(df, demo, {"min_controls": 6})
-    assert r.passed.iloc[0] is None
+    assert r.passed.iloc[0] == False and "not passed" in r.note.iloc[0]  # noqa: E712  (Amendment 1: PROTOCOL 7.2d)
 
 
 def test_result_fields_refused_in_target_spec(demo):

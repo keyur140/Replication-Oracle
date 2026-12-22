@@ -1,0 +1,108 @@
+# Amendment 1 to the registered plan
+
+**Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X
+
+**Amends:** the plan registered on 18 December 2026, https://osf.io/dzwgq/ (DOI 10.17605/OSF.IO/DZWGQ, plan root hash `1ad976f6…`)
+
+**Status:** **proposed on 22 December 2026, waiting for the author's decision.** Until then the plan registered on 18 December stands.
+
+> **In easy words**
+> - Before the real run, the biggest of the four main AI models (Llama 3.3 70B) was tried out on the ten *control* studies only, whose true answers are already known.
+> - That practice run found a weak spot. The plan checks each model on its controls before trusting it, and the check needs ten usable controls. The plan has exactly ten, so losing even one means the check cannot run, and the program then let the unchecked model through.
+> - This amendment adds ten more control studies, makes "could not be checked" count as "not passed", fixes one hosting company for each rented model, and corrects a few smaller things.
+> - It was written **before any model was asked about any of the 19 real studies** and before any real result was looked at. The questions, the hypotheses, the 19 studies, the prompts and the pass mark of the check are unchanged.
+
+## 1. What was known when this was written
+
+| | |
+|---|---|
+| Models asked about a target study | none |
+| Replication outcomes opened or entered | none |
+| Models asked about the ten **new** controls | none: they will be asked for the first time in the real run |
+| Seen before writing | Llama 3.3 70B's answers to the ten **registered** controls, and a small timing run of the other three primary models on the same ten (section 3) |
+| Finished but **not opened** | the full pilot of those three models on the ten registered controls (60 simulated people per control and prompt style, Kaggle, 21 and 22 December). Its answers are opened only after the amended plan is locked and are then published in `docs/pilot/`. Until then only its running time is read, because the full run has to be scheduled |
+
+So the changes to the check were made after seeing how one model did on the old controls. That is why the pass mark is left exactly as registered, why the new controls were chosen by a written rule without looking at their size, and why no model has seen them.
+
+## 2. The changes
+
+| # | In the registered plan | Now | Why | Effect on the results |
+|---|---|---|---|---|
+| 1 | Ten known-answer controls (the text says twelve, with at least three that failed to replicate; ten were ready, with one true zero) | Twenty: ten added from Many Labs 2 | The check needs ten usable controls. A control becomes unusable for a model when nearly every simulated person gives the same answer. With exactly ten, one loss stops the check | The check can run. The pass mark is unchanged (Spearman ρ > 0, one-sided p < .05, at least 10 usable). Three of the new ten did not replicate, as the plan's text promised. The calibration factor (secondary forecast only) uses seven more positive controls |
+| 2 | Text: a model passes with "at least 10 usable controls". Code: with fewer, it printed a warning and kept the model | A model with fewer than ten usable controls has **not passed** and is left out of the primary forecast | The code did not do what the text says | Stricter than the registered code, the same as the registered text |
+| 3 | If no model passed, there would be no forecast to score | A second forecast set, **"ungated"**, keeps every model whether or not it passed. Always labelled secondary; it never replaces the primary forecast | Without it, a full failure of the check would leave nothing to test and hide what the check does | One more registered secondary analysis |
+| 4 | OpenRouter chooses the hosting company for each request | One fixed host per model, no automatic switch, and the host's name stored with every reply | Seven companies host Llama 3.3 70B. They charge different prices and give different answers to the same seeded question (section 4). The plan says not to change host during a run, but nothing enforced it | Reproducible routing. Llama 3.3 70B: Parasail; Qwen 2.5 72B and Mistral Nemo: DeepInfra |
+| 5 | Effect sizes are capped at ±10 when the spread of answers is exactly zero | The same cap also applies when the spread is almost zero | In the pilot, cells in which nearly everyone gave the same number came out at d = 391 and d = 722 | Only cells with almost no spread |
+| 6 | `oracle.py budget` left out the disguised rerun and assumed 380 tokens a call; the plan quotes about 20 USD for Llama 3.3 70B | Counts all three passes and measures the real prompts | The estimate was wrong | None on results. New estimate: about 12 USD (11.74) for the full run of 147,884 calls |
+| 7 | "Nobody has tested…", "the first prospective test" | "To our knowledge…", and recent related work is cited | A search on 21 December 2026 found close work from 2026 (Love; Vivalt; Bauer et al.; Bafna et al.; Ashokkumar et al.) | None on results |
+
+**Not changed:** H1 to H3, the success rule, the 19 targets and their materials, the disguises, the nine models and their pinned versions, prompts, personas, seeds, temperatures, sample sizes, the forecast formula, the baselines, the stopping rule and the main test.
+
+## 3. What the pilot on the ten registered controls showed
+
+Llama 3.3 70B, 60 simulated people per control and prompt style, 1,800 answers per hosting company, 21 December 2026.
+
+| | CoreWeave | Parasail | AkashML |
+|---|---|---|---|
+| Readable answers | 100% | 100% | 100% |
+| Cells dropped because nearly everyone gave the same answer, of 30 | 12 | 12 | 15 |
+| **Usable controls, of ten** | **8** | **7** | **8** |
+| Order of the usable controls against people (Spearman ρ) | 0.45 | 0.46 | 0.33 |
+| One-sided p of that order | .130 | .147 | .210 |
+| Right direction, among usable controls with a true effect above d = 0.2 | 5 of 6 | 4 of 5 | 5 of 6 |
+| ρ (p) if the same-answer cells were kept | 0.21 (.278) | 0.21 (.278) | 0.21 (.278) |
+
+![Usable control studies for Llama 3.3 70B on three hosting companies, against the ten that the check needs](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/pilot_usable_controls.png)
+
+- **The check could not run on any host.** A big model tends to give the same answer whoever it plays, so three (Parasail) or two (CoreWeave, AkashML) of the ten controls carried no usable difference.
+- **What it did show is weak.** The order of its usable controls agrees with people only loosely, and not beyond chance (ρ = 0.33 to 0.46). With twenty controls this model may pass or fail. This amendment does not try to change which: the pass mark stays as registered.
+- **The other three primary models** (Llama 3.1 8B, OLMo 2 13B, Phi-3 medium) answered the same ten controls in a timing run on 19 December, with only four simulated people per control and prompt style. They had 7, 6 and 9 usable controls. Four answers are often equal by chance, so this is a hint, not a result.
+
+**What this can lead to.** If no model passes the check in the real run, the primary forecast stays empty and is reported as such, and only the labelled "ungated" set (change 3) is scored.
+
+Every number in this section and the next is rebuilt from the stored raw answers in `docs/pilot/2026-12-21/` by `python scripts/pilot_tables.py`.
+
+## 4. The three hosts compared for Llama 3.3 70B
+
+The same 1,800 control questions, with the same seeds, were sent to three companies.
+
+| | CoreWeave | Parasail | AkashML |
+|---|---|---|---|
+| Number format | fp16 | fp8 | fp8 |
+| Readable answers | 100% | 100% | 100% |
+| Cost of the test (USD) | 0.27 | 0.07 | 0.07 |
+| Usable controls, of ten | 8 | 7 | 8 |
+| Same answer when the same host is asked again with the same seed (120 questions) | not tested | 95.8% | 99.2% |
+| Prompt tokens for the 1,800 questions | 353,794 | 355,594 | 389,794 |
+
+Two different hosts gave the same answer to the same question less often: CoreWeave and Parasail 82.1%, CoreWeave and AkashML 86.6%, Parasail and AkashML 82.6%. So part of the answer depends on the host, and one host has to be fixed. The two fp8 hosts differ from each other as much as from the fp16 host, so the number format is not what separates them.
+
+**Parasail was chosen** because it answered everything, costs about a quarter of CoreWeave, and counts almost the same prompt length as CoreWeave. AkashML costs the same but adds 19 tokens to every prompt; that is the length of the two date lines in Meta's own chat template, so it is probably those lines, but the company does not say, and a date line would make the prompt change from day to day. DeepInfra's cheaper copy refused 40 of 40 quick requests.
+
+## 5. Why twenty controls, and what that does to the check
+
+Simulation only, no language model (`scripts/gate_with_20_controls.py`, 4,000 runs, the real effect sizes of the controls):
+
+| | 10 registered | 20 |
+|---|---|---|
+| Check can run if each control has a 5% chance of being unusable | 59.9% | 100% |
+| … a 20% chance | 10.7% | 99.9% |
+| … a 30% chance | 2.8% | 98.3% |
+| A weak but informative model passes (no control lost) | 82.5% | 99.9% |
+| The same model passes (each control has a 20% chance of being unusable) | 8.6% | 96.7% |
+| A model that answers at random passes | 5.2% | 4.8% |
+
+Adding controls therefore does not make it easier for a useless model to pass: that chance stays at the registered 5%. It makes it less likely that a useful model is thrown out or that the check cannot run. All twenty are published studies, so a model may also remember them: passing is a minimum requirement, not proof that a model can forecast.
+
+![The 20 control studies and their known effects in people](https://raw.githubusercontent.com/keyur140/Replication-Oracle/main/docs/img/controls_known_effects.png)
+
+How the ten were chosen, and why the other 18 Many Labs 2 effects were not, is in `targets/controls/ML2_SELECTION.md`.
+
+## 6. How this amendment is recorded
+
+`docs/DEVIATIONS.md` lists it. The amended plan is locked again (`oracle.py lock-plan`) under a new fingerprint before any model is asked about a target; the first lock stays in `registry/` and on OSF, unchanged. The change is public on GitHub with its history and is added to the OSF registration as an update. The forecast lock records the fingerprint of the amended plan.
+
+---
+*This page is copied from [docs/AMENDMENT_1.md](https://github.com/keyur140/Replication-Oracle/blob/main/docs/AMENDMENT_1.md) in the repository; the repository copy is the reference.*
+
+KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)

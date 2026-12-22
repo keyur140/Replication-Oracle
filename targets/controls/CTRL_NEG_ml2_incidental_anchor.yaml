@@ -1,0 +1,91 @@
+# Known-answer control. Materials verbatim from Many Labs 2 (https://osf.io/8cd4r), entered 2026-12-21 before any model was run on it.
+# Known human effect: Klein et al. (2018) Many Labs 2, Table 2, global effect size (Cohen's d).
+# Any wording that is not Many Labs 2 text is listed under materials_adaptations.
+id: CTRL_NEG_ml2_incidental_anchor
+arm: control
+role: negative_control
+known_human_effect_d: 0.04
+known_effect_source: 'Many Labs 2 (Klein et al., 2018), incidental anchors: Table 2, global effect size d = 0.04, 95% CI [-0.01, 0.09] (file Table 2.pdf on https://osf.io/ux3eh)'
+materials_status: VERBATIM Many Labs 2 wording (taken by script from the study's own Qualtrics file)
+original:
+  citation: Critcher, C. R., & Gilovich, T. (2008). Incidental environmental anchors. Journal of Behavioral Decision Making, 21, 241-251 (Study 2).
+  finding_summary: A higher number in a product name raises an unrelated percentage estimate (not found in Many Labs 2).
+  effect_d: null
+  n_total: null
+  p_value: null
+replication:
+  project: Many Labs 2
+  status: reported
+  planned_n_per_condition: 150
+population:
+  description: Many Labs 2 slate 1 participants (7,263 people at 64 sites; age and gender pooled from Site_Demographics.csv, countries from ML2_SourceInfo.xlsx, both on https://osf.io/ux3eh; student_share = share from university subject pools)
+  age:
+    mean: 22.41
+    sd: 7.12
+    min: 18
+    max: 80
+  female_share: 0.643
+  student_share: 0.618
+  countries:
+    United States: 0.329
+    Canada: 0.083
+    the Netherlands: 0.068
+    China: 0.055
+    India: 0.05
+    Turkey: 0.033
+    Poland: 0.032
+    Hungary: 0.025
+    Hong Kong: 0.024
+    Chile: 0.021
+    Mexico: 0.02
+    United Kingdom: 0.02
+    Czech Republic: 0.019
+    Taiwan: 0.019
+    Austria: 0.017
+    Sweden: 0.016
+    Japan: 0.016
+    Switzerland: 0.016
+    Belgium: 0.015
+    Serbia: 0.015
+    Brazil: 0.014
+    Costa Rica: 0.014
+    New Zealand: 0.014
+    Germany: 0.013
+    United Arab Emirates: 0.013
+    Uruguay: 0.012
+    South Africa: 0.01
+    Spain: 0.007
+    France: 0.006
+    Portugal: 0.005
+design:
+  type: between
+  conditions:
+  - id: P97
+    text: |-
+      SONY ERICSSON P97
+
+      The Sony Ericsson P97 is an Android-powered smartphone with a 5.2" Full HD resolution display. The P97 is designed to be lightweight and compact, and features the most up-to-date processor and battery components. Purchasing a P97 allows one to use Sony cloud storage app for a year for no additional charge. The Sony Ericsson P97 has also been made to be compatible with other Sony products, making transferring data from them to your Ericsson P97 as easy as a click of a button.
+
+      The P97 will initially be introduced to United States and Western European markets before appearing internationally.
+    question: If you had to estimate, what percentage of the Sony Ericsson P97’s sold during the initial introduction period will be purchased in the United States, as opposed to Western Europe?
+  - id: P17
+    text: |-
+      SONY ERICSSON P17
+
+      The Sony Ericsson P17 is an Android-powered smartphone with a 5.2" Full HD resolution display. The P17 is designed to be lightweight and compact, and features the most up-to-date processor and battery components. Purchasing a P17 allows one to use Sony cloud storage app for a year for no additional charge. The Sony Ericsson P17 has also been made to be compatible with other Sony products, making transferring data from them to your Ericsson P17 as easy as a click of a button.
+
+      The P17 will initially be introduced to United States and Western European markets before appearing internationally.
+    question: If you had to estimate, what percentage of the Sony Ericsson P17’s sold during the initial introduction period will be purchased in the United States, as opposed to Western Europe?
+  dv:
+    type: numeric
+    question: If you had to estimate, what percentage of the Sony Ericsson P97’s sold during the initial introduction period will be purchased in the United States, as opposed to Western Europe?
+    min: 0
+    max: 100
+  hypothesis:
+    contrast:
+    - P97
+    - P17
+    direction: higher percentage estimate for the P97 than for the P17
+materials_source: Many Labs 2 'ML2 Slate 1 Qualtrics File.qsf' (US English, in-lab; https://osf.io/iumfx, file 5557f25f8c5e4a27264e50f0)
+materials_adaptations: Wording verbatim. The product picture shown above the text is left out; the model number appears in the text in every place it did in the survey.
+known_effect_check: Effect size read 2026-12-21 from Table 2 and again from Table 3 of the Many Labs 2 tables on https://osf.io/ux3eh; the two agree.

@@ -55,6 +55,16 @@ def between_binary(xa: np.ndarray, xb: np.ndarray) -> Effect:
                   "two_proportion_z", float(a / na), float(b / nb))
 
 
+D_CAP = 10.0   # largest |d| a cell can have before the small-sample correction
+
+
+def _cap(d: float) -> float:
+    """When almost every answer is the same number the SD is close to zero and d has no
+    meaning (values in the hundreds). The cap that applied at SD = 0 applies there too
+    (Amendment 1)."""
+    return max(-D_CAP, min(D_CAP, d))
+
+
 def between_continuous(xa: np.ndarray, xb: np.ndarray) -> Effect:
     """Hedges' g with Welch's t-test p-value."""
     na, nb = len(xa), len(xb)
@@ -62,9 +72,9 @@ def between_continuous(xa: np.ndarray, xb: np.ndarray) -> Effect:
     va, vb = xa.var(ddof=1), xb.var(ddof=1)
     sp = math.sqrt(((na - 1) * va + (nb - 1) * vb) / (na + nb - 2))
     if sp == 0:
-        d = 0.0 if ma == mb else math.copysign(10.0, ma - mb)  # degenerate: cap
+        d = 0.0 if ma == mb else math.copysign(D_CAP, ma - mb)  # degenerate: cap
     else:
-        d = (ma - mb) / sp
+        d = _cap((ma - mb) / sp)
     j = 1 - 3 / (4 * (na + nb) - 9)
     g = d * j
     se = math.sqrt((na + nb) / (na * nb) + g ** 2 / (2 * (na + nb)))
@@ -80,10 +90,10 @@ def within(diff: np.ndarray, mean_a: float, mean_b: float) -> Effect:
     n = len(diff)
     sd = diff.std(ddof=1)
     if sd == 0:
-        dz = 0.0 if diff.mean() == 0 else math.copysign(10.0, diff.mean())
+        dz = 0.0 if diff.mean() == 0 else math.copysign(D_CAP, diff.mean())
         t, p = (0.0, 1.0) if diff.mean() == 0 else (math.copysign(1e6, diff.mean()), 0.0)
     else:
-        dz = diff.mean() / sd
+        dz = _cap(diff.mean() / sd)
         t, p = st.ttest_1samp(diff, 0.0)
     se = math.sqrt(1 / n + dz ** 2 / (2 * n))
     return Effect(float(dz), float(se), float(p), n, n, float(t), "paired_t", mean_a, mean_b)

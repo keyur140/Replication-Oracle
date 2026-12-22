@@ -310,6 +310,41 @@ def fig_power():
     save(fig, "power_by_targets.png")
 
 
+CONTROL_NAMES = {
+    "CTRL_NEG_placebo": "Placebo: cup colour", "CTRL_POS_allowed_forbidden": "Allowed or forbidden wording",
+    "CTRL_POS_anchor_babies": "Anchoring: babies born", "CTRL_POS_asian_disease": "Gain or loss framing",
+    "CTRL_POS_category_scales": "Low or high answer scales", "CTRL_POS_gamblers_fallacy": "Gambler's fallacy",
+    "CTRL_POS_imagined_contact": "Imagined contact", "CTRL_POS_quote_attribution": "Who said the quote",
+    "CTRL_POS_reciprocity": "Reciprocity question order", "CTRL_POS_sunk_cost": "Sunk cost",
+    "CTRL_POS_ml2_side_effect": "Harmful side effects", "CTRL_POS_ml2_trolley_switch_push": "Trolley: switch or push",
+    "CTRL_POS_ml2_less_is_better": "Less is better", "CTRL_POS_ml2_price_framing": "Saving on a cheap item",
+    "CTRL_POS_ml2_trolley_side_means": "Trolley: side effect or means", "CTRL_POS_ml2_tempting_fate": "Tempting fate",
+    "CTRL_POS_ml2_consumer_label": "Called a consumer", "CTRL_NEG_ml2_incidental_anchor": "Number in a product name",
+    "CTRL_NEG_ml2_affect_risk": "Kiss or cash at 1%", "CTRL_NEG_ml2_choose_reject": "Choose or reject"}
+
+
+def fig_controls():
+    """The known human effect of every control: registered ten and the ten of Amendment 1."""
+    rows = sorted(CONTROLS, key=lambda t: float(t.raw["known_human_effect_d"]))
+    fig, ax = plt.subplots(figsize=(7.6, 0.25 * len(rows) + 1.2))
+    for y, t in enumerate(rows):
+        v, new = float(t.raw["known_human_effect_d"]), "_ml2_" in t.id
+        ax.plot([0, v], [y, y], color=ORANGE if new else BLUE, lw=2, solid_capstyle="round")
+        ax.plot(v, y, "o", ms=8, color=ORANGE if new else BLUE, mec=SURF, mew=1.5)
+        ax.text(max(v, 0) + 0.07, y, f"{v:.2f}".replace("-", "\u2212"), va="center", fontsize=7, color=INK2)
+    ax.axvline(0, color=MUTE, lw=1)
+    ax.set_yticks(range(len(rows))); ax.set_yticklabels([CONTROL_NAMES.get(t.id, t.id) for t in rows], fontsize=7)
+    ax.set_xlim(-0.35, 2.75); ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Known effect in people (Cohen's d), from Many Labs 1 and Many Labs 2", fontsize=7.5)
+    n_new = sum("_ml2_" in t.id for t in rows)
+    ax.plot([], [], "o-", color=BLUE, lw=2, ms=7, label=f"registered on 18 December ({len(rows) - n_new})")
+    ax.plot([], [], "o-", color=ORANGE, lw=2, ms=7, label=f"added by Amendment 1 ({n_new})")
+    ax.legend(loc="lower right", fontsize=7.5)
+    ax.set_title(f"The {len(rows)} control studies, whose true answers are already known", loc="left", fontsize=10.5, fontweight="bold")
+    ax.xaxis.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
+    save(fig, "controls_known_effects.png")
+
+
 def fig_pilot():
     p = sorted((ROOT / "docs" / "pilot").glob("exploratory_controls_*.json"))[-1]
     j = json.loads(p.read_text(encoding="utf-8"))
@@ -336,9 +371,30 @@ def fig_pilot():
     save(fig, "pilot_controls_exploratory.png")
 
 
+def fig_pilot_usable():
+    """Usable controls of Llama 3.3 70B in the pilot of 2026-12-21, on three hosts, against the ten the check needs."""
+    j = json.loads((ROOT / "docs" / "pilot" / "pilot_hosts_2026-12-21.json").read_text(encoding="utf-8"))
+    nice = {"akashml": "AkashML", "coreweave": "CoreWeave", "parasail": "Parasail"}
+    rows = sorted(j["hosts"].items(), key=lambda kv: nice[kv[0]], reverse=True)
+    need, n = int(load_config().quality["known_answer_gate"]["min_controls"]), len(j["controls"])
+    fig, ax = plt.subplots(figsize=(7.6, 0.46 * len(rows) + 1.15))
+    for y, (_, r) in enumerate(rows):
+        k = r["usable_controls"]
+        ax.barh(y, k, height=0.5, color=BLUE)
+        ax.text(k - 0.15, y, str(k), va="center", ha="right", fontsize=10, fontweight="bold", color=SURF)
+    ax.axvline(need, color=INK2, lw=1.2, ls=(0, (4, 3)))
+    ax.text(need + 0.12, (len(rows) - 1) / 2, f"the check\nneeds {need}", fontsize=8.5, color=INK2, va="center")
+    ax.set_yticks(range(len(rows))); ax.set_yticklabels([nice[h] for h, _ in rows], fontsize=8.5)
+    ax.set_xlim(0, n + 2.0); ax.set_ylim(-0.6, len(rows) - 0.4); ax.tick_params(axis="y", length=0)
+    ax.set_xticks(range(0, n + 1, 2)); ax.set_xlabel(f"Usable control studies, out of the {n} registered", fontsize=8)
+    ax.set_title("Pilot of Llama 3.3 70B on three hosting companies: too few usable controls on each", loc="left",
+                 fontsize=10, fontweight="bold")
+    save(fig, "pilot_usable_controls.png")
+
+
 if __name__ == "__main__":
     for f in (fig_how_it_works, fig_two_locks, fig_silicon_sample, fig_key_numbers, fig_targets, fig_model_timeline,
-              fig_date_rule, fig_timeline, fig_power, fig_pilot):
+              fig_date_rule, fig_timeline, fig_power, fig_controls, fig_pilot, fig_pilot_usable):
         f()
     (IMG / "SOURCES.txt").write_text(
         "Every picture here is drawn by tools/make_visuals.py from the package's own files:\n"

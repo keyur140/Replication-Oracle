@@ -16,6 +16,7 @@
 - [[Quick start|Quick-start]]
 - [[Project layout|Project-layout]]
 - [[Documents|Documents]]
+- [[Amendment 1|Amendment-1]]
 - [[Deviations|Deviations]]
 - [[FAQ|FAQ]]
 - [[Glossary|Glossary]]

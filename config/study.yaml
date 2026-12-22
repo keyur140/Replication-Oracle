@@ -125,7 +125,7 @@ quality_rules:
   # another model. Needs known_human_effect_d on every control.
   known_answer_gate:
     enabled: true
-    min_controls: 10    # 12 controls planned; at least 10 must be usable
+    min_controls: 10    # 20 controls since Amendment 1 (2026-12-21; 10 before); at least 10 must be usable, or the model has not passed
     alpha: 0.05
 
 # ---------------------------------------------------------------------

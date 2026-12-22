@@ -3,7 +3,7 @@
 **Author:** KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orcid.org/0009-0008-5261-043X
 **Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) Independent researcher
 *Conducted independently; not an official Brunel University London project.*
-**Licence:** CC BY 4.0 · **Version:** 1.7.0 (plan lock, 2026-12-18)
+**Licence:** CC BY 4.0 · **Version:** 1.8.0 (Amendment 1, 2026-12-22; plan first locked 2026-12-18)
 
 > **In easy words**
 > - The study makes **simulated** answers: AI models play pretend participants. No real person takes part and no personal data are used.
@@ -14,7 +14,7 @@
 
 ## What exists now (step 1, plan lock)
 - 19 target specs (`targets/specs/`): verbatim materials, original statistics with their source and conversion, replication plan and dates, ten coded study features, `evidence:` quotes and file hashes, and the PI's sign-off.
-- 19 approved disguises (`targets/disguises/`), 10 active known-answer controls plus 2 proposed (`targets/controls/`).
+- 19 approved disguises (`targets/disguises/`), 20 active known-answer controls plus 2 proposed (`targets/controls/`).
 - Screening registers (`screening/`): every candidate considered, with the reason for inclusion or exclusion, and the second screener's report.
 - The plan lock (`registry/PLAN-*/`): manifest of SHA-256 fingerprints, root hash, plan summary and a bundle of every locked file.
 - Exploratory material made before the plan was final, labelled as such: a synthetic validation (`docs/validation_results.json`, `docs/figures/`) and one pilot on the controls (`docs/pilot/`).

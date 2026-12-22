@@ -1,0 +1,180 @@
+{
+  "controls": [
+    "CTRL_POS_asian_disease",
+    "CTRL_POS_quote_attribution"
+  ],
+  "hosts": [
+    {
+      "answered": 240,
+      "answers_a_minute": 294,
+      "asked": 240,
+      "errors": {},
+      "host": "coreweave/fp4",
+      "hosts_reported": [
+        "CoreWeave"
+      ],
+      "mean_answer_tokens": 162.1,
+      "mean_prompt_tokens": 276.7,
+      "median_seconds": 5.11,
+      "model": "openai/gpt-oss-120b",
+      "readable": 236,
+      "thinking": "default",
+      "usd_per_1000": 0.0359
+    },
+    {
+      "answered": 240,
+      "answers_a_minute": 576,
+      "asked": 240,
+      "errors": {},
+      "host": "akashml/fp4",
+      "hosts_reported": [
+        "AkashML"
+      ],
+      "mean_answer_tokens": 174.6,
+      "mean_prompt_tokens": 276.4,
+      "median_seconds": 2.11,
+      "model": "openai/gpt-oss-120b",
+      "readable": 237,
+      "thinking": "default",
+      "usd_per_1000": 0.0409
+    },
+    {
+      "answered": 240,
+      "answers_a_minute": 453,
+      "asked": 240,
+      "errors": {},
+      "host": "near-ai/fp4",
+      "hosts_reported": [
+        "Near AI"
+      ],
+      "mean_answer_tokens": 163.5,
+      "mean_prompt_tokens": 276.4,
+      "median_seconds": 3.37,
+      "model": "openai/gpt-oss-120b",
+      "readable": 236,
+      "thinking": "default",
+      "usd_per_1000": 0.0305
+    },
+    {
+      "answered": 240,
+      "answers_a_minute": 393,
+      "asked": 240,
+      "errors": {},
+      "host": "deepinfra/bf16",
+      "hosts_reported": [
+        "DeepInfra"
+      ],
+      "mean_answer_tokens": 170.6,
+      "mean_prompt_tokens": 263.4,
+      "median_seconds": 3.33,
+      "model": "openai/gpt-oss-120b",
+      "readable": 238,
+      "thinking": "default",
+      "usd_per_1000": 0.0362
+    },
+    {
+      "answered": 240,
+      "answers_a_minute": 1607,
+      "asked": 240,
+      "errors": {},
+      "host": "near-ai/fp8",
+      "hosts_reported": [
+        "Near AI"
+      ],
+      "mean_answer_tokens": 11.1,
+      "mean_prompt_tokens": 227.5,
+      "median_seconds": 0.67,
+      "model": "qwen/qwen3.8-27b",
+      "readable": 240,
+      "thinking": false,
+      "usd_per_1000": 0.022
+    },
+    {
+      "answered": 240,
+      "answers_a_minute": 3350,
+      "asked": 240,
+      "errors": {},
+      "host": "coreweave/fp8",
+      "hosts_reported": [
+        "CoreWeave"
+      ],
+      "mean_answer_tokens": 9.2,
+      "mean_prompt_tokens": 227.5,
+      "median_seconds": 0.39,
+      "model": "qwen/qwen3.8-27b",
+      "readable": 239,
+      "thinking": false,
+      "usd_per_1000": 0.057
+    },
+    {
+      "answered": 240,
+      "answers_a_minute": 3712,
+      "asked": 240,
+      "errors": {},
+      "host": "parasail/fp8",
+      "hosts_reported": [
+        "Parasail"
+      ],
+      "mean_answer_tokens": 8.1,
+      "mean_prompt_tokens": 225.1,
+      "median_seconds": 0.41,
+      "model": "google/gemma-4-31b-it",
+      "readable": 240,
+      "thinking": false,
+      "usd_per_1000": 0.0337
+    },
+    {
+      "answered": 240,
+      "answers_a_minute": 200,
+      "asked": 240,
+      "errors": {},
+      "host": "parasail/fp8",
+      "hosts_reported": [
+        "Parasail"
+      ],
+      "mean_answer_tokens": 494.3,
+      "mean_prompt_tokens": 228.1,
+      "median_seconds": 5.48,
+      "model": "google/gemma-4-31b-it",
+      "readable": 227,
+      "thinking": true,
+      "usd_per_1000": 0.2289
+    },
+    {
+      "answered": 240,
+      "answers_a_minute": 3063,
+      "asked": 240,
+      "errors": {},
+      "host": "deepinfra/fp8",
+      "hosts_reported": [
+        "DeepInfra"
+      ],
+      "mean_answer_tokens": 7.5,
+      "mean_prompt_tokens": 219.1,
+      "median_seconds": 0.47,
+      "model": "qwen/qwen-2.5-72b-instruct",
+      "readable": 240,
+      "thinking": "default",
+      "usd_per_1000": 0.0819
+    },
+    {
+      "answered": 240,
+      "answers_a_minute": 3538,
+      "asked": 240,
+      "errors": {},
+      "host": "deepinfra/fp8",
+      "hosts_reported": [
+        "DeepInfra"
+      ],
+      "mean_answer_tokens": 8.0,
+      "mean_prompt_tokens": 210.3,
+      "median_seconds": 0.26,
+      "model": "mistralai/mistral-nemo",
+      "readable": 239,
+      "thinking": "default",
+      "usd_per_1000": 0.0063
+    }
+  ],
+  "questions_at_once": 32,
+  "utc": "2026-12-22T09:49:08Z"
+}

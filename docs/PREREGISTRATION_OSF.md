@@ -37,7 +37,7 @@ Other: prospective forecasting study using simulated (LLM) participants; no huma
 Live arm: outcomes do not exist at the forecast freeze; a live target whose results appear before its forecasts are registered is flagged and kept out of the confirmatory tests. Post-cutoff arm: outcomes are entered only after the forecast freeze. The pipeline is fully automated, and no parameter can be tuned after outcomes are seen (enforced by the hash manifest).
 
 **Study design**
-For each target finding we run every enabled model ({models}) × 3 prompt styles (first-person persona, interview profile, minimal) × N silicon participants. N matches the replication's planned N per condition (clipped 50–400). The design copies the replication: between-subjects designs use balanced block randomisation; within-subjects designs use a seeded random order of conditions. Temperature 1.0 is primary; temperature 0.7 is a full robustness rerun.
+For each target finding we run every enabled model ({models}) × 3 prompt styles (first-person persona, interview profile, minimal) × N silicon participants. N matches the replication's planned N per condition (clipped 50–400). The design copies the replication: between-subjects designs use balanced block randomisation; within-subjects designs use a seeded random order of conditions. Temperature 1.0 is primary. The primary models answer everything two more times: at temperature 0.7 (a full robustness rerun) and with disguised texts. The robustness models answer the main questions once (Amendment 1).
 
 **Randomization**
 All randomness derives from master seed {master_seed} through SHA-256: personas, condition assignment, item order, per-call seeds and bootstraps.
@@ -91,7 +91,7 @@ Mechanical rules applied before forecasting, in this order: (1) a cell is droppe
 Targets whose replications have not reported by the stop date are listed; they are scored in labelled updates when they report and never enter the main test. Unparseable replies are excluded at participant level and their rate is reported.
 
 **Exploratory analysis**
-Ungated forecast set (every model kept, whether or not it passed the model checks; labelled secondary); spec curve by model × prompt; leave-one-family-out; complete rerun with a second, newer set of open-weight models (the primary set is confirmatory; in the newer set the post-cutoff date rule is applied per model, D27, and the set is reported on the primary stop date, also on the targets every newer model may forecast); by arm; excluding memorisation-flagged targets; calibrated vs raw; temperature 0.7; disguised-materials rerun (accuracy and agreement vs primary, per model); drift re-ask check; local vs hosted Llama 3.1 8B (when a hosted copy is available, Q22); secondary success rules; replication moderators.
+Ungated forecast set (every model kept, whether or not it passed the model checks; labelled secondary); spec curve by model × prompt; leave-one-family-out; complete rerun with a second, newer set of open-weight models (the primary set is confirmatory; in the newer set the post-cutoff date rule is applied per model, D27, and the set is reported on the primary stop date, also on the targets every newer model may forecast); by arm; excluding memorisation-flagged targets; calibrated vs raw; temperature 0.7 (primary models); disguised-materials rerun (primary models; accuracy and agreement vs primary, per model); drift re-ask check; local vs hosted Llama 3.1 8B (when a hosted copy is available, Q22); secondary success rules; replication moderators.
 
 ## Other
 

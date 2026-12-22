@@ -175,6 +175,66 @@ def test_ungated_set_is_frozen_and_scored_when_no_model_passes(tmp_path, monkeyp
     assert res["H1_incremental_validity"].get("n", 0) == 0          # nothing entered the main test
 
 
-def test_budget_counts_all_three_passes():
-    r = subprocess.run([sys.executable, "oracle.py", "budget"], cwd=ROOT, capture_output=True, text=True, timeout=110)
-    assert "3 (main, temperature 0.7, disguised)" in r.stdout and "cost ~$" in r.stdout
+# ------------------------------------------------------ passes, budget, and a service that fails
+def test_primary_models_answer_three_passes_and_robustness_models_one():
+    ms = load_config(model_set="all").enabled_models()
+    assert {tuple(m.passes) for m in ms if m.model_set == "primary"} == {("main", "t07", "disg")}
+    assert {tuple(m.passes) for m in ms if m.model_set == "robustness"} == {("main",)}
+    assert {m.extra["provider"] for m in ms if m.model_set == "robustness"} == {"openrouter"}
+
+
+def test_budget_counts_each_models_own_passes():
+    r = subprocess.run([sys.executable, "oracle.py", "budget", "--model-set", "all"], cwd=ROOT, capture_output=True,
+                       text=True, timeout=110)
+    lines = {ln.split()[0]: ln for ln in r.stdout.splitlines() if "calls ~" in ln}
+    assert "main+t07+disg: calls ~147,884" in lines["llama33_70b"] and "cost ~$" in lines["llama33_70b"]
+    assert " main: calls ~36,342" in lines["qwen_open"] and "Paid models together" in r.stdout
+
+
+def _backend_with(monkeypatch, bodies):
+    m = load_config(only_models=["llama33_70b"]).enabled_models()[0]
+    b = OpenAICompatibleBackend(m, max_retries=3)
+    b.limiter.interval = 0
+    monkeypatch.setattr("oracle.backends.time.sleep", lambda s: None)
+
+    class R(_Reply):
+        def json(self):
+            return bodies.pop(0) if len(bodies) > 1 else bodies[0]
+    monkeypatch.setattr(b.session, "post", lambda *a, **k: R())
+    return b
+
+
+def test_an_error_inside_a_normal_reply_is_not_an_unreadable_answer(monkeypatch):
+    ask = dict(seed=1, temperature=1.0, top_p=1.0, max_tokens=5)
+    bad = {"error": {"message": "Upstream error", "code": 502}, "user_id": "user_abc"}
+    b = _backend_with(monkeypatch, [bad, {"choices": [{"finish_reason": "error", "message": {"content": ""}}]}, _Reply().json()])
+    c = b.complete([], **ask)
+    assert c.error is None and c.text == '{"answer": 3}'            # asked again until the host answered
+    c = _backend_with(monkeypatch, [bad]).complete([], **ask)
+    assert c.text == "" and "Upstream error" in c.error
+    c = _backend_with(monkeypatch, [{"error": {"message": "x", "user_id": "user_abc"}}]).complete([], **ask)
+    assert "user_abc" not in c.error                                # the account id never reaches the stored files
+
+
+def test_simulate_stops_when_the_service_keeps_failing_and_continues_later(tmp_path, monkeypatch):
+    from oracle import simulate as sim
+    cfg = load_config(only_models=["mock"])
+    t = load_targets([ROOT / "targets" / "controls"])[:1]
+    real, calls = sim.make_backend, []
+
+    class Down:
+        def complete(self, *a, **k):
+            calls.append(1)
+            return sim_completion(error="HTTP 402: no credit left")
+    from oracle.backends import Completion
+
+    def sim_completion(error):
+        return Completion(text="", model_reported="", fingerprint=None, latency_s=0.0, usage={}, error=error)
+    monkeypatch.setattr(sim, "make_backend", lambda *a, **k: Down())
+    with pytest.raises(SystemExit, match="20 service errors in a row.*no credit left"):
+        simulate(cfg, t, tmp_path)
+    assert 20 <= len(calls) <= 24                                   # not hundreds of refused calls
+    assert not list(tmp_path.glob("responses/*/mock/minimal_no_persona.jsonl"))
+    monkeypatch.setattr(sim, "make_backend", real)
+    s = simulate(cfg, t, tmp_path, limit_per_cell=30)
+    assert all(v["new"] == 30 and not v["api_errors"] for v in s.values())

@@ -16,6 +16,7 @@ resumes exactly where it stopped.
 from __future__ import annotations
 
 import logging
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -28,6 +29,8 @@ from .targets import Target, model_may_forecast
 from .util import append_jsonl, derive_seed, read_jsonl, sha256_text, utc_now
 
 log = logging.getLogger("oracle")
+
+MAX_ERRORS_IN_A_ROW = 20      # then the service is down, or the credit or a daily limit is used up: stop, continue later
 
 
 def n_per_condition(cfg: StudyConfig, t: Target) -> int:
@@ -69,8 +72,8 @@ def _one_participant(cfg: StudyConfig, backend, model: ModelSpec, t: Target, sty
         attempts.append({"attempt": attempt, "seed": seed, "raw": c.text, "error": c.error,
                          "latency_s": round(c.latency_s, 3), "model_reported": c.model_reported,
                          "fingerprint": c.fingerprint, "host": c.host, "usage": c.usage})
-        if parsed is not None:
-            break
+        if parsed is not None or c.error:      # a failed call is not an unreadable answer: the same question is asked
+            break                              # again later with the same seed, not now with the next one
     # map q1..qk back to condition ids for within designs
     answers = None
     item_answers = None
@@ -135,6 +138,7 @@ def simulate(cfg: StudyConfig, targets: list[Target], rdir: Path, temperature: f
              tag: str = "", limit_per_cell: int | None = None) -> dict:
     temperature = float(cfg.gen["temperature"] if temperature is None else temperature)
     workers = int(cfg.gen.get("max_concurrency", 4))
+    lock = threading.Lock()
     summary = {}
     leak_check(cfg, targets)
     for model in cfg.enabled_models():
@@ -159,17 +163,31 @@ def simulate(cfg: StudyConfig, targets: list[Target], rdir: Path, temperature: f
                     summary[key] = {"n": n, "new": 0}
                     continue
                 log.info("simulate %s: %d to do (%d done) temp=%.2f", key, len(todo), len(done), temperature)
-                n_err = 0
+                n_err, bad = 0, {"in_a_row": 0, "last": None}
+
+                def ask(i):
+                    if bad["in_a_row"] >= MAX_ERRORS_IN_A_ROW:
+                        return None
+                    rec = _one_participant(cfg, backend, model, t, style, i, temperature, tag)
+                    with lock:
+                        if rec["api_error"]:
+                            bad["in_a_row"], bad["last"] = bad["in_a_row"] + 1, rec["api_error"]
+                        elif bad["in_a_row"] < MAX_ERRORS_IN_A_ROW:
+                            bad["in_a_row"] = 0
+                    return rec
                 with ThreadPoolExecutor(max_workers=workers) as ex:
-                    futs = [ex.submit(_one_participant, cfg, backend, model, t, style, i, temperature, tag)
-                            for i in todo]
-                    for f in as_completed(futs):
+                    for f in as_completed([ex.submit(ask, i) for i in todo]):
                         rec = f.result()
+                        if rec is None:
+                            continue
                         if rec["api_error"]:
                             n_err += 1  # not saved as final: retried on the next run
                             append_jsonl(path.with_suffix(".errors.jsonl"), rec)
                         else:
                             append_jsonl(path, rec)
+                if bad["in_a_row"] >= MAX_ERRORS_IN_A_ROW:
+                    raise SystemExit(f"{key}: {MAX_ERRORS_IN_A_ROW} service errors in a row, so this run stops here. Every "
+                                     f"reply is stored; the same command continues from there. Last error: {bad['last']}")
                 if n_err:
                     log.warning("%s: %d API errors (not counted; rerun to retry)", key, n_err)
                 summary[key] = {"n": n, "new": len(todo) - n_err, "api_errors": n_err}

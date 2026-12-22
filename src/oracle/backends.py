@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import threading
 import time
 from dataclasses import dataclass
@@ -67,6 +68,11 @@ class RateLimiter:
             time.sleep(t - now)
 
 
+def _no_ids(text: str) -> str:
+    """Error messages are stored with the replies and published: leave out the account id some services add."""
+    return re.sub(r"""(["']user_id["']\s*:\s*)["'][^"']*["']""", r'\1"removed"', text)
+
+
 class OpenAICompatibleBackend(Backend):
     def __init__(self, spec: ModelSpec, timeout_s: float = 120, max_retries: int = 8):
         if not spec.base_url:
@@ -111,11 +117,20 @@ class OpenAICompatibleBackend(Backend):
                 lat = time.time() - t0
                 if r.status_code == 200:
                     j = r.json()
-                    text = (j.get("choices") or [{}])[0].get("message", {}).get("content") or ""
+                    choice = (j.get("choices") or [{}])[0]
+                    failed = j.get("error") or choice.get("error") or (
+                        "no answer in the reply" if not j.get("choices") else None) or (
+                        "finish_reason: error" if choice.get("finish_reason") == "error" else None)
+                    if failed:           # OpenRouter can report a host's failure inside a normal reply: ask again,
+                        last_err = f"error inside the reply: {_no_ids(str(failed))[:300]}"   # it is not an answer
+                        time.sleep(delay)
+                        delay = min(delay * 2, 60)
+                        continue
+                    text = (choice.get("message") or {}).get("content") or ""
                     return Completion(text=text, model_reported=j.get("model", ""),
                                       fingerprint=j.get("system_fingerprint"),
                                       latency_s=lat, usage=j.get("usage") or {}, host=j.get("provider"))
-                last_err = f"HTTP {r.status_code}: {r.text[:300]}"
+                last_err = f"HTTP {r.status_code}: {_no_ids(r.text)[:300]}"
                 if r.status_code in (429, 500, 502, 503, 504):
                     ra = r.headers.get("retry-after")
                     try:

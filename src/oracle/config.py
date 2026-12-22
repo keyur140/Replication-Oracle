@@ -18,6 +18,9 @@ from typing import Any
 from .util import CONFIG_DIR, load_yaml
 
 
+ALL_PASSES = ("main", "t07", "disg")
+
+
 @dataclass
 class ModelSpec:
     id: str
@@ -46,6 +49,12 @@ class ModelSpec:
     @property
     def needs_local_digest(self) -> bool:
         return bool(self.extra.get("local_digest_required"))
+
+    @property
+    def passes(self) -> list[str]:
+        """Which passes the model answers: main, t07 (temperature 0.7) and disg (disguised texts). The primary models
+        answer all three; the robustness models answer the main questions once (Amendment 1)."""
+        return list(self.extra.get("passes", ALL_PASSES))
 
 
 @dataclass

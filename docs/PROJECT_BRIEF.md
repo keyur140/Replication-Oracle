@@ -57,7 +57,7 @@ Test whether silicon-sample forecasts from open-weight language models add infor
 | Several targets from one paper | A one-target-per-study sensitivity analysis is pre-registered |
 | Hosted models change silently | Weights pinned by commit; local models by file digest; drift check at the end |
 | Researcher degrees of freedom | Every rule, seed and threshold is in the locked plan; every decision is logged in `docs/DECISIONS.md`; deviations in `docs/DEVIATIONS.md` |
-| Cost | Local models on free GPU notebooks; hosted models on low-cost APIs through OpenRouter, each at one fixed host (estimate of 2026-12-21: about 12 USD for Llama 3.3 70B and about 14 USD for the two robustness models) |
+| Cost | Local models on free GPU notebooks; hosted models on low-cost APIs through OpenRouter, each at one fixed host (estimate of 2026-12-22: about 20 USD in all, of which about 12 for Llama 3.3 70B and about 8 for the five robustness models) |
 
 ## 7. Outputs
 

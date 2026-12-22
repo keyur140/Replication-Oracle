@@ -34,7 +34,7 @@
 
 ## Collection
 Open-weight language models: three local models (Llama 3.1 8B, OLMo 2 13B and Phi-3 medium
-via Ollama, pinned by registry manifest digest) and hosted models (OpenRouter, Groq, Google AI Studio,
+via Ollama, pinned by registry manifest digest) and hosted models (OpenRouter, one fixed host per model,
 pinned by Hugging Face weights commit); see `docs/MODEL_CARD.md`; settings in config/study.yaml and
 config/models.yaml; one master seed; full provenance in run.json. Every prompt must pass a
 leak scan before it is sent. Forecast sets: primary (temperature 1.0), t07

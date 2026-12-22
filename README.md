@@ -92,21 +92,21 @@ python -m pytest -q tests      # unit tests
 
 ## 2. Add your API keys
 
-Keys (sign up, then create a key). Since 2026-12-18 (D30) the registered set needs Groq and Google AI Studio (free), OpenRouter (paid; estimate of 2026-12-21: about 12 USD for Llama 3.3 70B and about 14 USD for Qwen 2.5 and Mistral Nemo), and Ollama on a GPU for the three local models:
+Keys (sign up, then create a key). Since Amendment 1 (22 December 2026) the registered models need only OpenRouter (paid; estimate for the whole run: about 20 USD, of which about 12 for Llama 3.3 70B and about 8 for the five robustness models) and Ollama on a GPU for the three local models:
 
 | Provider | Get a key | Environment variable |
 |---|---|---|
-| Groq | https://console.groq.com/keys | `GROQ_API_KEY` |
-| OpenRouter (**paid**; Llama 3.3 70B, Qwen 2.5 72B, Mistral Nemo) | https://openrouter.ai/keys | `OPENROUTER_API_KEY` |
+| OpenRouter (**paid**; Llama 3.3 70B and the five robustness models) | https://openrouter.ai/keys | `OPENROUTER_API_KEY` |
+| Groq (not used since Amendment 1) | https://console.groq.com/keys | `GROQ_API_KEY` |
 | Mistral (not used since D30) | https://console.mistral.ai/api-keys | `MISTRAL_API_KEY` |
-| Google AI Studio (Gemma) | https://aistudio.google.com/apikey | `GOOGLE_API_KEY` |
+| Google AI Studio (not used since Amendment 1) | https://aistudio.google.com/apikey | `GOOGLE_API_KEY` |
 | Cerebras (optional) | https://cloud.cerebras.ai | `CEREBRAS_API_KEY` |
 | Hugging Face (optional) | https://huggingface.co/settings/tokens | `HF_TOKEN` |
 | DeepInfra (not used since D30) | https://deepinfra.com/dash/api_keys | `DEEPINFRA_API_KEY` |
 | Together (paid alternative) | https://api.together.ai/settings/api-keys | `TOGETHER_API_KEY` |
 
 Mac/Linux: copy `.env.example` to `.env`, fill it in, then `set -a; source .env; set +a`.
-Windows PowerShell: `$env:GROQ_API_KEY="your-key"` (one line per key).
+Windows PowerShell: `$env:OPENROUTER_API_KEY="your-key"` (one line per key).
 Keys are read from the environment only and are never written to any file.
 
 ## 2b. What is still missing? (run this first, and again before freezing)

@@ -32,6 +32,8 @@
 # Optional per-model switches:
 #   system_role: false   merge the system prompt into the user turn
 #   send_seed: false     drop the `seed` field if a host rejects it
+#   passes: [main]       which passes the model answers (main, t07 = temperature 0.7, disg = disguised
+#                        texts); without this line, all three
 # =====================================================================
 
 providers:
@@ -71,8 +73,10 @@ defaults:
 # TWO REGISTERED MODEL SETS (decided 2026-12-14, PI: "Both sets").
 #   set: primary     older open-weight models with earlier training cutoffs. This is the
 #                    confirmatory analysis. Earlier cutoffs keep more post-cutoff targets eligible.
-#   set: robustness  newer open-weight models on free tiers today. A registered robustness run,
+#   set: robustness  newer open-weight models. A registered robustness run,
 #                    reported next to the primary one, to show the result does not depend on model age.
+#                    Since Amendment 1 all five run on OpenRouter and answer the main questions once
+#                    (passes: [main]); the 0.7 rerun and the disguised rerun are for the primary set.
 # Each set is run, frozen and scored on its own:  --model-set primary (default) | robustness,
 # with its own --run id. The post-cutoff date rule is applied PER MODEL (D27, 2026-12-15): a model is
 # never asked about, or scored on, a target whose results were public on or before its own
@@ -147,6 +151,7 @@ models:
     usd_per_mtok_out: 0.40
     hf_repo: Qwen/Qwen2.5-72B-Instruct
     set: robustness               # moved from primary 2026-12-15 (D20, PI): its late cutoff made most post-cutoff targets ineligible
+    passes: [main]
     revision: "hf:495f39366efef23836d0cfae4fbe635880d2be31"   # Hugging Face weights commit, read 2026-12-18 (last change 2025-01-12). A hosted
     # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
     # Q7 (checked 2026-12-15): the model card (huggingface.co/Qwen/Qwen2.5-72B-Instruct) states no cutoff, so the
@@ -160,6 +165,7 @@ models:
   # have seen text published after its weights were released.
   - id: mistral_open
     set: robustness
+    passes: [main]
     family: mistral
     provider: openrouter            # moved from Mistral's API 2026-12-18 (no Mistral key)
     model_name: mistralai/mistral-nemo             # Apache-2.0 open weights
@@ -215,29 +221,40 @@ models:
 
   - id: gemma_open
     family: google
-    provider: google
-    model_name: gemma-4-31b-it    # changed 2026-12-14: Google AI Studio no longer offers gemma-3-27b-it
-    requests_per_minute: 28
-    requests_per_day: 14000       # approx. Google AI Studio free tier for Gemma
+    provider: openrouter          # Amendment 1 (2026-12-22): moved from Google AI Studio, whose free plan took 69 seconds for one answer
+    model_name: google/gemma-4-31b-it
+    requests_per_minute: 120
+    requests_per_day: 150000
+    # one fixed host; "reasoning" off: the model answers directly, as the primary models do (Google's own service wrote a thinking block first)
+    request_overrides: {provider: {only: ["parasail/fp8"], allow_fallbacks: false}, reasoning: {enabled: false}}
+    host_name: Parasail
+    usd_per_mtok_in: 0.15         # Parasail price on OpenRouter, read 2026-12-22
+    usd_per_mtok_out: 0.40
     hf_repo: google/gemma-4-31b-it
     set: robustness               # newer model (moved to the robustness set 2026-12-14)
+    passes: [main]
     revision: "hf:842da3794eaa0b77d5f08bae87a17459d91ff475"   # Hugging Face weights commit, read 2026-12-18 (last change 2026-07-20). A hosted
     # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
     training_cutoff: "2025-01-31"   # Q7 (checked 2026-12-15): model card huggingface.co/google/gemma-4-31B-it, Training Dataset: "with a cutoff date of January 2025"; month end used
-    send_seed: false              # Gemma 4 on AI Studio rejects the seed field (exploratory run 2026-11-21)
-    system_role: false          # Gemma API rejects system messages; persona goes into the user turn
+    system_role: false          # kept from the first plan (Google's service rejected system messages): the persona goes into the user turn
     enabled: true
 
-  # Robustness set: newer open-weight models offered on Groq's free tier (seen with
-  # list-remote-models on 2026-12-14). Training cutoffs checked on 2026-12-15 (Q7); sources per entry.
+  # Robustness set: two more newer open-weight models, first planned on Groq's free tier. Amendment 1 (2026-12-22): Groq
+  # allows this account 100 questions a day per model (read from the reply headers), and the run needs tens of thousands,
+  # so both moved to OpenRouter with one fixed host each. Training cutoffs checked on 2026-12-15 (Q7); sources per entry.
   - id: qwen38_27b
     family: qwen
-    provider: groq
+    provider: openrouter
     model_name: qwen/qwen3.8-27b
-    requests_per_minute: 28
-    requests_per_day: 14000       # approx.; check console.groq.com/settings/limits
+    requests_per_minute: 120
+    requests_per_day: 150000
+    request_overrides: {provider: {only: ["near-ai/fp8"], allow_fallbacks: false}, reasoning: {enabled: false}}   # answers directly, as it did on Groq
+    host_name: Near AI
+    usd_per_mtok_in: 0.04         # NEAR AI price on OpenRouter, read 2026-12-22
+    usd_per_mtok_out: 1.35
     hf_repo: Qwen/Qwen3.8-27B
     set: robustness
+    passes: [main]
     revision: "hf:37561816e66b5b9153b1b64c10968c18c1e6f4a0"   # Hugging Face weights commit, read 2026-12-18 (last change 2026-11-07). A hosted
     # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
     # Q7 (checked 2026-12-15): the model card states no cutoff, so the weights release date is used (D23 rule):
@@ -247,12 +264,19 @@ models:
 
   - id: gpt_oss_120b
     family: openai-oss
-    provider: groq
+    provider: openrouter
     model_name: openai/gpt-oss-120b
-    requests_per_minute: 28
-    requests_per_day: 14000       # approx.
+    requests_per_minute: 120
+    requests_per_day: 150000
+    request_overrides: {provider: {only: ["coreweave/fp4"], allow_fallbacks: false}}   # fp4 is the format OpenAI released; its reasoning cannot be switched off (default effort, as on Groq)
+    host_name: CoreWeave
+    usd_per_mtok_in: 0.03         # CoreWeave price on OpenRouter, read 2026-12-22
+    usd_per_mtok_out: 0.17
+    budget_template_tokens: 80    # means of 240 control questions, 2026-12-22 (used by `budget` only)
+    budget_answer_tokens: 162
     hf_repo: openai/gpt-oss-120b
     set: robustness
+    passes: [main]
     revision: "hf:b5c939de8f754692c1647ca79fbf85e8c1e70f8a"   # Hugging Face weights commit, read 2026-12-18 (last change 2025-08-26). A hosted
     # provider does not promise this exact commit: each reply stores the provider-reported model id, and drift-check re-asks.
     # Q7 (checked 2026-12-15): OpenAI's model page (developers.openai.com/api/docs/models/gpt-oss-120b) lists a June 2024

@@ -166,11 +166,14 @@ def cmd_budget(args):
     from oracle.targets import model_may_forecast
     cfg = _cfg(args)
     ts = _targets(args)
-    # passes: main run, the 0.7 rerun and the disguised rerun (controls are asked in every pass)
-    mult = 1 if args.no_robustness else 3
+    # passes: main run, the 0.7 rerun and the disguised rerun (controls are asked in every pass); each model lists its own
+
+    def n_passes(m):
+        return 1 if args.no_robustness else len(m.passes)
 
     # Prompt length is measured on the real prompts, not assumed. The two constants come from 1,800 control
-    # calls to Llama 3.3 70B on 2026-12-21; other tokenisers differ by some percent.
+    # calls to Llama 3.3 70B on 2026-12-21; other tokenisers differ by some percent. A model that measurably differs
+    # has its own budget_template_tokens and budget_answer_tokens in config/models.yaml.
     chars_per_token, template_tokens, answer_tokens = 4.575, 25, 12
     from oracle.personas import assign_condition, sample_persona
     from oracle.prompts import build_messages, within_order
@@ -189,11 +192,11 @@ def cmd_budget(args):
     def calls(m):
         # per-model date rule (D27): a model is never asked about a target whose results it may have seen
         ok = [t for t in ts if model_may_forecast(t, m.training_cutoff)]
-        n = {t.id: n_participants(cfg, t) * len(cfg.prompt_styles) * mult * 1.05 for t in ok}   # ~5% parse retries
+        n = {t.id: n_participants(cfg, t) * len(cfg.prompt_styles) * n_passes(m) * 1.05 for t in ok}   # ~5% parse retries
         return int(sum(n.values())) + len(ts), sum(k * tokens[i] for i, k in n.items())   # + probe (every target)
     print(f"Targets+controls: {len(ts)}; styles: {len(cfg.prompt_styles)}; "
-          f"passes: {'main run only' if args.no_robustness else '3 (main, temperature 0.7, disguised)'}")
-    worst, local_days = 0, 0.0
+          f"passes: {'main run only' if args.no_robustness else 'as listed per model (main, t07 = temperature 0.7, disg = disguised)'}")
+    worst, local_days, usd_all = 0, 0.0, 0.0
     for m in cfg.enabled_models():
         per_model_total, tok_in = calls(m)
         skipped = sum(not model_may_forecast(t, m.training_cutoff) for t in ts)
@@ -209,9 +212,14 @@ def cmd_budget(args):
         cost = ""
         pin, pout = m.extra.get("usd_per_mtok_in"), m.extra.get("usd_per_mtok_out")
         if pin is not None:
-            usd = (tok_in * float(pin) + per_model_total * answer_tokens * float(pout or 0)) / 1e6
+            tok_in += per_model_total * (float(m.extra.get("budget_template_tokens", template_tokens)) - template_tokens)
+            tok_out = per_model_total * float(m.extra.get("budget_answer_tokens", answer_tokens))
+            usd = (tok_in * float(pin) + tok_out * float(pout or 0)) / 1e6
+            usd_all += usd
             cost = f"  cost ~${usd:,.2f} ({tok_in / 1e6:,.1f}M prompt tokens)"
-        print(f"  {m.id:16s} calls ~{per_model_total:,}{skip_note}; limit ~{cap:,.0f}/day -> ~{days:,.1f} days{cost}")
+        which = "main" if args.no_robustness else "+".join(m.passes)
+        print(f"  {m.id:16s} {which}: calls ~{per_model_total:,}{skip_note}; limit ~{cap:,.0f}/day -> ~{days:,.1f} days{cost}")
+    print(f"Paid models together: ~${usd_all:,.2f}")
     n_local = sum(m.needs_local_digest for m in cfg.enabled_models())
     note = (f"; the {n_local} local model(s) share one computer, so they run one after another (~{local_days:,.1f} days)"
             if n_local else "")
@@ -247,6 +255,10 @@ def cmd_simulate(args):
     s = simulate(cfg, _tagged_targets(args, tag), rdir, temperature=temp, tag=tag, limit_per_cell=args.limit)
     print(json.dumps(s, indent=1))
     print(f"run folder: {rdir}")
+    n_err = sum(v.get("api_errors", 0) for v in s.values())
+    if n_err:
+        print(f"{n_err} question(s) got no answer because of service errors: run the same command again to ask them")
+        sys.exit(3)
 
 
 def cmd_analyze(args):

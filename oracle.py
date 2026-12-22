@@ -325,15 +325,16 @@ def cmd_verify(args):
 def cmd_score(args):
     from oracle.report import score_report
     from oracle.score import score
-    from oracle.util import read_json
+    from oracle.util import RUNS_DIR, append_jsonl, read_json, utc_now
     from oracle.waves import order
     cfg = _cfg(args)
     if args.stop_date and cfg.model_set != "robustness":
         raise SystemExit("--stop-date is only for the robustness set; the primary series sets its own stop date (D25)")
     fdirs = order([Path(f) for f in args.freeze])
     meta = read_json(fdirs[-1] / "freeze.json")
-    rdir = open_run(meta["run_id"], cfg, "score", vars(args))
-    out = rdir / "scores" / (meta["freeze_id"] if len(fdirs) == 1 else f"waves{len(fdirs)}_{meta['freeze_id']}")
+    out = RUNS_DIR / meta["run_id"] / "scores" / (meta["freeze_id"] if len(fdirs) == 1 else f"waves{len(fdirs)}_{meta['freeze_id']}")
+    append_jsonl(out / "commands.jsonl", {"utc": utc_now(), "command": "score", "args": vars(args)})   # the run is frozen: nothing
+    setup_logging(out / "score.log")                                                                    # is written into its own logs
     res = score(cfg, fdirs if len(fdirs) > 1 else fdirs[0], Path(args.outcomes), _targets(args), out,
                 force=args.force, interim_tests=args.interim_tests, stop_date=args.stop_date)
     _score_crosscheck(cfg, out)

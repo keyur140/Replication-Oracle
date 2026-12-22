@@ -40,6 +40,7 @@ from .config import StudyConfig
 from .guards import scan_messages
 from .personas import assign_condition, sample_persona
 from .prompts import build_messages, within_order
+from .runlog import is_frozen
 from .simulate import responses_path
 from .targets import Target
 from .util import derive_seed, read_jsonl, sha256_text, utc_now, write_json
@@ -272,5 +273,5 @@ def verify_run(cfg: StudyConfig, targets: list[Target], rdir: Path, tag: str = "
     res = {"utc": utc_now(), "run_id": rdir.name, "tag": tag or "primary", "checks": checks,
            "n_checks": len(checks), "n_failed": sum(not c["passed"] for c in checks),
            "all_passed": all(c["passed"] for c in checks)}
-    write_json(rdir / "verification" / f"verify_{tag or 'primary'}.json", res)
+    write_json((rdir / "after_freeze" if is_frozen(rdir) else rdir) / "verification" / f"verify_{tag or 'primary'}.json", res)
     return res

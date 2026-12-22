@@ -9,7 +9,9 @@
 
 runs/<run_id>/
   run.json           environment, config hashes, model list (first command)
-  commands.jsonl     one line per command executed in this run
+  commands.jsonl     one line per command executed in this run, up to its freeze (then it is a frozen file)
+  after_freeze/      commands and verification results from after the freeze
+  scores/<freeze>/   results of `score`, with its own command log
   logs/oracle.log    full log
   responses/...      raw model replies (simulate)
   probe/...          contamination probe replies
@@ -64,12 +66,19 @@ def new_run_id(prefix: str = "run") -> str:
     return f"{prefix}-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:6]}"
 
 
+def is_frozen(rdir: Path) -> bool:
+    """True once a real `freeze` has fingerprinted this run. From then on its files must stay as they are: whatever a
+    later command records goes into after_freeze/, or the freeze would no longer verify and `score` would refuse it."""
+    return any(read_json(p).get("run_id") == rdir.name for p in (ROOT / "registry").glob("freeze-*/freeze.json"))
+
+
 def open_run(run_id: str | None, cfg: StudyConfig, command: str, args: dict) -> Path:
     run_id = run_id or new_run_id()
     rdir = RUNS_DIR / run_id
     rdir.mkdir(parents=True, exist_ok=True)
     (rdir / "logs").mkdir(exist_ok=True)
     meta_path = rdir / "run.json"
+    commands = rdir / "after_freeze" / "commands.jsonl" if is_frozen(rdir) else rdir / "commands.jsonl"
     if not meta_path.exists():
         write_json(meta_path, {
             "run_id": run_id,
@@ -90,9 +99,9 @@ def open_run(run_id: str | None, cfg: StudyConfig, command: str, args: dict) -> 
                 "CONFIG CHANGED since this run started. Original hashes: %s, now: %s. "
                 "Mixing configs inside one run breaks the pre-registration.",
                 meta.get("config_sha256"), now)
-            append_jsonl(rdir / "commands.jsonl", {"utc": utc_now(), "event": "config_changed",
-                                                   "before": meta.get("config_sha256"), "after": now})
-    append_jsonl(rdir / "commands.jsonl", {"utc": utc_now(), "command": command, "args": args})
+            append_jsonl(commands, {"utc": utc_now(), "event": "config_changed",
+                                    "before": meta.get("config_sha256"), "after": now})
+    append_jsonl(commands, {"utc": utc_now(), "command": command, "args": args})
     setup_logging(rdir / "logs" / "oracle.log")
     return rdir
 

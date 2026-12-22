@@ -205,7 +205,9 @@ def probe(cfg: StudyConfig, targets: list[Target], rdir: Path) -> None:
                 continue
             seed = derive_seed(cfg.master_seed, "probe", t.id, model.id)
             c = backend.complete(contamination_messages(t), seed=seed, temperature=0.0,
-                                 top_p=1.0, max_tokens=150)
+                                 top_p=1.0, max_tokens=int(cfg.gen["max_tokens"]))   # room for models that think first
+            if c.error:
+                raise SystemExit(f"probe {t.id}/{model.id}: {c.error}. Run the same command again to continue.")
             knows, status = None, None
             try:
                 import re

@@ -69,6 +69,7 @@ Two registered model sets (decided 2026-12-14): **primary** is the confirmatory 
 | Pilot of Llama 3.3 70B on the ten registered controls (Amendment 1), from the stored raw answers | `python scripts/pilot_tables.py` | `docs/pilot/pilot_hosts_2026-12-21.json` |
 | Load test of the hosts of the five robustness models (Amendment 1); a new run gives that day's times and prices | `python scripts/host_load_test.py --out <file>` (needs `OPENROUTER_API_KEY`) | `docs/pilot/2026-12-22/host_load_test.json` |
 | Collect all replies of one model, in as many sittings as needed | `python scripts/run_queue.py --run wave0-primary --model <model id> --processes 16 --max-hours 8` | `runs/wave0-primary/` |
+| Put the replies of several computers into one run folder | `python scripts/merge_runs.py --run wave0-primary <folder> <folder> ...` | `runs/wave0-primary/` |
 | Exploratory real-model controls run (2026-11-21) | `python scripts/explore_controls.py --models gemma_open --n 60` (ran on Google AI Studio with `GOOGLE_API_KEY`, `max_tokens` 1024 and `send_seed: false`; the settings of that day are in version 1.7.0 and the run notes) | `explore/` |
 
 | Second screen of every approved target (KP26 code route, D21) | `python oracle.py second-screen` (needs internet; downloads the cited OSF files fresh) | `screening/second_screen_<date>.csv`, `.json`, `_sources_<date>.csv` |

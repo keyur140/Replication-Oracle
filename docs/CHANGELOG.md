@@ -12,10 +12,11 @@ KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID https://orci
   - the five robustness models answer the main questions once (`passes: [main]` in `config/models.yaml`); the temperature 0.7 and disguised reruns are for the primary models;
   - the ±10 cap on d also applies when the spread of answers is almost zero;
   - a failed call is asked again later with the same seed, a service error inside a reply is never counted as an answer, and `simulate` stops after 20 service errors in a row;
+  - the memorisation probe allows 1,024 tokens per answer (150 before, too few for a model that thinks first);
   - `budget` counts each model's passes and measures the length of the real prompts.
 - Novelty wording corrected and recent related work cited in the Stage 1 draft and the project brief.
-- New: `scripts/gate_with_20_controls.py` (simulation of the gate with 10 and 20 controls), `scripts/pilot_tables.py` with the raw pilot answers in `docs/pilot/2026-12-21/`, `scripts/host_load_test.py` with its result in `docs/pilot/2026-12-22/`, `scripts/run_queue.py` (collects the replies of one model in as many sittings as needed), `tools/osf_update_registration.py` (adds an amended plan to the OSF registration), `tools/make_wiki.py`, pictures `controls_known_effects.png` and `pilot_usable_controls.png`, and the Kaggle programs in `kaggle/`.
-- 12 new tests (94 pass). No model has been run on a target and no outcome has been entered.
+- New: `scripts/gate_with_20_controls.py` (simulation of the gate with 10 and 20 controls), `scripts/pilot_tables.py` with the raw pilot answers in `docs/pilot/2026-12-21/`, `scripts/host_load_test.py` with its result in `docs/pilot/2026-12-22/`, `scripts/run_queue.py` (collects the replies of one model in as many sittings as needed, then runs its memorisation probe and drift check), `scripts/merge_runs.py` (puts the replies of several computers into one run folder), `tools/osf_update_registration.py` (adds an amended plan to the OSF registration), `tools/make_wiki.py`, pictures `controls_known_effects.png` and `pilot_usable_controls.png`, and the Kaggle programs in `kaggle/`.
+- 13 new tests (95 pass). No model has been run on a target and no outcome has been entered.
 
 ## 1.7.0 (2026-12-18)
 - **Plan-first registration** (D29): `oracle.py lock-plan` writes `registry/PLAN-<utc>/` (MANIFEST.sha256 of every code, config, target, disguise, screening and document file; ROOT_HASH.txt; plan.json; bundle.tar.gz). `oracle.py status` reports MATCHES_PLAN_LOCK or the changed files. The forecast `freeze` refuses if the plan changed since the latest lock and records the plan root hash. `scripts/fill_prereg.py` fills the OSF text from the lock.

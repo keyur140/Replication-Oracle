@@ -15,6 +15,7 @@ status` shows any file that changed. KEYUR SHAILESHKUMAR PATEL · ORCID 0009-000
 | 7 | 2026-12-21 | The cap of ±10 on an effect size also applies when the spread of answers is almost zero | In the pilot, cells in which nearly everyone gave the same number came out at d = 391 and d = 722 | Only cells with almost no spread |
 | 8 | 2026-12-21 | `oracle.py budget` counts every pass and measures the real prompts | It left out the disguised rerun, so the cost quoted for Llama 3.3 70B was wrong | None on results |
 | 9 | 2026-12-22 | A failed call is asked again later with the same seed, an error message inside a reply is never counted as an answer, and a run stops by itself after 20 errors in a row | The code tried the next seed at once and could count a service error as an unreadable answer | None expected: every pilot answer was readable |
+| 9b | 2026-12-22 | The memorisation probe allows 1,024 tokens per answer instead of 150 | gpt-oss-120b thinks first and gave no answer within 150 tokens | The probe works for all nine models |
 | 10 | 2026-12-21 | Novelty wording corrected and recent related work cited (Stage 1 draft, project brief) | "The first prospective test" was too strong; a search found close work from 2026 | None on results |
 
-All ten were made **before any model was asked about a target** and before any outcome was opened. The full reasons, the pilot tables and the list of what did not change are in [`AMENDMENT_1.md`](AMENDMENT_1.md).
+All were made **before any model was asked about a target** and before any outcome was opened. The full reasons, the pilot tables and the list of what did not change are in [`AMENDMENT_1.md`](AMENDMENT_1.md).

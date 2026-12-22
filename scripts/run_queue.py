@@ -13,8 +13,10 @@ config/models.yaml: main, temperature 0.7, disguised texts), with several `oracl
 Every process asks one study in one pass with the registered settings, so nothing about the questions, the seeds or
 the settings differs from one long `simulate` call. It stops by itself after --max-hours and can be started again:
 `simulate` skips every reply that is already stored. It also stops when the service keeps failing (three pieces of
-work in a row, for example because the credit is used up). It only collects raw replies. It never analyses, prints or
-summarises an answer. Writes runs/<run>/queue_<model>.json; "complete": true means nothing is left to ask.
+work in a row, for example because the credit is used up). When nothing is left to ask it also runs the two registered
+checks that need the model itself: the memorisation probe and the drift check (40 stored questions asked again). It only
+collects raw replies. It never analyses, prints or summarises an answer. Writes runs/<run>/queue_<model>.json;
+"complete": true means nothing is left to ask.
 """
 from __future__ import annotations
 
@@ -119,6 +121,13 @@ def main() -> int:
              "stopped_because": None if not queue and not failed else "time limit" if late else "the service kept failing",
              "replies_a_minute": round((sum(now.values()) - before) / (time.time() - t0) * 60, 1),
              "api_errors_logged": errors, "cut_lines_removed": cut, "hours": round((time.time() - t0) / 3600, 2)}
+    if state["complete"]:
+        for check in ("probe", "drift-check"):
+            with open(logs / f"{a.model}__{check}.log", "a") as out:
+                rc = subprocess.run([sys.executable, str(ROOT / "oracle.py"), check, "--run", a.run, "--model-set", spec.model_set,
+                                     "--only-models", a.model, *extra], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT).returncode
+            state[check] = "done" if rc == 0 else "failed: run this command again"
+            state["complete"] = state["complete"] and rc == 0
     write_json(rdir / f"queue_{a.model}.json", state)
     print(json.dumps(state, indent=1), flush=True)
     return 0

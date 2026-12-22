@@ -141,6 +141,33 @@ def test_a_reply_from_another_host_fails_verification(tmp_path):
     assert not layer1_hosts(cfg, t, tmp_path)["passed"]
 
 
+# ------------------------------------------------------ one run, several computers
+def test_replies_of_several_computers_are_merged_and_never_mixed_up(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from merge_runs import merge
+
+    def computer(name, model, lines, commit="c1"):
+        d = tmp_path / name / "wave0"
+        p = d / "responses" / "T1" / model / "minimal.jsonl"
+        p.parent.mkdir(parents=True)
+        p.write_text("".join(f'{{"index": {i}}}\n' for i in range(lines)))
+        (d / "run.json").write_text(json.dumps({"run_id": "wave0", "config_sha256": {"m": "x"}, "environment": {"git_commit": commit}}))
+        (d / "commands.jsonl").write_text("{}\n")
+        return d
+    runs = tmp_path / "runs"
+    n = merge("wave0", [computer("a", "m1", 3), computer("b", "m2", 2)], runs)
+    assert n["copied"] == 2 and (runs / "wave0" / "machines" / "merged_from.json").exists()
+    merge("wave0", [computer("a_later", "m1", 5)], runs)                       # a later session of the same model
+    merge("wave0", [computer("a_again", "m1", 4)], runs)                       # an older copy changes nothing
+    assert len((runs / "wave0/responses/T1/m1/minimal.jsonl").read_text().splitlines()) == 5
+    bad = computer("c", "m1", 6)
+    (bad / "responses/T1/m1/minimal.jsonl").write_text('{"index": 9}\n')
+    with pytest.raises(SystemExit, match="two different files"):
+        merge("wave0", [bad], runs)
+    with pytest.raises(SystemExit, match="code version"):
+        merge("wave0", [computer("d", "m3", 1, commit="c2")], runs)
+
+
 # ------------------------------------------------- the ungated set, end to end
 def test_ungated_set_is_frozen_and_scored_when_no_model_passes(tmp_path, monkeypatch):
     """The mock model sees far fewer than ten controls, so it does not pass: no primary forecast,

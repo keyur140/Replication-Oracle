@@ -43,7 +43,8 @@ CODE_PATTERNS = ["config/*.yaml", "targets/specs/*.yaml", "targets/controls/*.ya
                  "src/oracle/*.py", "oracle.py", "requirements.txt", "requirements.lock",
                  "Dockerfile", "scripts/*.py", "docs/*.md", "README.md"]
 RUN_PATTERNS = ["run.json", "commands.jsonl", "responses/**/*.jsonl", "probe/*.jsonl",
-                "analysis/**/*.csv", "analysis/**/*.json", "verification/*.json", "drift/*.json"]
+                "analysis/**/*.csv", "analysis/**/*.json", "verification/*.json", "drift/*.json",
+                "machines/**/*.json", "machines/**/*.jsonl"]
 
 
 def preflight(cfg: StudyConfig, dry_run: bool, check_local: bool = True) -> list[str]:

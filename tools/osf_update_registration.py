@@ -49,6 +49,8 @@ def main() -> None:
         sys.exit("REFUSED: this is a practice (dry-run) plan lock")
     new = {k: v for k, v in answers(plan / "PREREGISTRATION_FILLED.md").items() if k in FIELDS}
     why = clean(Path(a.why).read_text(encoding="utf-8"))
+    if len(why) > 2048 or "@@" in why:
+        sys.exit(f"REFUSED: the reason has {len(why)} characters (OSF stores at most 2,048) or an unfilled @@ mark")
     rows = call("GET", f"{API}/registrations/{a.registration}/schema_responses/")["data"]
     old = next(r for r in rows if r["attributes"]["reviews_state"] == "approved")["attributes"]["revision_responses"]
     changed = {k: v for k, v in new.items() if old.get(k) != v}

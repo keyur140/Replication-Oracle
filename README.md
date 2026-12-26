@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/keyur140/keyur140/main/assets/kp26-banner.png" alt="KP26 Research Lab — Keyur Patel" width="720"></p> <p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:2a78d6,50:7b3fbf,100:d55e00&height=150&section=header&text=The%20Replication%20Oracle&fontColor=ffffff&fontSize=42&desc=Forecasting%20which%20findings%20replicate%2C%20before%20the%20replication%20reports&descSize=15&descAlignY=72" alt="The Replication Oracle" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2a78d6,50:7b3fbf,100:d55e00&height=150&section=header&text=The%20Replication%20Oracle&fontColor=ffffff&fontSize=42&desc=Forecasting%20which%20findings%20replicate%2C%20before%20the%20replication%20reports&descSize=15&descAlignY=72" alt="The Replication Oracle" width="100%"/>
 </p>
 
 # The Replication Oracle

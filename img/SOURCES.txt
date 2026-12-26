@@ -1,0 +1,5 @@
+Every picture here is drawn by tools/make_visuals.py from the package's own files:
+targets/specs (original effects, first-public dates), config/models.yaml (models, cutoffs, sets),
+config/study.yaml (waves), docs/power_by_target_count_*.csv (power), docs/pilot/*.json (exploratory pilot),
+Explainer pictures (how it works, two locks, silicon sample) hold no results.
+No replication outcome appears in any picture: none has been entered.

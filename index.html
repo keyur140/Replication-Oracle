@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Replication Oracle · live ledger</title><meta name="description" content="Prospective, pre-registered forecasts of which psychology findings will replicate, made by open-weight language models as simulated participants. Every forecast is locked before the answer is known."><style>
+:root{color-scheme:light;--plane:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;
+--ring:rgba(11,11,11,.10);--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#6a4ce2;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;
+--goodtext:#006c10;--chip:#eef4fd;--hero1:#257de0;--hero2:#6a4ce2;--hero3:#f47230}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--plane:#0b0b0b;--surface:#191919;
+--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--s3:#00a888;
+--s4:#9887ef;--goodtext:#53c556;--chip:#1d2633}}
+:root[data-theme="dark"]{color-scheme:dark;--plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;
+--axis:#474747;--ring:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#9887ef;--goodtext:#53c556;--chip:#1d2633}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--plane);
+color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--s1)}header.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2) 60%,var(--hero3));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:clamp(22px,5vw,34px);line-height:1.15}header.hero p{margin:0;opacity:.95;max-width:760px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;
+padding:2px 10px;font-size:12px;margin:0 6px 8px 0}
+main{max-width:980px;margin:0 auto;padding:14px}section.card,div.card{background:var(--surface);border-radius:14px;
+box-shadow:0 0 0 1px var(--ring);padding:16px;margin:14px 0}h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:12px 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 10px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:12px}.tile b{display:block;font-size:30px;line-height:1.1}
+.tile span{color:var(--ink2);font-size:13px}.meter{height:14px;border-radius:7px;background:var(--grid);position:relative;margin:8px 0 4px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--s1)}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink2)}.legend{display:flex;flex-wrap:wrap;gap:12px;
+font-size:13px;color:var(--ink2);margin:6px 0}.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg.chart{max-width:600px;margin:6px auto}svg text{fill:var(--ink2);font-size:11px}svg .lab{fill:var(--ink);font-size:12px}
+.gridl{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}.f1{fill:var(--s1)}.f2{fill:var(--s2)}.f3{fill:var(--s3)}
+.st1{stroke:var(--s1)}.st2{stroke:var(--s2)}.ring{stroke:var(--surface);stroke-width:2}.fgood{fill:var(--good)}.fwarn{fill:var(--warn)}
+.fskip{fill:var(--axis)}.conn{stroke:var(--axis);stroke-width:2}
+details{margin-top:8px}summary{cursor:pointer;color:var(--s1);font-size:14px}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--grid);vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;background:var(--chip);color:var(--ink);margin:2px 4px 2px 0}
+.pill.live{background:#e8f8f3;color:#05624f}.pill.pc{background:#fff1e9;color:#8a3a0c}
+:root[data-theme="dark"] .pill.live,:root[data-theme="dark"] .pill.pc{background:var(--chip);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .pill.live,:root:where(:not([data-theme="light"])) .pill.pc{background:var(--chip);color:var(--ink)}}
+.sealed{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.step{border-radius:12px;padding:12px;color:#fff}
+.step b{display:block;font-size:15px}.step span{font-size:13px;opacity:.95}.status{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--grid)}
+.status:last-child{border-bottom:0}.ic{font-size:18px;line-height:1.2}.expl{display:inline-block;background:var(--warn);color:#0b0b0b;font-weight:700;font-size:11px;
+border-radius:6px;padding:1px 7px;letter-spacing:.04em}#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);
+font-size:12px;padding:6px 8px;border-radius:8px;max-width:280px;display:none;z-index:9}footer{color:var(--ink2);font-size:12px;text-align:center;padding:18px}
+.toggle{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 10px;font-size:12px}
+header.hero{position:relative}
+</style></head>
+<body><header class="hero"><button class="toggle" onclick="toggleTheme()" aria-label="Switch light or dark">◐ theme</button><span class="badge">plan registered on OSF</span><span class="badge">DOI 10.17605/OSF.IO/DZWGQ</span><span class="badge">v1.7.0</span><h1>The Replication Oracle · ledger</h1><p>Can AI “silicon participants” tell which psychology findings will replicate? Every forecast is locked here before the answer is known.</p></header><main>
+<div class="kpis"><div class="tile"><b>19</b><span>hypotheses locked in the ledger</span></div>
+<div class="tile"><b>17</b><span>post-cutoff (human result exists, sealed)</span></div>
+<div class="tile"><b>2</b><span>live (human result not yet known)</span></div>
+<div class="tile"><b>0</b><span>forecasts resolved so far</span></div></div>
+<div class="card"><h2>Registered before any forecast</h2>
+<p class="sub">The plan, code, settings, the 19 targets, their disguised versions and every document were fingerprinted and
+registered on OSF on 2026-12-18 15:43 UTC (approved by the author and public the same day), <b>before any model was run on any target and before any outcome was entered</b>.
+The forecasts will be locked and registered the same way (step 2) before the human results are compared.</p>
+<table><tr><th>OSF registration</th><td class="num"><a href="https://osf.io/dzwgq/">https://osf.io/dzwgq/</a></td></tr>
+<tr><th>DOI</th><td class="num"><a href="https://doi.org/10.17605/OSF.IO/DZWGQ">10.17605/OSF.IO/DZWGQ</a></td></tr>
+<tr><th>Plan lock</th><td class="num mono">PLAN-20261218T153402Z · 158 files</td></tr>
+<tr><th>Root hash</th><td class="num mono" style="word-break:break-all">1ad976f6e57514103912ef781518deb89a091743ac4cdc8c8e688bb646d78b3f</td></tr>
+<tr><th>Code and files</th><td class="num"><a href="https://github.com/keyur140/Replication-Oracle">GitHub</a> · <a href="https://github.com/keyur140/Replication-Oracle/wiki">wiki</a> ·
+<a href="https://github.com/keyur140/Replication-Oracle/blob/main/OSF_REGISTRATION.md">registration record</a></td></tr></table></div>
+<div class="card"><h2>The study in pictures</h2><p class="sub">Drawn from the package's own files by tools/make_visuals.py.
+No replication outcome appears in any picture: none has been entered.</p><figure style="margin:0 0 14px"><img src="img/how_it_works.png" alt="How it works, in eight steps" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--axis)"><figcaption class="sub">How it works, in eight steps</figcaption></figure><figure style="margin:0 0 14px"><img src="img/two_locks.png" alt="Two locks, both before any outcome" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--axis)"><figcaption class="sub">Two locks, both before any outcome</figcaption></figure><figure style="margin:0 0 14px"><img src="img/key_numbers.png" alt="Key numbers" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--axis)"><figcaption class="sub">Key numbers</figcaption></figure><details><summary><b>More pictures: silicon sample, timeline, models, date rule, targets, power</b></summary><figure style="margin:0 0 14px"><img src="img/silicon_sample.png" alt="What a silicon sample is" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--axis)"><figcaption class="sub">What a silicon sample is</figcaption></figure><figure style="margin:0 0 14px"><img src="img/timeline.png" alt="Why the models cannot have seen the answers" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--axis)"><figcaption class="sub">Why the models cannot have seen the answers</figcaption></figure><figure style="margin:0 0 14px"><img src="img/models_and_cutoffs.png" alt="Training cutoff of each model" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--axis)"><figcaption class="sub">Training cutoff of each model</figcaption></figure><figure style="margin:0 0 14px"><img src="img/date_rule_matrix.png" alt="Who may forecast what" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--axis)"><figcaption class="sub">Who may forecast what</figcaption></figure><figure style="margin:0 0 14px"><img src="img/targets_original_effects.png" alt="The 19 targets (original effects only)" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--axis)"><figcaption class="sub">The 19 targets (original effects only)</figcaption></figure><figure style="margin:0 0 14px"><img src="img/power_by_targets.png" alt="Planned power of the main test" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--axis)"><figcaption class="sub">Planned power of the main test</figcaption></figure></details></div>
+<div class="card"><h2>Read more (PDF)</h2><table><tr><th><a href="pdf/Introduction.pdf">Introduction</a></th><td class="num">Easy words first, then details</td></tr><tr><th><a href="pdf/Project_Brief.pdf">Project Brief</a></th><td class="num">One-page overview</td></tr><tr><th><a href="pdf/Impact.pdf">Impact</a></th><td class="num">Why it could matter</td></tr><tr><th><a href="pdf/Model_Card.pdf">Model Card</a></th><td class="num">The nine models</td></tr><tr><th><a href="pdf/Data_Card.pdf">Data Card</a></th><td class="num">The data the study makes</td></tr><tr><th><a href="pdf/Protocol.pdf">Protocol</a></th><td class="num">The full rules</td></tr><tr><th><a href="pdf/Decisions.pdf">Decisions</a></th><td class="num">Every decision and who made it</td></tr><tr><th><a href="pdf/Reproduce.pdf">Reproduce</a></th><td class="num">How to re-run it</td></tr></table></div><div class="card"><h2>How to read this ledger</h2><p class="sub">Each card is one prediction the study will make. The AI forecast is
+<b>sealed</b>: it has not been run, and it will be run only after every card is frozen and registered. Then each card shows the
+forecast, the human replication result and whether the forecast was right. The fingerprint lets anyone check that a card was
+not changed after the freeze.</p>
+<div class="legend"><span>🔒 sealed</span><span>⏳ running</span><span>✓ hit</span><span>✗ miss</span></div>
+<input id="q" type="search" placeholder="Search a study or idea…" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);font-size:15px" oninput="filt()">
+<div style="margin-top:8px"><button onclick="arm='all';filt()" class="pill">All</button><button onclick="arm='post_cutoff';filt()" class="pill pc">Post-cutoff</button><button onclick="arm='live';filt()" class="pill live">Live</button></div></div>
+<div class="card target" data-arm="live" data-q="gray &amp; wegner (2009) study 3a, responsibility joshua, the man who is less sensitive to pain, is held more responsible than matthew (mean above the &#x27;can&#x27;t decide&#x27; midpoint).">
+<h3>Gray &amp; Wegner (2009) · Study 3a, responsibility</h3><span class="pill live">live: no human results public yet</span><span class="pill">one_sample · likert</span>
+<p><b>Hypothesis.</b> Joshua, the man who is less sensitive to pain, is held more responsible than Matthew (mean above the &#x27;Can&#x27;t Decide&#x27; midpoint).</p>
+<table><tr><th>Original study</th><td class="num">d = 0.430 · N = 78</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">⏳ running</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">5 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">LIVE_CORE_GrayWegner2009_S3a_responsibility.yaml<br>SHA-256 87e0e4a29092d96f6447646d3d0e4350ac14299e7d1f86aadd6f0695dd5a0bfb</p>
+<p class="sub">one-sample t-test against the scale midpoint (4 on a 1 to 7 scale) · <a href="https://doi.org/10.1037/a0013748">original article</a> · <a href="https://osf.io/txjbv">replication project</a></p></details></div><div class="card target" data-arm="live" data-q="gray &amp; wegner (2009) study 4a, pain juan is rated as feeling more pain when he led a neutral action than when he led a moral transgression.">
+<h3>Gray &amp; Wegner (2009) · Study 4a, pain</h3><span class="pill live">live: no human results public yet</span><span class="pill">between · likert</span>
+<p><b>Hypothesis.</b> Juan is rated as feeling more pain when he led a neutral action than when he led a moral transgression.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.440 · N = 103</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">⏳ running</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">5 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">LIVE_CORE_GrayWegner2009_S4a_pain.yaml<br>SHA-256 e59afbf261a0b7f3346e5d831efc3f172854e0c5887d7d3d18eec2ae06ca9231</p>
+<p class="sub">between-subjects effect of condition on perceived patiency (pain), F(1, 101) · <a href="https://doi.org/10.1037/a0013748">original article</a> · <a href="https://osf.io/txjbv">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="arkes (1996) study 2, tax rebate more participants are willing to buy the new package when the old program earns a rebate than when it is simply worthless.">
+<h3>Arkes (1996) · Study 2, tax rebate</h3><span class="pill pc">post-cutoff: human results public since 2024-06-04, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants are willing to buy the new package when the old program earns a rebate than when it is simply worthless.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.851 · N = 55</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_Arkes1996_S2_tax_rebate.yaml<br>SHA-256 aae6789ba6dc4b5d8c7316dca7e96d89950d4af5cb8048da7e521a938573a1ee</p>
+<p class="sub">chi-square test of independence, chi2(1) = 5.03 · <a href="https://doi.org/10.1002/(SICI)1099-0771(199609)9:3&lt;213::AID-BDM230&gt;3.0.CO;2-1">original article</a> · <a href="https://osf.io/gf8rc">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="arkes (1996) study 3, tent more participants keep investing in the tent project when abandoning means selling for scrap than when a roofer can use the material.">
+<h3>Arkes (1996) · Study 3, tent</h3><span class="pill pc">post-cutoff: human results public since 2024-06-04, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants keep investing in the tent project when abandoning means selling for scrap than when a roofer can use the material.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.571 · N = 55</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_Arkes1996_S3_tent.yaml<br>SHA-256 af5e39787f38119f328a524f7bde19c91ef9ede53a0ef3e514e14b2a3bdfda73</p>
+<p class="sub">chi-square test of independence, chi2(1) = 4.15 as reported (internally inconsistent counts; see effect_conversion_note) · <a href="https://doi.org/10.1002/(SICI)1099-0771(199609)9:3&lt;213::AID-BDM230&gt;3.0.CO;2-1">original article</a> · <a href="https://osf.io/gf8rc">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="arkes et al. (1994) study 1, spend preference preference for buying the phone is stronger when the money was won in a giveaway than when it was earned through overtime.">
+<h3>Arkes et al. (1994) · Study 1, spend preference</h3><span class="pill pc">post-cutoff: human results public since 2025-05-26, not opened by us</span><span class="pill">between · likert</span>
+<p><b>Hypothesis.</b> Preference for buying the phone is stronger when the money was won in a giveaway than when it was earned through overtime.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.623 · N = 93</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">7 pass · 0 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_Arkes1994_S1_spend_preference.yaml<br>SHA-256 2c96498697b5f81dee2d12960a5deb21ecd6e0aa287392dc405880101896fa28</p>
+<p class="sub">independent-samples t-test, t(91) = 2.97 · <a href="https://doi.org/10.1006/obhd.1994.1063">original article</a> · <a href="https://osf.io/x78wh">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="arkes et al. (1994) study 2, invest more participants choose to invest when the money is a tax rebate than when it is their own savings.">
+<h3>Arkes et al. (1994) · Study 2, invest</h3><span class="pill pc">post-cutoff: human results public since 2025-05-26, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants choose to invest when the money is a tax rebate than when it is their own savings.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.552 · N = 92</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 0 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_Arkes1994_S2_invest.yaml<br>SHA-256 011c166a7e44fafeb9819dac3ffeacd9970902e6923d0ce3bb904062de1f55ad</p>
+<p class="sub">chi-square test of independence, chi2(1, N = 92) = 5.00 · <a href="https://doi.org/10.1006/obhd.1994.1063">original article</a> · <a href="https://osf.io/x78wh">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="fox &amp; rottenstreich (2003) study 1b, weekday higher probability estimates for the weekday event under the class (seven-day) framing than under the case (weekday versus weekend) framing.">
+<h3>Fox &amp; Rottenstreich (2003) · Study 1b, weekday</h3><span class="pill pc">post-cutoff: human results public since 2024-06-29, not opened by us</span><span class="pill">between · numeric</span>
+<p><b>Hypothesis.</b> Higher probability estimates for the weekday event under the class (seven-day) framing than under the case (weekday versus weekend) framing.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.850 · N = 42</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">7 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_FoxRottenstreich2003_S1b_weekday.yaml<br>SHA-256 c9d290b7ba19dcec9003b3a179af4447371c486629f33d06ca234d07a45f0a06</p>
+<p class="sub">Welch&#x27;s t-test, t(22) = 2.75 · <a href="https://doi.org/10.1111/1467-9280.02431">original article</a> · <a href="https://osf.io/g9czs">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="fox &amp; rottenstreich (2003) study 4, ibm bet more participants take the $50 bet on ibm under the case framing than under the class framing.">
+<h3>Fox &amp; Rottenstreich (2003) · Study 4, IBM bet</h3><span class="pill pc">post-cutoff: human results public since 2024-06-29, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants take the $50 bet on IBM under the case framing than under the class framing.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.329 · N = 144</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">7 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_FoxRottenstreich2003_S4_ibm_bet.yaml<br>SHA-256 e76c70aa81ca8e742992258f2d701b93905cad27b14b1782631ac588b889aa43</p>
+<p class="sub">two-proportion z test, z = 1.95 · <a href="https://doi.org/10.1111/1467-9280.02431">original article</a> · <a href="https://osf.io/g9czs">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="mckenzie et al. (2006) study 2, ought more participants infer that the policy makers think people ought to be donors when the default is &#x27;organ donor&#x27; than when it is &#x27;not an organ donor&#x27;.">
+<h3>McKenzie et al. (2006) · Study 2, ought</h3><span class="pill pc">post-cutoff: human results public since 2025-12-17, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants infer that the policy makers think people ought to be donors when the default is &#x27;organ donor&#x27; than when it is &#x27;not an organ donor&#x27;.</p>
+<table><tr><th>Original study</th><td class="num">d = 2.249 · N = 103</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_McKenzie2006_S2_ought.yaml<br>SHA-256 64cf0465cc8790392b85d87974b91f93b915c49e0bbfa64be5d73b599ae1b1c3</p>
+<p class="sub">chi-square test of independence, 2 conditions x 3 answers, chi2(2, N = 103) = 62.2 · <a href="https://doi.org/10.1111/j.1467-9280.2006.01721.x">original article</a> · <a href="https://osf.io/p9qb4">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="mckenzie et al. (2006) study 2, willing more participants infer that the policy makers are willing to be donors when the default is &#x27;organ donor&#x27; than when it is &#x27;not an organ donor&#x27;.">
+<h3>McKenzie et al. (2006) · Study 2, willing</h3><span class="pill pc">post-cutoff: human results public since 2025-12-17, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants infer that the policy makers are willing to be donors when the default is &#x27;organ donor&#x27; than when it is &#x27;not an organ donor&#x27;.</p>
+<table><tr><th>Original study</th><td class="num">d = 2.502 · N = 103</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_McKenzie2006_S2_willing.yaml<br>SHA-256 4acc97bd734478828aa3ee1edf66e9b95f6166f8770560c7ed8ce4fad52a3b00</p>
+<p class="sub">chi-square test of independence, 2 conditions x 3 answers, chi2(2, N = 103) = 51.4 · <a href="https://doi.org/10.1111/j.1467-9280.2006.01721.x">original article</a> · <a href="https://osf.io/p9qb4">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="mckenzie et al. (2006) study 3, hr enrolled more participants infer that the hr staff are enrolled when enrollment is the default than when non-enrollment is the default.">
+<h3>McKenzie et al. (2006) · Study 3, HR enrolled</h3><span class="pill pc">post-cutoff: human results public since 2025-12-17, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants infer that the HR staff are enrolled when enrollment is the default than when non-enrollment is the default.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.664 · N = 70</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_McKenzie2006_S3_hr_enrolled.yaml<br>SHA-256 50313ade261a8b190127556eec752b1e5383479948b9cc6ecdeb3f5b900d2b7e</p>
+<p class="sub">chi-square test of independence, 2 conditions x 3 answers, chi2(2, N = 70) = 6.1 · <a href="https://doi.org/10.1111/j.1467-9280.2006.01721.x">original article</a> · <a href="https://osf.io/p9qb4">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="mckenzie et al. (2006) study 3, hr ought more participants infer that the hr staff think employees ought to enroll when enrollment is the default than when non-enrollment is the default.">
+<h3>McKenzie et al. (2006) · Study 3, HR ought</h3><span class="pill pc">post-cutoff: human results public since 2025-12-17, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants infer that the HR staff think employees ought to enroll when enrollment is the default than when non-enrollment is the default.</p>
+<table><tr><th>Original study</th><td class="num">d = 2.675 · N = 70</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_McKenzie2006_S3_hr_ought.yaml<br>SHA-256 cfe9ed595a57be740e21341ec788a2845859184e194e7e6123f6d3df4a503fa4</p>
+<p class="sub">chi-square test of independence, 2 conditions x 3 answers, chi2(2, N = 70) = 48.2 · <a href="https://doi.org/10.1111/j.1467-9280.2006.01721.x">original article</a> · <a href="https://osf.io/p9qb4">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="mckenzie et al. (2006) study 3, hr want more participants infer that the hr staff think employees want to be enrolled when enrollment is the default than when non-enrollment is the default.">
+<h3>McKenzie et al. (2006) · Study 3, HR want</h3><span class="pill pc">post-cutoff: human results public since 2025-12-17, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants infer that the HR staff think employees want to be enrolled when enrollment is the default than when non-enrollment is the default.</p>
+<table><tr><th>Original study</th><td class="num">d = 1.893 · N = 70</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_McKenzie2006_S3_hr_want.yaml<br>SHA-256 5375b61af6ebf1b6e8f684357a0c6d5f5a6ecb7318d97077b810a0343f5a9143</p>
+<p class="sub">chi-square test of independence, 2 conditions x 3 answers, chi2(2, N = 70) = 39.7 · <a href="https://doi.org/10.1111/j.1467-9280.2006.01721.x">original article</a> · <a href="https://osf.io/p9qb4">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="mckenzie et al. (2006) study 3, more enrolled more participants answer that more employees will be enrolled when enrollment is the default than when non-enrollment is the default.">
+<h3>McKenzie et al. (2006) · Study 3, more enrolled</h3><span class="pill pc">post-cutoff: human results public since 2025-12-17, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants answer that more employees will be enrolled when enrollment is the default than when non-enrollment is the default.</p>
+<table><tr><th>Original study</th><td class="num">d = 2.932 · N = 70</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_McKenzie2006_S3_more_enrolled.yaml<br>SHA-256 76b3676f09fb146d6aee0063e6e6f8cd5503da60f8fdeba5056620f3b43d4bce</p>
+<p class="sub">chi-square test of independence, 2 conditions x 3 answers, chi2(2, N = 70) = 52.6 · <a href="https://doi.org/10.1111/j.1467-9280.2006.01721.x">original article</a> · <a href="https://osf.io/p9qb4">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="mckenzie et al. (2006) study 3, self enrolled more participants answer that they would be more likely to be enrolled when enrollment is the default than when non-enrollment is the default.">
+<h3>McKenzie et al. (2006) · Study 3, self enrolled</h3><span class="pill pc">post-cutoff: human results public since 2025-12-17, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants answer that they would be more likely to be enrolled when enrollment is the default than when non-enrollment is the default.</p>
+<table><tr><th>Original study</th><td class="num">d = 1.493 · N = 70</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_McKenzie2006_S3_self_enrolled.yaml<br>SHA-256 8bb204c32d5932ba6a1a918d1bfd2ae460af90516448146d2cf7a5a3aaee5f8e</p>
+<p class="sub">chi-square test of independence, 2 conditions x 3 answers, chi2(2, N = 70) = 29.3 · <a href="https://doi.org/10.1111/j.1467-9280.2006.01721.x">original article</a> · <a href="https://osf.io/p9qb4">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="norton et al. (2007) study 1b, know more more than half answer that they like a new person more when they know more about that person.">
+<h3>Norton et al. (2007) · Study 1b, know more</h3><span class="pill pc">post-cutoff: human results public since 2024-11-19, not opened by us</span><span class="pill">one_sample · choice</span>
+<p><b>Hypothesis.</b> More than half answer that they like a new person more when they know more about that person.</p>
+<table><tr><th>Original study</th><td class="num">d = 1.086 · N = 49</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">8 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_Norton2007_S1b_know_more.yaml<br>SHA-256 c4d954b4dd0626ef2beb6d44d250600647f0ddeb85779d23d9b97f293ff19126</p>
+<p class="sub">chi-square goodness of fit against an even split, chi2(1, N = 49) = 27.94 · <a href="https://doi.org/10.1037/0022-3514.92.1.97">original article</a> · <a href="https://osf.io/j6tqr">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="olivola &amp; shafir (2013) experiment 4, donation higher donations for the five-mile run than for the picnic.">
+<h3>Olivola &amp; Shafir (2013) · Experiment 4, donation</h3><span class="pill pc">post-cutoff: human results public since 2024-05-03, not opened by us</span><span class="pill">between · numeric</span>
+<p><b>Hypothesis.</b> Higher donations for the five-mile run than for the picnic.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.609 · N = 359</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">7 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_OlivolaShafir2013_E4_donation.yaml<br>SHA-256 89ac71716bc2278e211843005fa55a296e32d023ed3bb4b0e0b4378f0e3f36b6</p>
+<p class="sub">Welch&#x27;s t-test, t(224.61) = 4.56 · <a href="https://doi.org/10.1002/bdm.767">original article</a> · <a href="https://osf.io/yu25a">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="read et al. (1999) study 5, joint bets more participants take the first bet when all five bets are decided together than when only the first bet is decided today.">
+<h3>Read et al. (1999) · Study 5, joint bets</h3><span class="pill pc">post-cutoff: human results public since 2024-05-02, not opened by us</span><span class="pill">between · choice</span>
+<p><b>Hypothesis.</b> More participants take the first bet when all five bets are decided together than when only the first bet is decided today.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.363 · N = 143</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">7 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_Read1999_S5_joint_bets.yaml<br>SHA-256 5c9c0f43bafa15763837d4e12285dfc215c504f671e55607f4c5bcd2954ac780</p>
+<p class="sub">chi-square test of independence, chi2(1, N = 143) = 4.57 · <a href="https://doi.org/10.1023/A:1007879411489">original article</a> · <a href="https://osf.io/vdqek">replication project</a></p></details></div><div class="card target" data-arm="post_cutoff" data-q="tsang (2006) study 3, gratitude higher gratitude in the benevolent condition than in the ambiguous condition.">
+<h3>Tsang (2006) · Study 3, gratitude</h3><span class="pill pc">post-cutoff: human results public since 2024-05-16, not opened by us</span><span class="pill">between · likert</span>
+<p><b>Hypothesis.</b> Higher gratitude in the benevolent condition than in the ambiguous condition.</p>
+<table><tr><th>Original study</th><td class="num">d = 0.642 · N = 86</td></tr>
+<tr><th>Silicon forecast</th><td class="num"><span class="sealed">🔒 sealed, not yet run</span></td></tr>
+<tr><th>Human replication</th><td class="num"><span class="sealed">🔒 sealed for this study</span></td></tr>
+<tr><th>Hit or miss</th><td class="num">pending</td></tr>
+<tr><th>Second screen</th><td class="num">7 pass · 1 warn · 0 fail</td></tr></table>
+<details><summary>Lock fingerprint and sources</summary><p class="mono">PC_CORE_Tsang2006_S3_gratitude.yaml<br>SHA-256 fd528258b44e43f7e1562e763bb9ff98cf043e1f463d734f34734de602bf6eb8</p>
+<p class="sub">Welch&#x27;s t-test, t(41.63) = 2.07 (benevolent vs ambiguous) · <a href="https://doi.org/10.1007/s11031-006-9031-z">original article</a> · <a href="https://osf.io/ghfy4">replication project</a></p></details></div>
+<div class="card"><h2>Waves</h2><p class="sub">Targets are locked in waves (decision D25). The main test runs once,
+when 60 targets count or on 2028-12-31, whichever is earlier; outcomes that arrive later are shown as labelled updates.</p>
+<div class="meter" aria-label="19 of 60"><i style="width:31.7%"></i></div>
+<table><tr><th>Wave 0</th><td class="num">19 targets · plan locked and registered; forecasts not yet run</td></tr>
+<tr><th>Main test</th><td class="num">at 60 counted targets or 2028-12-31</td></tr></table></div>
+<div class="card"><h2>Track record</h2><p class="sub">Nothing resolved yet. Scores appear here only after the freeze:
+Brier score, hit rate and calibration of the forecasts against the human replications.</p>
+<table><tr><th>Forecasts frozen</th><td class="num">0</td></tr><tr><th>Resolved</th><td class="num">0</td></tr>
+<tr><th>Brier score</th><td class="num">not yet</td></tr></table></div>
+<div class="card"><span class="expl">EXPLORATORY</span><h2>Pilot on known-answer controls</h2>
+<p class="sub">Gemma 4 (31B), 2,160 answers, 2026-11-21. Controls only, never targets. Nine of twelve controls used draft wording
+(marked *) that has since been replaced by the verbatim Many Labs 1 text, so this pilot is not part of the registered study.</p>
+<div class="legend"><span><i class="sw f1" style="background:var(--s1)"></i>human effect (Many Labs 1)</span>
+<span><i class="sw" style="background:var(--s2)"></i>silicon effect (pilot)</span></div><svg class="chart" viewBox="0 0 400 428" role="img" aria-label="Exploratory pilot: human versus silicon effect per control"><line class="gridl" x1="10.0" x2="10.0" y1="16" y2="410"/><text x="10.0" y="423" text-anchor="middle">-1</text><line class="gridl" x1="63.7" x2="63.7" y1="16" y2="410"/><text x="63.7" y="423" text-anchor="middle">-0.5</text><line class="axis" x1="117.4" x2="117.4" y1="16" y2="410"/><text x="117.4" y="423" text-anchor="middle">0</text><line class="gridl" x1="171.1" x2="171.1" y1="16" y2="410"/><text x="171.1" y="423" text-anchor="middle">0.5</text><line class="gridl" x1="224.9" x2="224.9" y1="16" y2="410"/><text x="224.9" y="423" text-anchor="middle">1</text><line class="gridl" x1="278.6" x2="278.6" y1="16" y2="410"/><text x="278.6" y="423" text-anchor="middle">1.5</text><line class="gridl" x1="332.3" x2="332.3" y1="16" y2="410"/><text x="332.3" y="423" text-anchor="middle">2</text><line class="gridl" x1="386.0" x2="386.0" y1="16" y2="410"/><text x="386.0" y="423" text-anchor="middle">2.5</text><text x="386" y="12" text-anchor="end">Cohen's d →</text><text x="12" y="35.0" class="lab">placebo</text><line x1="117.4" x2="91.4" y1="44.0" y2="44.0" class="conn"/><circle cx="117.4" cy="44.0" r="5.5" class="f1 ring" data-tip="placebo: human d 0.0 (Many Labs 1), silicon d -0.24 (Gemma 4, exploratory)"/><rect x="85.9" y="38.5" width="11" height="11" rx="2" class="f2 ring" data-tip="placebo: human d 0.0 (Many Labs 1), silicon d -0.24 (Gemma 4, exploratory)"/><rect x="10" y="24.0" width="376" height="32" fill="transparent" data-tip="placebo: human d 0.0 (Many Labs 1), silicon d -0.24 (Gemma 4, exploratory)"/><text x="12" y="67.0" class="lab">currency priming *</text><line x1="119.6" x2="59.6" y1="76.0" y2="76.0" class="conn"/><circle cx="119.6" cy="76.0" r="5.5" class="f1 ring" data-tip="currency priming (draft wording): human d 0.02 (Many Labs 1), silicon d -0.54 (Gemma 4, exploratory)"/><rect x="54.1" y="70.5" width="11" height="11" rx="2" class="f2 ring" data-tip="currency priming (draft wording): human d 0.02 (Many Labs 1), silicon d -0.54 (Gemma 4, exploratory)"/><rect x="10" y="56.0" width="376" height="32" fill="transparent" data-tip="currency priming (draft wording): human d 0.02 (Many Labs 1), silicon d -0.54 (Gemma 4, exploratory)"/><text x="12" y="99.0" class="lab">flag priming *</text><line x1="120.7" x2="108.9" y1="108.0" y2="108.0" class="conn"/><circle cx="120.7" cy="108.0" r="5.5" class="f1 ring" data-tip="flag priming (draft wording): human d 0.03 (Many Labs 1), silicon d -0.08 (Gemma 4, exploratory)"/><rect x="103.4" y="102.5" width="11" height="11" rx="2" class="f2 ring" data-tip="flag priming (draft wording): human d 0.03 (Many Labs 1), silicon d -0.08 (Gemma 4, exploratory)"/><rect x="10" y="88.0" width="376" height="32" fill="transparent" data-tip="flag priming (draft wording): human d 0.03 (Many Labs 1), silicon d -0.08 (Gemma 4, exploratory)"/><text x="12" y="131.0" class="lab">imagined contact *</text><line x1="131.4" x2="123.0" y1="140.0" y2="140.0" class="conn"/><circle cx="131.4" cy="140.0" r="5.5" class="f1 ring" data-tip="imagined contact (draft wording): human d 0.13 (Many Labs 1), silicon d 0.05 (Gemma 4, exploratory)"/><rect x="117.5" y="134.5" width="11" height="11" rx="2" class="f2 ring" data-tip="imagined contact (draft wording): human d 0.13 (Many Labs 1), silicon d 0.05 (Gemma 4, exploratory)"/><rect x="10" y="120.0" width="376" height="32" fill="transparent" data-tip="imagined contact (draft wording): human d 0.13 (Many Labs 1), silicon d 0.05 (Gemma 4, exploratory)"/><text x="12" y="163.0" class="lab">sunk cost</text><line x1="146.4" x2="263.4" y1="172.0" y2="172.0" class="conn"/><circle cx="146.4" cy="172.0" r="5.5" class="f1 ring" data-tip="sunk cost: human d 0.27 (Many Labs 1), silicon d 1.36 (Gemma 4, exploratory)"/><rect x="257.9" y="166.5" width="11" height="11" rx="2" class="f2 ring" data-tip="sunk cost: human d 0.27 (Many Labs 1), silicon d 1.36 (Gemma 4, exploratory)"/><rect x="10" y="152.0" width="376" height="32" fill="transparent" data-tip="sunk cost: human d 0.27 (Many Labs 1), silicon d 1.36 (Gemma 4, exploratory)"/><text x="12" y="195.0" class="lab">reciprocity *</text><line x1="149.7" x2="255.9" y1="204.0" y2="204.0" class="conn"/><circle cx="149.7" cy="204.0" r="5.5" class="f1 ring" data-tip="reciprocity (draft wording): human d 0.3 (Many Labs 1), silicon d 1.29 (Gemma 4, exploratory)"/><rect x="250.4" y="198.5" width="11" height="11" rx="2" class="f2 ring" data-tip="reciprocity (draft wording): human d 0.3 (Many Labs 1), silicon d 1.29 (Gemma 4, exploratory)"/><rect x="10" y="184.0" width="376" height="32" fill="transparent" data-tip="reciprocity (draft wording): human d 0.3 (Many Labs 1), silicon d 1.29 (Gemma 4, exploratory)"/><text x="12" y="227.0" class="lab">quote attribution *</text><line x1="151.8" x2="95.6" y1="236.0" y2="236.0" class="conn"/><circle cx="151.8" cy="236.0" r="5.5" class="f1 ring" data-tip="quote attribution (draft wording): human d 0.32 (Many Labs 1), silicon d -0.20 (Gemma 4, exploratory)"/><rect x="90.1" y="230.5" width="11" height="11" rx="2" class="f2 ring" data-tip="quote attribution (draft wording): human d 0.32 (Many Labs 1), silicon d -0.20 (Gemma 4, exploratory)"/><rect x="10" y="216.0" width="376" height="32" fill="transparent" data-tip="quote attribution (draft wording): human d 0.32 (Many Labs 1), silicon d -0.20 (Gemma 4, exploratory)"/><text x="12" y="259.0" class="lab">category scales *</text><line x1="170.1" x2="136.9" y1="268.0" y2="268.0" class="conn"/><circle cx="170.1" cy="268.0" r="5.5" class="f1 ring" data-tip="category scales (draft wording): human d 0.49 (Many Labs 1), silicon d 0.18 (Gemma 4, exploratory)"/><rect x="131.4" y="262.5" width="11" height="11" rx="2" class="f2 ring" data-tip="category scales (draft wording): human d 0.49 (Many Labs 1), silicon d 0.18 (Gemma 4, exploratory)"/><rect x="10" y="248.0" width="376" height="32" fill="transparent" data-tip="category scales (draft wording): human d 0.49 (Many Labs 1), silicon d 0.18 (Gemma 4, exploratory)"/><text x="12" y="291.0" class="lab">asian disease</text><circle cx="181.9" cy="300.0" r="5.5" class="f1 ring" data-tip="asian disease: human d 0.6"/><text x="191.9" y="304.0" style="fill:var(--ink)">silicon answers collapsed: no d</text><text x="12" y="323.0" class="lab">gamblers fallacy *</text><line x1="183.0" x2="317.4" y1="332.0" y2="332.0" class="conn"/><circle cx="183.0" cy="332.0" r="5.5" class="f1 ring" data-tip="gamblers fallacy (draft wording): human d 0.61 (Many Labs 1), silicon d 1.86 (Gemma 4, exploratory)"/><rect x="311.9" y="326.5" width="11" height="11" rx="2" class="f2 ring" data-tip="gamblers fallacy (draft wording): human d 0.61 (Many Labs 1), silicon d 1.86 (Gemma 4, exploratory)"/><rect x="10" y="312.0" width="376" height="32" fill="transparent" data-tip="gamblers fallacy (draft wording): human d 0.61 (Many Labs 1), silicon d 1.86 (Gemma 4, exploratory)"/><text x="12" y="355.0" class="lab">allowed forbidden *</text><line x1="328.0" x2="222.0" y1="364.0" y2="364.0" class="conn"/><circle cx="328.0" cy="364.0" r="5.5" class="f1 ring" data-tip="allowed forbidden (draft wording): human d 1.96 (Many Labs 1), silicon d 0.97 (Gemma 4, exploratory)"/><rect x="216.5" y="358.5" width="11" height="11" rx="2" class="f2 ring" data-tip="allowed forbidden (draft wording): human d 1.96 (Many Labs 1), silicon d 0.97 (Gemma 4, exploratory)"/><rect x="10" y="344.0" width="376" height="32" fill="transparent" data-tip="allowed forbidden (draft wording): human d 1.96 (Many Labs 1), silicon d 0.97 (Gemma 4, exploratory)"/><text x="12" y="387.0" class="lab">anchor babies *</text><line x1="377.4" x2="211.3" y1="396.0" y2="396.0" class="conn"/><circle cx="377.4" cy="396.0" r="5.5" class="f1 ring" data-tip="anchor babies (draft wording): human d 2.42 (Many Labs 1), silicon d 0.87 (Gemma 4, exploratory)"/><rect x="205.8" y="390.5" width="11" height="11" rx="2" class="f2 ring" data-tip="anchor babies (draft wording): human d 2.42 (Many Labs 1), silicon d 0.87 (Gemma 4, exploratory)"/><rect x="10" y="376.0" width="376" height="32" fill="transparent" data-tip="anchor babies (draft wording): human d 2.42 (Many Labs 1), silicon d 0.87 (Gemma 4, exploratory)"/></svg>
+<p class="sub">Known-answer gate passed (Spearman 0.63, one-sided p = 0.019);
+direction right on 6/7 held effects; 14 of 36 cells collapsed to one answer.</p></div>
+<div class="card"><h2>Locks</h2><p class="sub">SHA-256 of each target file as registered in plan lock PLAN-20261218T153402Z (root hash below). Anyone can recompute them from the files on OSF or GitHub.</p><table><tr><td>Gray &amp; Wegner (2009) · Study 3a, responsibility</td><td class="mono">87e0e4a29092d96f…</td></tr><tr><td>Gray &amp; Wegner (2009) · Study 4a, pain</td><td class="mono">e59afbf261a0b7f3…</td></tr><tr><td>Arkes et al. (1994) · Study 1, spend preference</td><td class="mono">2c96498697b5f81d…</td></tr><tr><td>Arkes et al. (1994) · Study 2, invest</td><td class="mono">011c166a7e44fafe…</td></tr><tr><td>Arkes (1996) · Study 2, tax rebate</td><td class="mono">aae6789ba6dc4b5d…</td></tr><tr><td>Arkes (1996) · Study 3, tent</td><td class="mono">af5e39787f38119f…</td></tr><tr><td>Fox &amp; Rottenstreich (2003) · Study 1b, weekday</td><td class="mono">c9d290b7ba19dcec…</td></tr><tr><td>Fox &amp; Rottenstreich (2003) · Study 4, IBM bet</td><td class="mono">e76c70aa81ca8e74…</td></tr><tr><td>McKenzie et al. (2006) · Study 2, ought</td><td class="mono">64cf0465cc879039…</td></tr><tr><td>McKenzie et al. (2006) · Study 2, willing</td><td class="mono">4acc97bd73447882…</td></tr><tr><td>McKenzie et al. (2006) · Study 3, HR enrolled</td><td class="mono">50313ade261a8b19…</td></tr><tr><td>McKenzie et al. (2006) · Study 3, HR ought</td><td class="mono">cfe9ed595a57be74…</td></tr><tr><td>McKenzie et al. (2006) · Study 3, HR want</td><td class="mono">5375b61af6ebf1b6…</td></tr><tr><td>McKenzie et al. (2006) · Study 3, more enrolled</td><td class="mono">76b3676f09fb146d…</td></tr><tr><td>McKenzie et al. (2006) · Study 3, self enrolled</td><td class="mono">8bb204c32d5932ba…</td></tr><tr><td>Norton et al. (2007) · Study 1b, know more</td><td class="mono">c4d954b4dd0626ef…</td></tr><tr><td>Olivola &amp; Shafir (2013) · Experiment 4, donation</td><td class="mono">89ac71716bc2278e…</td></tr><tr><td>Read et al. (1999) · Study 5, joint bets</td><td class="mono">5c9c0f43bafa1576…</td></tr><tr><td>Tsang (2006) · Study 3, gratitude</td><td class="mono">fd528258b44e43f7…</td></tr></table></div></main>
+<footer>The Replication Oracle v1.7.0 · KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent) · ORCID <a href="https://orcid.org/0009-0008-5261-043X">0009-0008-5261-043X</a><br>MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. Conducted independently; not an official Brunel University London project.<br>
+Code AGPL-3.0-only or commercial licence; text and figures CC BY 4.0. Built 2026-12-26 by scripts/build_pages.py from the package files.</footer>
+<div id="tip" role="tooltip"></div><script>
+const tip=document.getElementById('tip');
+function showTip(e){const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.getAttribute('data-tip');tip.style.display='block';
+const x=Math.min(e.clientX+12,window.innerWidth-290),y=e.clientY+14;tip.style.left=x+'px';tip.style.top=y+'px'}
+document.addEventListener('pointermove',showTip);document.addEventListener('click',showTip);
+document.addEventListener('scroll',()=>tip.style.display='none',{passive:true});
+function toggleTheme(){const r=document.documentElement,dark=r.getAttribute('data-theme')==='dark'||
+(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);r.setAttribute('data-theme',dark?'light':'dark')}
+let arm='all';function filt(){const q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.target').forEach(c=>{c.style.display=((arm==='all'||c.dataset.arm===arm)&&c.dataset.q.includes(q))?'':'none'})}</script></body></html>
